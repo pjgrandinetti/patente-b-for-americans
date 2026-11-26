@@ -6967,6 +6967,11 @@ to areas open to the public, and the two Reference rows whose only source was
   three come back when the date is removed, and after a failed attempt,
   when a new date has to be booked. `check_drive_test.js` asserts each
   state, 28 checks in each face.
+  **Each change link names what it changes (20261104l, maintainer).** The
+  box showed "Change the dates" over "Change the date". They now read
+  "Change the foglio rosa dates" (`fr.change`) and "Change the driving test
+  date" (`drive.change`, a key of its own, since `examdate.change` also
+  serves the theory exam's box). 29 checks in each face.
 
 - **The foglio rosa box does not track the lessons at all (20261104f,
   maintainer, 2026-11-20: "I don't see the point of the popup menu with

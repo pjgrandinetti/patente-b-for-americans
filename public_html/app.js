@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104k';
+const APP_VERSION     = '20261104l';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -428,7 +428,11 @@ const T = {
   'fr.issued':   { en: 'Issued (Emiss.)', it: 'Emesso (Emiss.)' },
   'fr.expires':  { en: 'Expires (Scade il)', it: 'Scade il' },
   'fr.save':     { en: 'Save', it: 'Salva' },
-  'fr.change':   { en: 'Change the dates', it: 'Modifica le date' },
+  'fr.change':   { en: 'Change the foglio rosa dates', it: 'Modifica le date del foglio rosa' },
+  // Its own label, not examdate.change: the two links stand one above the
+  // other in the pass box, and "Change the dates" over "Change the date"
+  // did not say which was which (20261104l, maintainer, 2026-11-26).
+  'drive.change': { en: 'Change the driving test date', it: 'Cambia la data dell\u2019esame di guida' },
   'fr.head':     { en: 'Your foglio rosa', it: 'Il tuo foglio rosa' },
   'fr.rowValid': { en: 'Valid until', it: 'Valido fino al' },
   'fr.rowTest':  { en: 'Driving test possible from', it: 'Esame di guida possibile dal' },
@@ -8723,7 +8727,7 @@ function driveHtml() {
     (n <= 1 ? `<p class="exam-date-wish" lang="it">${escHtml(t('examdate.wish'))}</p>` : '') +
     pageLink +
     (n === 0 ? `<div class="exam-date-taken"><span>${escHtml(t('dt.taken'))}</span>${btn('dtpass', 'examdate.passed', 'btn-secondary')}${btn('dtfail', 'examdate.failed', 'btn-secondary')}</div>` : '') +
-    `<p>${btn('dtchange', 'examdate.change', 'link-btn')}</p>`);
+    `<p>${btn('dtchange', 'drive.change', 'link-btn')}</p>`);
 }
 function openDriveTestBox() {
   const d = document.getElementById('dash-drivetest-box');

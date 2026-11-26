@@ -36,6 +36,7 @@ setTimeout(()=>{
   ok(store() && store().d===key(24),'a date in the window is stored');
   ok(!!F().querySelector('[data-row=valid]') && !F().querySelector('[data-row=test]') && !F().querySelector('p.exam-date-advice'),'with a date entered, the earliest day and the booking conditions are gone, and Valid until stays');
   ok(!!F().querySelector('[data-ed=frchange]'),'the foglio rosa dates can still be changed');
+  ok(/foglio rosa/.test(F().querySelector('[data-ed=frchange]').textContent) && /(driving test|esame di guida)/.test(D().querySelector('[data-ed=dtchange]').textContent),'each of the two change links names what it changes');
   ok(/(in 24 days|tra 24 giorni)/.test(D().textContent) && !D().querySelector('input'),'the countdown: '+D().querySelector('strong').textContent);
   ok(!D().querySelector('.exam-date-wish') && !D().querySelector('[data-ed=dtpass]'),'far from the test: no wish and no outcome buttons');
   D().querySelector('[data-ed=dtpage]').click();
