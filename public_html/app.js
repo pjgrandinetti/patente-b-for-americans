@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104j';
+const APP_VERSION     = '20261104k';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -8747,11 +8747,17 @@ function foglioHtml() {
   const row = (k, lab, val) => `<div class="exam-date-row" data-row="${k}"><dt>${escHtml(t(lab))}</dt><dd>${escHtml(val)}</dd></div>`;
   const left = examDaysLeft(fr.exp);
   const testKey = examRetakeKey(fr.iss);
+  // Once a driving test date is entered the test is booked, so the earliest
+  // possible day and the conditions for booking have nothing left to say
+  // (20261104k, maintainer, 2026-11-26). They come back if the date is
+  // removed, and after a failed attempt, when a new date has to be booked.
+  const booked = !!driveTest().d;
   return `<div class="foglio"><strong>${escHtml(t('fr.head'))}</strong><dl class="exam-date-today">` +
     row('valid', 'fr.rowValid', t(left < 0 ? 'fr.expired' : 'fr.daysLeft', dayWordsYear(fr.exp), left)) +
-    row('test', 'fr.rowTest', testKey <= dayKey() ? t('fr.now', dayWordsYear(testKey)) : dayWordsYear(testKey)) +
-    `</dl><p class="exam-date-advice"><strong>${escHtml(t('fr.rowLessons'))}.</strong> ${escHtml(t('fr.lessonsNote'))}</p>` +
-    `<p class="exam-date-advice">${escHtml(t('fr.kinds'))}</p>` +
+    (booked ? '' : row('test', 'fr.rowTest', testKey <= dayKey() ? t('fr.now', dayWordsYear(testKey)) : dayWordsYear(testKey))) +
+    `</dl>` + (booked ? '' :
+      `<p class="exam-date-advice"><strong>${escHtml(t('fr.rowLessons'))}.</strong> ${escHtml(t('fr.lessonsNote'))}</p>` +
+      `<p class="exam-date-advice">${escHtml(t('fr.kinds'))}</p>`) +
     `<p><button type="button" class="link-btn" data-ed="frchange">${escHtml(t('fr.change'))}</button></p></div>`;
 }
 // The stored date when it has passed and no outcome is recorded for it.

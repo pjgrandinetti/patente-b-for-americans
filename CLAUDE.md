@@ -6958,6 +6958,16 @@ to areas open to the public, and the two Reference rows whose only source was
   dashboard changes after the driving test is passed.
   `scripts/check_drive_test.js`, 23 checks in each face.
 
+- **With a driving test date entered, the foglio rosa box stops saying
+  how to book (20261104k, maintainer, 2026-11-26: "once a date is entered,
+  it doesn't make sense to keep reminding the user").** `foglioHtml` leaves
+  out the row "Driving test possible from", the "Mandatory lessons"
+  paragraph and the line on the three kinds of driving whenever
+  `driveTest().d` is set. "Valid until" and "Change the dates" stay. All
+  three come back when the date is removed, and after a failed attempt,
+  when a new date has to be booked. `check_drive_test.js` asserts each
+  state, 28 checks in each face.
+
 - **The foglio rosa box does not track the lessons at all (20261104f,
   maintainer, 2026-11-20: "I don't see the point of the popup menu with
   certified hours").** The hours choice of 20261104e lasted one release.
