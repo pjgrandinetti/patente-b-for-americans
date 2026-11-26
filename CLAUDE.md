@@ -3859,6 +3859,27 @@ behind what shipped:
   the study screen and during a mock, and while it is, the merge records the
   new level for the next launch instead of applying it. The choice is never
   lost, only deferred.
+- **The learner's RECORDS do not ride on the Settings clock (20261104j,
+  maintainer, 2026-11-26: the driving test date did not reach his other
+  device).** The exam date, the exam outcome, the foglio rosa and the
+  driving test sat in the Settings block, which is last-write-wins on ONE
+  clock for the whole block. A setting touched on device B after a date was
+  entered on device A, and before B had pulled it, made B's block the newer
+  one. B then ignored the date, and its next push carried `driveTest: null`
+  back to A, where it erased the date. A stamp from `setLevel` or any
+  Settings row was enough. Each record now has its own clock
+  (`SYNC_RECORDS`, `REC_TS_KEY`, `recordClocks`, `stampRecord`), sent as
+  `settings.recT`, and `mergeSyncRecords` decides each one BEFORE the
+  block's gate. The four setters call `stampRecord(name)`, which still
+  stamps the block so a device on an older build goes on receiving the
+  values. A record saved before the clocks existed takes the Settings
+  clock it was saved under. A bundle with no `recT` (an older build) may
+  give or replace a record when its block is newer, as before, and may
+  never ERASE one. **A new record of this kind goes into `SYNC_RECORDS`
+  and its setter calls `stampRecord`, never `stampSettings` alone**; a
+  preference still follows the three-place rule below.
+  `scripts/check_record_sync.js`, 14 checks over two jsdom devices; the
+  previous build fails 6.
 - **Adding a Settings row means editing THREE places.** `buildProgressBundle`
   (collect), `mergeSyncSettings` (apply), and the setter, which must call
   `stampSettings()`. The stamp is the one that gets forgotten and the one with

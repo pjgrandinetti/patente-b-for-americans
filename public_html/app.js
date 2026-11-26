@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104i';
+const APP_VERSION     = '20261104j';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -8632,7 +8632,7 @@ function examAttempts() {
 }
 function saveExamAttempts(a) {
   try { if (a.length) localStorage.setItem(EXAM_OUTCOME_KEY, JSON.stringify(a)); else localStorage.removeItem(EXAM_OUTCOME_KEY); } catch { }
-  stampSettings();
+  stampRecord('examOutcome');
 }
 function theoryPassed() { return examAttempts().some(x => x.r === 'pass'); }
 // The foglio rosa (20261030v, maintainer, 2026-10-30, on the day he
@@ -8652,7 +8652,7 @@ function foglioRosa() {
 }
 function saveFoglioRosa(o) {
   try { if (o) localStorage.setItem(FOGLIO_KEY, JSON.stringify(o)); else localStorage.removeItem(FOGLIO_KEY); } catch { }
-  stampSettings();
+  stampRecord('foglioRosa');
 }
 let _foglioEdit = false;
 // The driving test (20261104h, maintainer, 2026-11-24, the day his school
@@ -8672,7 +8672,7 @@ function driveTest() {
 }
 function saveDriveTest(o) {
   try { if (o && (o.d || o.a.length)) localStorage.setItem(DRIVE_TEST_KEY, JSON.stringify(o)); else localStorage.removeItem(DRIVE_TEST_KEY); } catch { }
-  stampSettings();
+  stampRecord('driveTest');
 }
 function drivePassed() { return driveTest().a.some(x => x.r === 'pass'); }
 let _driveEdit = false;
@@ -8849,7 +8849,7 @@ function setExamDate(v, prov = false) {
     if (v) localStorage.setItem(EXAM_DATE_KEY, v); else localStorage.removeItem(EXAM_DATE_KEY);
     if (v && prov) localStorage.setItem(EXAM_DATE_PROV_KEY, '1'); else localStorage.removeItem(EXAM_DATE_PROV_KEY);
   } catch { }
-  stampSettings();
+  stampRecord('examDate');
 }
 // The first day the exam may be taken again after an attempt on day d: a
 // month on (art. 121 c. 10).
@@ -9879,6 +9879,7 @@ function buildProgressBundle() {
       examOutcome:  localStorage.getItem(EXAM_OUTCOME_KEY),
       foglioRosa:   localStorage.getItem(FOGLIO_KEY),
       driveTest:    localStorage.getItem(DRIVE_TEST_KEY),
+      recT:         recordClocks(),   // each record's own clock; see SYNC_RECORDS
       missMin:      localStorage.getItem(MISS_MIN_KEY),
       missFilter:   localStorage.getItem(MISS_FILTER_KEY),
       missRun:      localStorage.getItem(MISS_RUN_KEY),
@@ -11383,6 +11384,79 @@ function mergeCardRecord(a, b) {
 // Each piece has its own merge rule. Level and theme are NOT synced (per-device).
 function stampSettings() { try { localStorage.setItem(SETTINGS_TS_KEY, String(Date.now())); markSyncDirty(); } catch {} }
 
+// The learner's own RECORDS each keep a clock of their own (20261104j,
+// maintainer, 2026-11-26: the driving test date did not reach his other
+// device). They rode in the Settings block, which is last-write-wins on ONE
+// clock for the whole block. So a setting touched on device B after a date
+// was entered on device A, and before B had pulled it, made B's block the
+// newer one: B ignored the date, and its next push carried `driveTest: null`
+// back to A, which erased it there. A record is not a preference, and a
+// change to an unrelated row must not decide it. Each record below now
+// merges on its own clock, outside the block's gate. The block's clock is
+// still stamped, so a device on an older build goes on receiving the values.
+const REC_TS_KEY = 'patente_rec_ts';
+const SYNC_RECORDS = {            // record name → the keys that travel with it
+  examDate:    ['examDate', 'examDateProv'],
+  examOutcome: ['examOutcome'],
+  foglioRosa:  ['foglioRosa'],
+  driveTest:   ['driveTest'],
+};
+function recordStorageKey(field) {
+  return { examDate: EXAM_DATE_KEY, examDateProv: EXAM_DATE_PROV_KEY, examOutcome: EXAM_OUTCOME_KEY,
+           foglioRosa: FOGLIO_KEY, driveTest: DRIVE_TEST_KEY }[field];
+}
+function recordClocks() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(REC_TS_KEY) || 'null'); } catch { }
+  o = o && typeof o === 'object' ? o : {};
+  // A record entered before the clocks existed takes the Settings clock it
+  // was saved under, so it outranks a device that never held it.
+  let changed = false;
+  for (const name in SYNC_RECORDS) {
+    if (o[name]) continue;
+    let has = false;
+    try { has = localStorage.getItem(recordStorageKey(SYNC_RECORDS[name][0])) != null; } catch { }
+    if (has) { o[name] = Number(localStorage.getItem(SETTINGS_TS_KEY) || 0) || 1; changed = true; }
+  }
+  if (changed) { try { localStorage.setItem(REC_TS_KEY, JSON.stringify(o)); } catch { } }
+  return o;
+}
+function stampRecord(name) {
+  const o = recordClocks(); o[name] = Date.now();
+  try { localStorage.setItem(REC_TS_KEY, JSON.stringify(o)); } catch { }
+  stampSettings();
+}
+// Returns true when a record changed here. Called BEFORE the Settings
+// block's own gate, since a record's clock is independent of it.
+function mergeSyncRecords(s) {
+  if (!s) return false;
+  const set = (k, v) => { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); };
+  const mine = recordClocks(), theirs = s.recT && typeof s.recT === 'object' ? s.recT : null;
+  let changed = false;
+  for (const name in SYNC_RECORDS) {
+    const fields = SYNC_RECORDS[name];
+    if (theirs) {
+      const rt = Number(theirs[name] || 0);
+      if (!(rt > Number(mine[name] || 0))) continue;
+      for (const f of fields) set(recordStorageKey(f), s[f]);
+      mine[name] = rt; changed = true;
+    } else {
+      // A bundle from a build without the clocks, which has only the block's
+      // clock to go by. It may GIVE or REPLACE a record when that clock is
+      // newer than this device's, as it always could. It may not ERASE one:
+      // on that build an empty record means only that some unrelated setting
+      // was touched there, which is the fault this replaced.
+      const bt = Number(s.t || 0);
+      if (!(bt > Number(localStorage.getItem(SETTINGS_TS_KEY) || 0)) || !(bt > Number(mine[name] || 0))) continue;
+      if (s[fields[0]] == null) continue;
+      for (const f of fields) if (s[f] !== undefined) set(recordStorageKey(f), s[f]);
+      mine[name] = bt; changed = true;
+    }
+  }
+  if (changed) { try { localStorage.setItem(REC_TS_KEY, JSON.stringify(mine)); } catch { } }
+  return changed;
+}
+
 // Mock-exam history: union by unique `date`, newest first, capped, MINUS
 // anything cleared. A result is dropped when it is older than the newest
 // "clear all" either side knows about, so a clear survives the round trip
@@ -11474,6 +11548,7 @@ function mergeFlagsState(incoming, incomingClearedAt, incomingRetired) {
 // button does belongs with the synced ones.
 function mergeSyncSettings(s) {
   if (!s) return;
+  mergeSyncRecords(s);   // on their own clocks, whatever the block's gate decides
   if (!(Number(s.t || 0) > Number(localStorage.getItem(SETTINGS_TS_KEY) || 0))) return;  // ours newer/equal
   const set = (k, v) => { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); };
   set(QUICK_KEY, s.abridged);
@@ -11488,11 +11563,8 @@ function mergeSyncSettings(s) {
   if (s.reviewNote !== undefined) set(REVIEW_NOTE_KEY, s.reviewNote);
   if (s.dashFull   !== undefined) set(DASH_FULL_KEY, s.dashFull);
   if (s.mockEarly  !== undefined) set(MOCK_EARLY_KEY, s.mockEarly);
-  if (s.examDate   !== undefined) set(EXAM_DATE_KEY, s.examDate);
-  if (s.examDateProv !== undefined) set(EXAM_DATE_PROV_KEY, s.examDateProv);
-  if (s.examOutcome !== undefined) set(EXAM_OUTCOME_KEY, s.examOutcome);
-  if (s.foglioRosa !== undefined) set(FOGLIO_KEY, s.foglioRosa);
-  if (s.driveTest !== undefined) set(DRIVE_TEST_KEY, s.driveTest);
+  // The exam date, its outcome, the foglio rosa and the driving test are NOT
+  // set here: mergeSyncRecords has already decided each on its own clock.
   if (s.missMin    !== undefined) set(MISS_MIN_KEY, s.missMin);
   if (s.missFilter !== undefined) set(MISS_FILTER_KEY, s.missFilter);
   if (s.missRun    !== undefined) set(MISS_RUN_KEY, s.missRun);
