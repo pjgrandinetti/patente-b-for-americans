@@ -7008,6 +7008,15 @@ to areas open to the public, and the two Reference rows whose only source was
   lay-by, hazard lights, vest, roadside assistance) with no source for what
   an examiner accepts; both groups say to ask the instructor. One account
   from one office, so every sentence says "may" or "one candidate".
+  **Three items from guides for candidates (20261104n).** Italian guides
+  (motori.quotidiano.net, a Quattroruote forum thread) report questions on
+  checking the oil level and on the coolant, and failure for stalling the
+  engine several times. Part 1 gained two bullets in both halves, the
+  section on what ends the test a sentence saying the circular does not
+  list stalling, and the spoken questions four lines. Each is marked as
+  reported by guides. 53 spoken lines, 101 pills. The circular describes
+  what examiners are told, not what they do, so check the page against
+  candidates' reports as well.
 
 ## To do (the maintainer's list of larger work set aside)
 

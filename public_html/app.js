@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104m';
+const APP_VERSION     = '20261104n';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1777,6 +1777,8 @@ The examiner watches you prepare the car the way a careful driver does. The circ
 - Know how to open the hood and how the child locks work.
 - Be ready to check or use at least two items the examiner picks at random. They are the tires, the steering, the brakes, the horn and lights, and the fluid levels (oil, coolant, brake fluid and washer fluid).
 - Be ready to switch on the low beams, high beams, turn signals, hazard lights and fog lights, and to sound the horn.
+- Know how to check the oil level. Guides for candidates report this question. With the engine off and the car on level ground, pull out the dipstick, wipe it, put it back in, and pull it out again. The oil must be between the minimum and maximum marks.
+- Know what the coolant is and where it is. Guides for candidates report this question too. The coolant is the liquid that cools the engine. It is in the expansion tank under the hood, and with the engine cold its level must be between the minimum and maximum marks.
 
 **Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. One candidate checked the mirrors only at the first move-off, did the same when asked to repeat it, and the test ended there.
 
@@ -1934,6 +1936,8 @@ following.
 - A collision caused by following too closely.
 - Driving without your seat belt, or using a phone.
 
+Guides for candidates also report that stalling the engine several times can fail the test. The circular does not list it among these cases.
+
 The result is given at the end of the test, with a reason if you fail. If you
 pass, you receive your license there and then.
 
@@ -1992,6 +1996,10 @@ One candidate was asked these before driving. Each question is followed by an an
 - *È la spia dell'olio.* It is the oil warning light.
 - *È la spia della temperatura del motore.* It is the engine temperature warning light.
 - *È la spia della batteria.* It is the battery warning light.
+- *Come si controlla il livello dell'olio?* How do you check the oil level?
+- *A motore spento, estraggo l'astina, la pulisco, la reinserisco e controllo che l'olio sia tra il minimo e il massimo.* With the engine off, I pull out the dipstick, wipe it, put it back in, and check that the oil is between the minimum and the maximum.
+- *Che cos'è il liquido di raffreddamento, e dov'è?* What is the coolant, and where is it?
+- *È il liquido che raffredda il motore. È nella vaschetta di espansione, sotto il cofano.* It is the liquid that cools the engine. It is in the expansion tank, under the hood.
 - *Che cosa fa se si accende la spia dei freni in autostrada?* What do you do if the brake warning light comes on on the autostrada?
 - *Mi fermo appena possibile sulla corsia di emergenza o in una piazzola di sosta.* I stop as soon as possible in the emergency lane or in a lay-by.
 - *Accendo le quattro frecce e indosso il giubbotto.* I switch on the hazard lights and put on the vest.
@@ -2065,6 +2073,8 @@ L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L
 - Sappi come si apre il cofano e come funziona la sicura per bambini.
 - Preparati a controllare o usare almeno due dispositivi scelti a caso dall'esaminatore. Sono gli pneumatici, lo sterzo, i freni, l'avvisatore acustico e le luci, e i livelli dei liquidi (olio, liquido di raffreddamento, liquido dei freni e liquido lavavetri).
 - Preparati ad accendere gli anabbaglianti, gli abbaglianti, gli indicatori di direzione, le luci di emergenza e i fendinebbia, e a usare l'avvisatore acustico.
+- Sappi come si controlla il livello dell'olio. Le guide per i candidati riferiscono questa domanda. A motore spento e con l'auto in piano, estrai l'astina, puliscila, reinseriscila ed estraila di nuovo. L'olio deve essere tra i segni di minimo e di massimo.
+- Sappi che cos'è il liquido di raffreddamento e dove si trova. Le guide per i candidati riferiscono anche questa domanda. Il liquido di raffreddamento è il liquido che raffredda il motore. Si trova nella vaschetta di espansione sotto il cofano, e a motore freddo il livello deve essere tra i segni di minimo e di massimo.
 
 **Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Un candidato ha guardato solo gli specchi alla prima partenza, ha fatto lo stesso quando gli è stato chiesto di ripetere, e l'esame è finito lì.
 
@@ -2218,6 +2228,8 @@ subito per uno qualsiasi dei casi seguenti.
 - L'ingresso in un'intersezione che non puoi liberare.
 - Una collisione causata da una distanza di sicurezza insufficiente.
 - La guida senza cintura di sicurezza, o l'uso del telefono.
+
+Le guide per i candidati riferiscono anche che far spegnere il motore più volte può far fallire l'esame. La circolare non lo elenca tra questi casi.
 
 L'esito viene comunicato alla fine dell'esame, con la motivazione se è
 negativo. Se superi l'esame, ricevi la patente subito.
