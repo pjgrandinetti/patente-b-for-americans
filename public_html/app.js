@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104q';
+const APP_VERSION     = '20261104r';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -473,6 +473,29 @@ const T = {
   'keypoints.link': { en: 'Key points of every topic, about {0} minutes to read', it: 'Punti chiave di ogni argomento, circa {0} minuti di lettura' },
   'keypoints.notes': { en: 'Open the full notes', it: 'Apri le note complete' },
   'drivetest.title': { en: 'The driving test', it: 'L\u2019esame di guida' },
+  // Practice for the driving test (20261104r): flashcards the learner judges.
+  'dp.title':    { en: 'Practice', it: 'Esercizi' },
+  'dp.intro':    { en: 'Each card is something the examiner can say, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è una frase che l\u2019esaminatore può dire. Decidi che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
+  'dp.hide':     { en: 'Hide the Italian text and play the audio only', it: 'Nascondi il testo e riproduci solo l\u2019audio' },
+  'dp.count':    { en: '{0} of {1} mastered', it: '{0} di {1} imparate' },
+  'dp.begin':    { en: 'Begin', it: 'Inizia' },
+  'dp.resume':   { en: 'Resume', it: 'Riprendi' },
+  'dp.all':      { en: 'All mastered', it: 'Tutte imparate' },
+  'dp.left':     { en: '{0} left', it: '{0} rimaste' },
+  'dp.audioOnly': { en: 'Audio only. Tap 🔊 to hear it again.', it: 'Solo audio. Tocca 🔊 per riascoltare.' },
+  'dp.show':     { en: 'Show the answer', it: 'Mostra la risposta' },
+  'dp.means':    { en: 'It means:', it: 'Significa:' },
+  'dp.answer':   { en: 'Say:', it: 'Rispondi:' },
+  'dp.do':       { en: 'What to do, in order', it: 'Che cosa fare, in ordine' },
+  'dp.fail':     { en: 'What would fail it', it: 'Che cosa è un errore' },
+  'dp.page':     { en: 'Read this part of the page below', it: 'Leggi questa parte della pagina qui sotto' },
+  'dp.mastered': { en: 'Mastered', it: 'Imparata' },
+  'dp.keep':     { en: 'Keep practicing', it: 'Da ripassare' },
+  'dp.stop':     { en: 'Stop for now', it: 'Interrompi per ora' },
+  'dp.doneList': { en: 'Mastered ({0})', it: 'Imparate ({0})' },
+  'dp.again':    { en: 'Practice again', it: 'Ripassa di nuovo' },
+  'dp.restart':  { en: 'Start this deck over', it: 'Ricomincia questo gruppo' },
+  'dp.note':     { en: 'An examiner may say something that is not among these cards.', it: 'Un esaminatore può dire qualcosa che non è tra queste schede.' },
   'examdate.rowReview': { en: 'Review today', it: 'Ripasso di oggi' },
   'examdate.rowWaiting': { en: 'Still waiting', it: 'Ancora in attesa' },
   'examdate.rowMock': { en: 'Mock exam today', it: 'Simulazione di oggi' },
@@ -5263,6 +5286,7 @@ function paintDriveTestBox() {
   } else if (box.nextElementSibling !== ref) ref.parentNode.insertBefore(box, ref);
   box.querySelector('summary').textContent = t('drivetest.title');
   box.open = _driveOpen;
+  paintDrivePractice(box);
   // The page itself, inline, as the How-to and "How to use this app" are
   // (20261102t, maintainer: the other dashboard boxes show their text, and
   // this one opened an overlay). English with IT pills for a non-Italian
@@ -9924,6 +9948,7 @@ function buildProgressBundle() {
       examOutcome:  localStorage.getItem(EXAM_OUTCOME_KEY),
       foglioRosa:   localStorage.getItem(FOGLIO_KEY),
       driveTest:    localStorage.getItem(DRIVE_TEST_KEY),
+      driveCards:   localStorage.getItem(DRIVE_CARDS_KEY),   // merged card by card, see mergeDriveCards
       recT:         recordClocks(),   // each record's own clock; see SYNC_RECORDS
       missMin:      localStorage.getItem(MISS_MIN_KEY),
       missFilter:   localStorage.getItem(MISS_FILTER_KEY),
@@ -11283,6 +11308,457 @@ function addDriveTestSpeak(body) {
     });
   }
 }
+// ── Practice for the driving test (20261104r, maintainer, 2026-12-18) ──────
+// The driving test page describes the test; this drills it. One card per
+// thing the examiner can say, in Italian. The front is the question or the
+// command alone, with a 🔊. "Show the answer" reveals what it means, the
+// answer to give or the steps to carry out, and what would fail it. The
+// LEARNER then says whether the card is mastered or stays in the drill: the
+// answers are not true or false, so the app does not grade them (his
+// decision, after three designs that tried to). A mastered card leaves the
+// drill and can be put back. Fields: q the Italian heard, en its meaning,
+// a / aEn an answer to say, do the steps in order, fail what fails it (each
+// [English, Italian]), sec the page heading the card rests on.
+// Content comes from circular 28819 as the page states it, and from the
+// theory for the rules of turning, yielding and the autostrada. The Italian
+// lines are ordinary Italian, not a record of an examiner's words.
+const DRIVE_DECKS = [
+  { id: 'dir',  en: 'Part 3: directions in traffic', it: 'Terza fase: le indicazioni nel traffico' },
+  { id: 'corr', en: 'Corrections from the examiner', it: 'Le correzioni dell\u2019esaminatore' },
+];
+const DP_SEC = {
+  how:   { en: 'How the test works', it: "Come si svolge l'esame" },
+  part1: { en: 'Part 1: getting ready to drive', it: 'Prima fase: la preparazione alla guida' },
+  part3: { en: 'Part 3: driving in traffic', it: 'Terza fase: la guida nel traffico' },
+  round: { en: 'Roundabouts', it: 'Le rotatorie' },
+  ends:  { en: 'What ends the test at once', it: "Che cosa conclude subito l'esame" },
+};
+const DP_MOVE_OFF = [
+  ['Look in the interior mirror and the side mirrors.', 'Guarda nello specchio interno e negli specchi esterni.'],
+  ['Signal if you are leaving the edge of the road or a parking space.', 'Metti la freccia se lasci il margine della strada o un parcheggio.'],
+  ['Turn your head and look out the side window, toward the side traffic could come from.', 'Gira la testa e guarda dal finestrino laterale, dal lato da cui può arrivare il traffico.'],
+  ['Move off only then, smoothly.', 'Solo allora parti, con dolcezza.'],
+];
+const DP_MOVE_OFF_FAIL = [
+  ['Moving off after looking in the mirrors only, without turning your head.', 'Partire dopo aver guardato solo negli specchi, senza girare la testa.'],
+  ['Skipping the check because the space ahead is empty. The check is judged, not the result.', 'Saltare il controllo perché davanti non c\u2019è nessuno. Si valuta il controllo, non il risultato.'],
+  ['Making the same mistake again when asked to repeat. A second mistake ends the test.', 'Rifare lo stesso errore quando ti viene chiesto di ripetere. Un secondo errore conclude l\u2019esame.'],
+];
+const DRIVE_CARDS = [
+  // ── Directions in traffic ──
+  { id: 'dir-avanti', deck: 'dir', q: 'Vada avanti.', en: 'Go forward.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
+  { id: 'dir-riparta', deck: 'dir', q: 'Riparta.', en: 'Move off again.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
+  { id: 'dir-destra', deck: 'dir', q: 'Giri a destra.', en: 'Turn right.', sec: 'part3',
+    do: [
+      ['Look in the interior mirror and the right mirror.', 'Guarda nello specchio interno e nello specchio destro.'],
+      ['Signal right in good time.', 'Metti la freccia a destra con sufficiente anticipo.'],
+      ['Keep close to the right edge and slow down.', 'Tieniti vicino al margine destro e rallenta.'],
+      ['Yield to pedestrians and cyclists crossing the road you are entering.', 'Dai la precedenza a pedoni e ciclisti che attraversano la strada in cui entri.'],
+      ['Turn into the right lane, then switch the signal off.', 'Entra nella corsia di destra, poi spegni la freccia.'],
+    ],
+    fail: [
+      ['Turning without a signal.', 'Girare senza freccia.'],
+      ['Failing to yield to a pedestrian who is crossing.', 'Non dare la precedenza a un pedone che attraversa.'],
+      ['Swinging wide into the lane for oncoming traffic.', 'Allargarti nella corsia del senso opposto.'],
+    ] },
+  { id: 'dir-sinistra', deck: 'dir', q: 'Giri a sinistra.', en: 'Turn left.', sec: 'part3',
+    do: [
+      ['Look in the interior mirror and the left mirror, and turn your head to the left.', 'Guarda nello specchio interno e nello specchio sinistro, e gira la testa a sinistra.'],
+      ['Signal left in good time.', 'Metti la freccia a sinistra con sufficiente anticipo.'],
+      ['Move toward the center of the road, or into the left lane on a one-way road.', 'Portati verso il centro della strada, o nella corsia di sinistra su una strada a senso unico.'],
+      ['Yield to oncoming vehicles and to pedestrians crossing the road you are entering.', 'Dai la precedenza ai veicoli che arrivano di fronte e ai pedoni che attraversano la strada in cui entri.'],
+      ['Turn without cutting the corner, then switch the signal off.', 'Gira senza tagliare la curva, poi spegni la freccia.'],
+    ],
+    fail: [
+      ['Turning across an oncoming vehicle that has priority.', 'Girare davanti a un veicolo di fronte che ha la precedenza.'],
+      ['Turning without a signal, or without looking.', 'Girare senza freccia, o senza guardare.'],
+      ['Cutting the corner into the lane for oncoming traffic.', 'Tagliare la curva entrando nella corsia del senso opposto.'],
+    ] },
+  { id: 'dir-prossima', deck: 'dir', q: 'Alla prossima, a destra.', en: 'At the next street, turn right.', sec: 'part3',
+    do: [
+      ['The next street is the first one on the right. Find it before you act.', 'La prossima è la prima strada a destra. Individuala prima di agire.'],
+      ['Mirrors, then the right signal in good time.', 'Specchi, poi la freccia a destra con sufficiente anticipo.'],
+      ['Keep right, slow down, and yield to anyone crossing the road you are entering.', 'Tieni la destra, rallenta, e dai la precedenza a chi attraversa la strada in cui entri.'],
+      ['Turn into the right lane, then switch the signal off.', 'Entra nella corsia di destra, poi spegni la freccia.'],
+    ],
+    fail: [
+      ['Signaling or braking late because the direction was not understood. Ask the examiner to repeat it.', 'Mettere la freccia o frenare tardi perché l\u2019indicazione non era chiara. Chiedi all\u2019esaminatore di ripeterla.'],
+      ['Failing to yield to a pedestrian who is crossing.', 'Non dare la precedenza a un pedone che attraversa.'],
+    ] },
+  { id: 'dir-semaforo', deck: 'dir', q: 'Al semaforo giri a sinistra.', en: 'At the traffic light, turn left.', sec: 'part3',
+    do: [
+      ['Mirrors, a turn of the head to the left, then the left signal.', 'Specchi, la testa girata a sinistra, poi la freccia a sinistra.'],
+      ['Take the lane for the left turn early.', 'Prendi per tempo la corsia per la svolta a sinistra.'],
+      ['Stop at the line on red and on yellow, when you can stop safely.', 'Fermati alla linea con il rosso e con il giallo, quando puoi fermarti in sicurezza.'],
+      ['On green, yield to oncoming vehicles and to pedestrians crossing, then turn.', 'Con il verde, dai la precedenza ai veicoli di fronte e ai pedoni che attraversano, poi gira.'],
+    ],
+    fail: [
+      ['Going through a red light.', 'Passare con il rosso.'],
+      ['Turning across an oncoming vehicle that has priority.', 'Girare davanti a un veicolo di fronte che ha la precedenza.'],
+      ['Entering the junction when you cannot clear it.', 'Entrare nell\u2019incrocio quando non puoi liberarlo.'],
+    ] },
+  { id: 'dir-dritto', deck: 'dir', q: 'Prosegua dritto.', en: 'Continue straight ahead.', sec: 'part3',
+    do: [
+      ['Keep your lane and give no signal.', 'Mantieni la corsia e non mettere la freccia.'],
+      ['At each junction, slow down, look, and yield as the signs or the right-hand rule require.', 'A ogni incrocio rallenta, guarda, e dai la precedenza come richiedono i segnali o la regola della destra.'],
+    ],
+    fail: [
+      ['Failing to yield at a junction.', 'Non dare la precedenza a un incrocio.'],
+      ['Entering a junction you cannot clear.', 'Entrare in un incrocio che non puoi liberare.'],
+    ] },
+  { id: 'dir-indicazioni', deck: 'dir', q: 'Segua le indicazioni per Firenze.', en: 'Follow the signs for Florence.', sec: 'part3',
+    do: [
+      ['Read the direction signs and decide where you will turn before you reach the junction.', 'Leggi i segnali di direzione e decidi dove girare prima di arrivare all\u2019incrocio.'],
+      ['Take the correct lane early.', 'Prendi per tempo la corsia giusta.'],
+      ['Make every lane change and every turn with its mirrors, signal and look.', 'Fai ogni cambio di corsia e ogni svolta con specchi, freccia e sguardo.'],
+    ],
+    fail: [
+      ['Changing lanes at the last moment and cutting off another vehicle.', 'Cambiare corsia all\u2019ultimo momento tagliando la strada a un altro veicolo.'],
+      ['Braking hard or stopping in traffic to read a sign.', 'Frenare bruscamente o fermarti nel traffico per leggere un segnale.'],
+    ] },
+  { id: 'dir-corsia', deck: 'dir', q: 'Cambi corsia.', en: 'Change lanes.', sec: 'part3',
+    do: [
+      ['Look in the interior mirror and the mirror on the side you are moving to.', 'Guarda nello specchio interno e nello specchio del lato verso cui ti sposti.'],
+      ['Signal.', 'Metti la freccia.'],
+      ['Turn your head to check the blind spot.', 'Gira la testa per controllare l\u2019angolo cieco.'],
+      ['Yield to vehicles already in that lane, then move over gradually.', 'Dai la precedenza ai veicoli già in quella corsia, poi spostati gradualmente.'],
+      ['Switch the signal off.', 'Spegni la freccia.'],
+    ],
+    fail: [
+      ['Moving over without turning your head.', 'Spostarti senza girare la testa.'],
+      ['Cutting off a vehicle in the other lane.', 'Tagliare la strada a un veicolo nell\u2019altra corsia.'],
+      ['Changing lanes without a signal.', 'Cambiare corsia senza freccia.'],
+    ] },
+  { id: 'dir-rot1', deck: 'dir', q: 'Alla rotatoria prenda la prima uscita.', en: 'At the roundabout, take the first exit.', sec: 'round',
+    do: [
+      ['Approach near the right edge, slowly, and signal right as you approach.', 'Avvicinati tenendo il margine destro, piano, e metti la freccia a destra mentre ti avvicini.'],
+      ['Yield at the entrance where the sign says so.', 'Dai la precedenza all\u2019ingresso dove il segnale lo indica.'],
+      ['Keep to the right lane and keep the signal on until you have left.', 'Tieni la corsia di destra e lascia la freccia inserita finché non sei uscito.'],
+    ],
+    fail: [
+      ['Entering without yielding to a vehicle already inside, where there is a yield sign.', 'Entrare senza dare la precedenza a un veicolo già dentro, dove c\u2019è il segnale di dare precedenza.'],
+      ['Leaving without the right signal.', 'Uscire senza la freccia a destra.'],
+    ] },
+  { id: 'dir-rot2', deck: 'dir', q: 'Alla rotatoria prenda la seconda uscita.', en: 'At the roundabout, take the second exit.', sec: 'round',
+    do: [
+      ['Approach slowly and be ready to yield. Give no signal as you enter.', 'Avvicinati piano e preparati a dare la precedenza. Non mettere la freccia entrando.'],
+      ['In light traffic keep to the right lane.', 'Con poco traffico tieni la corsia di destra.'],
+      ['Signal right just after you pass the first exit.', 'Metti la freccia a destra subito dopo aver superato la prima uscita.'],
+      ['Leave by the second exit, then switch the signal off.', 'Esci alla seconda uscita, poi spegni la freccia.'],
+    ],
+    fail: [
+      ['Entering without yielding where there is a yield sign.', 'Entrare senza dare la precedenza dove c\u2019è il segnale.'],
+      ['Leaving without the right signal.', 'Uscire senza la freccia a destra.'],
+      ['Counting the exits wrongly because the number was not understood. Ask the examiner to repeat it.', 'Contare male le uscite perché il numero non era chiaro. Chiedi all\u2019esaminatore di ripeterlo.'],
+    ] },
+  { id: 'dir-rot3', deck: 'dir', q: 'Alla rotatoria prenda la terza uscita.', en: 'At the roundabout, take the third exit.', sec: 'round',
+    do: [
+      ['On a roundabout with one lane, you do not need to signal left as you enter.', 'In una rotatoria a una corsia non è necessario segnalare a sinistra entrando.'],
+      ['With two or more lanes and an exit on the left, approach in the left lane, signal left as you enter, and stay in the left lane.', 'Con due o più corsie e un\u2019uscita a sinistra, avvicinati nella corsia di sinistra, metti la freccia a sinistra entrando, e resta nella corsia di sinistra.'],
+      ['Just after you pass the exit before yours, signal right.', 'Subito dopo aver superato l\u2019uscita prima della tua, metti la freccia a destra.'],
+      ['Move to the right lane without cutting anyone off, and leave.', 'Spostati nella corsia di destra senza tagliare la strada a nessuno, ed esci.'],
+    ],
+    fail: [
+      ['Moving to the right lane across a vehicle that is in it.', 'Spostarti nella corsia di destra tagliando la strada a un veicolo che la occupa.'],
+      ['Leaving without the right signal.', 'Uscire senza la freccia a destra.'],
+      ['Entering without yielding where there is a yield sign.', 'Entrare senza dare la precedenza dove c\u2019è il segnale.'],
+    ] },
+  { id: 'dir-accosti', deck: 'dir', q: 'Accosti a destra.', en: 'Pull over to the right.', sec: 'part3',
+    do: [
+      ['Look in the interior mirror and the right mirror.', 'Guarda nello specchio interno e nello specchio destro.'],
+      ['Signal right.', 'Metti la freccia a destra.'],
+      ['Choose a place where stopping is allowed, and slow down gradually.', 'Scegli un punto dove la fermata è consentita, e rallenta gradualmente.'],
+      ['Stop close to the right edge and parallel to it.', 'Fermati vicino al margine destro e parallelo ad esso.'],
+    ],
+    fail: [
+      ['Stopping where it is forbidden, such as on a pedestrian crossing, at a junction or in a bend.', 'Fermarti dove è vietato, per esempio su un attraversamento pedonale, a un incrocio o in curva.'],
+      ['Pulling over without a signal.', 'Accostare senza freccia.'],
+      ['Braking hard in front of the vehicle behind.', 'Frenare bruscamente davanti al veicolo che segue.'],
+    ] },
+  { id: 'dir-fermi-qui', deck: 'dir', q: 'Si fermi qui.', en: 'Stop here.', sec: 'part3',
+    do: [
+      ['Mirrors, then the right signal.', 'Specchi, poi la freccia a destra.'],
+      ['Slow down gradually and stop at the right edge, where the examiner pointed.', 'Rallenta gradualmente e fermati al margine destro, dove ha indicato l\u2019esaminatore.'],
+      ['If stopping is forbidden at that point, stop at the first place where it is allowed.', 'Se in quel punto la fermata è vietata, fermati nel primo punto dove è consentita.'],
+    ],
+    fail: [
+      ['Stopping without a signal or without looking in the mirrors.', 'Fermarti senza freccia o senza guardare negli specchi.'],
+      ['Stopping where it is forbidden.', 'Fermarti dove è vietato.'],
+    ] },
+  { id: 'dir-entri', deck: 'dir', q: 'Entri in autostrada.', en: 'Enter the autostrada.', sec: 'part3',
+    do: [
+      ['Use the acceleration lane to bring your speed up to that of the traffic.', 'Usa la corsia di accelerazione per portarti alla velocità del traffico.'],
+      ['Signal left, look in the left mirror, and turn your head.', 'Metti la freccia a sinistra, guarda nello specchio sinistro, e gira la testa.'],
+      ['Yield to the vehicles already on the carriageway, then move in.', 'Dai la precedenza ai veicoli già sulla carreggiata, poi entra.'],
+      ['Keep to the right. As a new driver your limit is 100 km/h.', 'Tieni la destra. Da neopatentato il tuo limite è 100 km/h.'],
+    ],
+    fail: [
+      ['Moving in across a vehicle that is on the carriageway.', 'Entrare tagliando la strada a un veicolo che è sulla carreggiata.'],
+      ['Misusing the acceleration lane or the emergency lane.', 'Usare male la corsia di accelerazione o la corsia di emergenza.'],
+    ] },
+  { id: 'dir-esca', deck: 'dir', q: 'Esca alla prossima uscita.', en: 'Leave at the next exit.', sec: 'part3',
+    do: [
+      ['Move to the right lane in good time.', 'Portati per tempo nella corsia di destra.'],
+      ['Signal right.', 'Metti la freccia a destra.'],
+      ['Enter the deceleration lane at its beginning.', 'Entra nella corsia di decelerazione al suo inizio.'],
+      ['Slow down in the deceleration lane, not on the carriageway.', 'Rallenta nella corsia di decelerazione, non sulla carreggiata.'],
+    ],
+    fail: [
+      ['Cutting across lanes at the last moment to reach the exit.', 'Attraversare le corsie all\u2019ultimo momento per prendere l\u2019uscita.'],
+      ['Reversing or stopping on the carriageway after missing the exit.', 'Fare retromarcia o fermarti sulla carreggiata dopo aver mancato l\u2019uscita.'],
+    ] },
+  { id: 'dir-spenga', deck: 'dir', q: 'Spenga il motore. Può scendere.', en: 'Turn off the engine. You may get out.', sec: 'part3',
+    do: [
+      ['Apply the parking brake and turn off the engine.', 'Inserisci il freno a mano e spegni il motore.'],
+      ['Before you open the door, look in the left mirror and turn your head.', 'Prima di aprire la porta, guarda nello specchio sinistro e gira la testa.'],
+      ['Open the door only when no vehicle or cyclist is coming.', 'Apri la porta solo quando non arriva nessun veicolo o ciclista.'],
+    ],
+    fail: [
+      ['Opening the door without looking.', 'Aprire la porta senza guardare.'],
+      ['Leaving the car without the parking brake applied.', 'Lasciare l\u2019auto senza il freno a mano inserito.'],
+    ] },
+  // ── Corrections ──
+  { id: 'corr-capito', deck: 'corr', q: 'Ha capito?', en: 'Did you understand?', sec: 'how',
+    a: 'No, mi scusi. Può ripetere, per favore?', aEn: 'No, excuse me. Could you repeat that, please?',
+    do: [
+      ['If you did not understand, say so before you act.', 'Se non hai capito, dillo prima di agire.'],
+      ['Act only when you know what was asked.', 'Agisci solo quando sai che cosa ti è stato chiesto.'],
+    ],
+    fail: [
+      ['Answering yes and then doing the wrong thing.', 'Rispondere di sì e poi fare la cosa sbagliata.'],
+    ] },
+  { id: 'corr-si-fermi', deck: 'corr', q: 'Si fermi.', en: 'Stop.', sec: 'how',
+    do: [
+      ['Brake smoothly and stop the car at once.', 'Frena con dolcezza e ferma subito l\u2019auto.'],
+      ['Wait for the examiner to speak.', 'Aspetta che l\u2019esaminatore parli.'],
+    ],
+    fail: [
+      ['Driving on because the word was not understood.', 'Proseguire perché la parola non era chiara.'],
+    ] },
+  { id: 'corr-errore', deck: 'corr', q: 'Ha commesso un errore.', en: 'You made a mistake.', sec: 'how',
+    a: 'Che errore ho fatto?', aEn: 'What mistake did I make?',
+    do: [
+      ['Ask which mistake it was, unless you are certain.', 'Chiedi quale errore era, a meno che tu ne sia certo.'],
+      ['Correct that mistake when you repeat the maneuver.', 'Correggi quell\u2019errore quando ripeti la manovra.'],
+    ],
+    fail: [
+      ['Repeating the maneuver without knowing what the mistake was. A second mistake in the same maneuver ends the test.', 'Ripetere la manovra senza sapere qual era l\u2019errore. Un secondo errore nella stessa manovra conclude l\u2019esame.'],
+    ] },
+  { id: 'corr-sinistra', deck: 'corr', q: 'Non ha guardato a sinistra.', en: 'You did not look to the left.', sec: 'part1',
+    do: [
+      ['Before the car moves, look in the mirrors.', 'Prima che l\u2019auto si muova, guarda negli specchi.'],
+      ['Then turn your head to the left and look out the side window.', 'Poi gira la testa a sinistra e guarda dal finestrino laterale.'],
+      ['Make the movement large enough for the examiner to see it.', 'Fai un movimento abbastanza ampio perché l\u2019esaminatore lo veda.'],
+    ],
+    fail: [
+      ['Looking in the mirrors only, a second time.', 'Guardare solo negli specchi, una seconda volta.'],
+    ] },
+  { id: 'corr-testa', deck: 'corr', q: 'Deve girare la testa e guardare.', en: 'You must turn your head and look.', sec: 'part1',
+    do: [
+      ['Turn your head toward the side the examiner means, and look directly.', 'Gira la testa verso il lato indicato dall\u2019esaminatore, e guarda direttamente.'],
+      ['Do it before every start, every lane change and every maneuver.', 'Fallo prima di ogni partenza, di ogni cambio di corsia e di ogni manovra.'],
+    ],
+    fail: [
+      ['Relying on the mirrors alone.', 'Affidarti solo agli specchi.'],
+    ] },
+  { id: 'corr-freccia', deck: 'corr', q: 'Non ha messo la freccia.', en: 'You did not signal.', sec: 'how',
+    do: [
+      ['Signal before you move off from the edge, turn, change lanes, pull over or leave a roundabout.', 'Metti la freccia prima di partire dal margine, girare, cambiare corsia, accostare o uscire da una rotatoria.'],
+      ['Keep the signal on for the whole maneuver, then switch it off.', 'Tieni la freccia inserita per tutta la manovra, poi spegnila.'],
+    ],
+    fail: [
+      ['Leaving the signal out again in the same maneuver.', 'Dimenticare di nuovo la freccia nella stessa manovra.'],
+    ] },
+  { id: 'corr-ripeta', deck: 'corr', q: 'Ripeta la manovra.', en: 'Repeat the maneuver.', sec: 'how',
+    do: [
+      ['Begin again from the start, with every check and every signal.', 'Ricomincia dall\u2019inizio, con ogni controllo e ogni segnalazione.'],
+      ['If you do not know what was wrong the first time, ask before you begin.', 'Se non sai che cosa era sbagliato la prima volta, chiedilo prima di cominciare.'],
+    ],
+    fail: [
+      ['A second mistake in the same maneuver. It ends the test.', 'Un secondo errore nella stessa manovra. Conclude l\u2019esame.'],
+    ] },
+  { id: 'corr-riprovi', deck: 'corr', q: 'Riprovi.', en: 'Try again.', sec: 'how',
+    do: [
+      ['Do the same maneuver again from the start, with the mistake corrected.', 'Rifai la stessa manovra dall\u2019inizio, correggendo l\u2019errore.'],
+    ],
+    fail: [
+      ['Doing it the same way as before.', 'Farla nello stesso modo di prima.'],
+    ] },
+  { id: 'corr-piano', deck: 'corr', q: 'Vada più piano.', en: 'Go more slowly.', sec: 'how',
+    do: [
+      ['Ease off the accelerator and slow down smoothly.', 'Alza il piede dall\u2019acceleratore e rallenta con dolcezza.'],
+      ['Check the speed limit for the road you are on.', 'Controlla il limite di velocità della strada su cui sei.'],
+    ],
+    fail: [
+      ['Continuing at the same speed.', 'Continuare alla stessa velocità.'],
+      ['Going more than 40 km/h over the limit ends the test at once.', 'Superare il limite di oltre 40 km/h conclude subito l\u2019esame.'],
+    ] },
+  { id: 'corr-precedenza', deck: 'corr', q: 'Non ha dato la precedenza.', en: 'You did not yield.', sec: 'ends',
+    do: [
+      ['At every junction, slow down and look before you enter.', 'A ogni incrocio rallenta e guarda prima di entrare.'],
+      ['Yield as the signs require, and to the right where there is no sign.', 'Dai la precedenza come richiedono i segnali, e a destra dove non c\u2019è segnale.'],
+      ['Yield to pedestrians on a crossing.', 'Dai la precedenza ai pedoni sull\u2019attraversamento.'],
+    ],
+    fail: [
+      ['Failing to yield at a junction ends the test at once.', 'Non dare la precedenza a un incrocio conclude subito l\u2019esame.'],
+    ] },
+  { id: 'corr-non-superato', deck: 'corr', q: 'L\u2019esame non è superato.', en: 'You did not pass the test.', sec: 'how',
+    a: 'Può dirmi che errore ho fatto?', aEn: 'Can you tell me what mistake I made?',
+    do: [
+      ['Ask for the reason. The examiner gives it with the result.', 'Chiedi il motivo. L\u2019esaminatore lo comunica con l\u2019esito.'],
+      ['You may try again after one month.', 'Puoi riprovare dopo un mese.'],
+    ],
+    fail: [] },
+];
+
+// The record: { cardId: { m: 1 mastered | 0 back in the drill, t: when } }.
+// Merged card by card, the later choice winning, so two devices that each
+// master different cards keep both.
+const DRIVE_CARDS_KEY = 'patente_drive_cards';
+const DRIVE_HIDE_KEY = 'patente_drive_hide';   // this device only, like the grammar toggle
+function driveCardState() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(DRIVE_CARDS_KEY) || 'null'); } catch { }
+  return o && typeof o === 'object' ? o : {};
+}
+function saveDriveCardState(o) {
+  safeSetItem(DRIVE_CARDS_KEY, JSON.stringify(o));
+  _dpVer++;
+  markSyncDirty();
+}
+function driveCardMastered(id, st = driveCardState()) { return !!(st[id] && st[id].m); }
+function setDriveCardMastered(ids, m) {
+  const st = driveCardState(), now = Date.now();
+  for (const id of [].concat(ids)) st[id] = { m: m ? 1 : 0, t: now };
+  saveDriveCardState(st);
+}
+function mergeDriveCards(raw) {
+  if (raw == null) return false;
+  let theirs = null;
+  try { theirs = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { }
+  if (!theirs || typeof theirs !== 'object') return false;
+  const mine = driveCardState();
+  let changed = false;
+  for (const id in theirs) {
+    const r = theirs[id];
+    if (!r || typeof r !== 'object') continue;
+    if (!mine[id] || Number(r.t || 0) > Number(mine[id].t || 0)) { mine[id] = { m: r.m ? 1 : 0, t: Number(r.t || 0) }; changed = true; }
+  }
+  if (changed) { safeSetItem(DRIVE_CARDS_KEY, JSON.stringify(mine)); _dpVer++; }
+  return changed;
+}
+function driveDeckCards(deck) { return DRIVE_CARDS.filter(c => c.deck === deck); }
+let _dpVer = 0;            // bumps on every change, so the panel knows to redraw
+let _dp = null;            // the drill in progress: { deck, queue: [ids], shown }
+function driveHideText() { try { return localStorage.getItem(DRIVE_HIDE_KEY) === '1'; } catch { return false; } }
+function startDriveDrill(deck) {
+  const st = driveCardState();
+  const ids = driveDeckCards(deck).filter(c => !driveCardMastered(c.id, st)).map(c => c.id);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  _dp = ids.length ? { deck, queue: ids, shown: false } : null;
+  _dpVer++;
+}
+function drivePracticeHtml() {
+  const it = browserPrefersItalian(), L = it ? 'it' : 'en';
+  const st = driveCardState();
+  const e = escHtml;
+  const speak = (text, cls = '') => `<button type="button" class="speak-btn gr-speak dp-speak ${cls}" data-dp="speak" data-speak="${e(text)}" aria-label="${e(vt('stmt.listen'))}" title="${e(vt('stmt.listen'))}">🔊</button>`;
+  if (_dp) {
+    const card = DRIVE_CARDS.find(c => c.id === _dp.queue[0]);
+    const deck = DRIVE_DECKS.find(d => d.id === _dp.deck);
+    const hide = driveHideText() && !_dp.shown;
+    let h = `<div class="dp-card" data-card="${e(card.id)}">` +
+      `<p class="dp-meta"><span>${e(deck[L])}</span><span>${e(t('dp.left', _dp.queue.length))}</span></p>` +
+      `<p class="dp-q">${speak(card.q, 'dp-speak-q')} ` +
+      (hide ? `<span class="dp-audio-only">${e(t('dp.audioOnly'))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>`;
+    if (!_dp.shown) {
+      h += `<p class="dp-actions"><button type="button" class="btn-primary" data-dp="show">${e(t('dp.show'))}</button></p>`;
+    } else {
+      h += `<div class="dp-answer">`;
+      if (!it) h += `<p class="dp-row"><strong>${e(t('dp.means'))}</strong> ${e(card.en)}</p>`;
+      if (card.a) h += `<p class="dp-row"><strong>${e(t('dp.answer'))}</strong> ${speak(card.a)} <span lang="it" class="dp-a-it">${e(card.a)}</span>` +
+        (!it && card.aEn ? `<br><span class="dp-a-en">${e(card.aEn)}</span>` : '') + `</p>`;
+      const list = (rows, tag) => `<${tag}>` + rows.map(r => `<li>${e(r[it ? 1 : 0])}</li>`).join('') + `</${tag}>`;
+      if (card.do && card.do.length) h += `<p class="dp-row"><strong>${e(t('dp.do'))}</strong></p>` + list(card.do, 'ol');
+      if (card.fail && card.fail.length) h += `<p class="dp-row dp-fail-h"><strong>${e(t('dp.fail'))}</strong></p>` + `<div class="dp-fail">` + list(card.fail, 'ul') + `</div>`;
+      if (card.sec && DP_SEC[card.sec]) h += `<p><button type="button" class="link-btn" data-dp="page" data-sec="${e(card.sec)}">${e(t('dp.page'))}</button></p>`;
+      h += `</div><p class="dp-actions">` +
+        `<button type="button" class="btn-primary" data-dp="mastered">${e(t('dp.mastered'))}</button> ` +
+        `<button type="button" class="btn-secondary" data-dp="keep">${e(t('dp.keep'))}</button></p>`;
+    }
+    h += `<p class="dp-foot"><button type="button" class="link-btn" data-dp="stop">${e(t('dp.stop'))}</button></p></div>`;
+    return h;
+  }
+  let h = `<p class="dp-intro">${e(t('dp.intro'))}</p>`;
+  h += `<label class="dp-hide"><input type="checkbox" data-dp="hide"${driveHideText() ? ' checked' : ''}> ${e(t('dp.hide'))}</label>`;
+  for (const d of DRIVE_DECKS) {
+    const cards = driveDeckCards(d.id), done = cards.filter(c => driveCardMastered(c.id, st));
+    const left = cards.length - done.length;
+    h += `<div class="dp-deck" data-deck="${e(d.id)}"><div class="dp-deck-row"><div><strong>${e(d[L])}</strong>` +
+      `<span class="dp-count">${e(t('dp.count', done.length, cards.length))}</span></div>` +
+      (left ? `<button type="button" class="btn-primary" data-dp="begin" data-deck="${e(d.id)}">${e(t(done.length ? 'dp.resume' : 'dp.begin'))}</button>`
+            : `<span class="dp-all">${e(t('dp.all'))}</span>`) + `</div>`;
+    if (done.length) {
+      h += `<details class="dp-done"><summary>${e(t('dp.doneList', done.length))}</summary><ul>` +
+        done.map(c => `<li><span lang="it">${e(c.q)}</span> <button type="button" class="link-btn" data-dp="again" data-card="${e(c.id)}">${e(t('dp.again'))}</button></li>`).join('') +
+        `</ul><p><button type="button" class="link-btn" data-dp="restart" data-deck="${e(d.id)}">${e(t('dp.restart'))}</button></p></details>`;
+    }
+    h += `</div>`;
+  }
+  h += `<p class="dp-note">${e(t('dp.note'))}</p>`;
+  return h;
+}
+function paintDrivePractice(box) {
+  let panel = box.querySelector('.drive-practice');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.className = 'drive-practice';
+    box.insertBefore(panel, box.querySelector('.drive-body'));
+    panel.addEventListener('click', e => {
+      const b = e.target.closest('[data-dp]');
+      if (!b || b.tagName === 'INPUT') return;
+      const act = b.dataset.dp;
+      if (act === 'speak') { speakItalian(b.dataset.speak); return; }
+      if (act === 'begin') {
+        startDriveDrill(b.dataset.deck);
+        // Spoken inside the tap, which iOS requires for speech.
+        if (_dp && driveHideText()) speakItalian(DRIVE_CARDS.find(c => c.id === _dp.queue[0]).q);
+      }
+      else if (act === 'show' && _dp) { _dp.shown = true; _dpVer++; }
+      else if ((act === 'mastered' || act === 'keep') && _dp) {
+        const id = _dp.queue.shift();
+        if (act === 'mastered') setDriveCardMastered(id, true); else _dp.queue.push(id);
+        _dp.shown = false; _dpVer++;
+        if (!_dp.queue.length) _dp = null;
+        else if (driveHideText()) speakItalian(DRIVE_CARDS.find(c => c.id === _dp.queue[0]).q);
+      }
+      else if (act === 'stop') { _dp = null; _dpVer++; }
+      else if (act === 'again') setDriveCardMastered(b.dataset.card, false);
+      else if (act === 'restart') setDriveCardMastered(driveDeckCards(b.dataset.deck).map(c => c.id), false);
+      else if (act === 'page') {
+        const name = DP_SEC[b.dataset.sec][browserPrefersItalian() ? 'it' : 'en'];
+        const body = box.querySelector('.drive-body');
+        const h = body && [...body.querySelectorAll('h3, h4')].find(x => x.textContent.trim().startsWith(name));
+        if (h) { const fold = h.closest('details.dt-fold'); if (fold) fold.open = true; h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+        return;
+      }
+      paintDrivePractice(box);
+      if (act !== 'again' && act !== 'restart') panel.scrollIntoView({ block: 'nearest' });
+    });
+    panel.addEventListener('change', e => {
+      if (e.target.dataset.dp !== 'hide') return;
+      try { localStorage.setItem(DRIVE_HIDE_KEY, e.target.checked ? '1' : '0'); } catch { }
+      _dpVer++;
+    });
+  }
+  const key = (browserPrefersItalian() ? 'it' : 'en') + ':' + _dpVer;
+  if (panel.dataset.rendered === key) return;
+  // The open state of each "Mastered" list survives the redraw.
+  const open = new Set([...panel.querySelectorAll('.dp-deck')].filter(d => d.querySelector('details[open]')).map(d => d.dataset.deck));
+  panel.innerHTML = `<h3 class="dp-title">${escHtml(t('dp.title'))}</h3>` + drivePracticeHtml();
+  open.forEach(id => { const d = panel.querySelector(`.dp-deck[data-deck="${id}"] details`); if (d) d.open = true; });
+  panel.dataset.rendered = key;
+}
 // Each maneuver of the driving test page folds into its own closed disclosure
 // (20261103c, maintainer). The headings of parts 2 and 3 are the circular's
 // own list of maneuvers, roundabouts included, so the fold is by position: the
@@ -11594,6 +12070,7 @@ function mergeFlagsState(incoming, incomingClearedAt, incomingRetired) {
 function mergeSyncSettings(s) {
   if (!s) return;
   mergeSyncRecords(s);   // on their own clocks, whatever the block's gate decides
+  mergeDriveCards(s.driveCards);   // card by card, likewise outside the gate
   if (!(Number(s.t || 0) > Number(localStorage.getItem(SETTINGS_TS_KEY) || 0))) return;  // ours newer/equal
   const set = (k, v) => { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); };
   set(QUICK_KEY, s.abridged);

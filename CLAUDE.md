@@ -7041,6 +7041,46 @@ to areas open to the public, and the two Reference rows whose only source was
   examiner's seat, the wait when a school presents several candidates, the
   identity document. 103 pills.
 
+- **Practice for the driving test (20261104r, maintainer, 2026-12-18:
+  "pedagogically poor ... no practice like there is with the theory").**
+  The page describes the test; the learner needs to drill it. For an
+  experienced driver the issue is not carrying a maneuver out but
+  understanding the Italian and knowing what the examiner expects. A panel
+  "Practice" sits in the driving test box above the page
+  (`paintDrivePractice`, `.drive-practice`, `drivePracticeHtml`). One card
+  per thing the examiner can say (`DRIVE_CARDS`, `DRIVE_DECKS`, inline in
+  app.js). The front is the Italian alone with a 🔊. "Show the answer"
+  reveals the meaning (English, non-Italian browser only), an answer to say
+  where there is one (`a`, `aEn`, with its own 🔊), the steps in order
+  (`do`), what would fail it (`fail`), and a link to the page section
+  (`sec`, `DP_SEC`, which must match the page's headings, straight
+  apostrophes included). Then **Mastered** or **Keep practicing**.
+  - **The learner judges, the app does not grade.** His decision, after he
+    rejected three designs: true/false and multiple choice (the answers are
+    not true or false and must be produced), a four-step ladder with typed
+    and recorded answers, and app-graded tiles (too hard to grade). Do not
+    add grading, typing, recording or speech recognition.
+  - Keep practicing sends the card to the back of the queue; Mastered
+    removes it. Each deck lists its mastered cards with "Practice again"
+    and "Start this deck over". "Hide the Italian text and play the audio
+    only" (`DRIVE_HIDE_KEY`, this device) reads each card aloud inside the
+    tap that shows it, the condition in the car.
+  - The record is `patente_drive_cards`, `{id: {m, t}}`, sent as
+    `settings.driveCards` and merged CARD BY CARD in `mergeDriveCards`,
+    outside the Settings gate, the later choice winning. Card ids are
+    permanent: renaming one orphans its record.
+  - Every line of a card is `[English, Italian]`; an Italian browser gets
+    the Italian and no meaning line. No anecdotes in a card.
+  - **Built so far: step 1 of 3.** Decks `dir` (17 directions in traffic,
+    moving off included) and `corr` (11 corrections). Still to write:
+    Part 1 questions (controls and checks, warning lights with symbols,
+    new-driver rules, breakdowns) and Part 2 maneuvers, the latter to be
+    checked against the instructor's written instructions when they
+    arrive. Content comes from circular 28819 as the page states it and
+    from the theory for turning, yielding and the autostrada; the Italian
+    lines are ordinary Italian, not an examiner's recorded words.
+  `scripts/check_drive_practice.js`, 20 checks in each face.
+
 ## To do (the maintainer's list of larger work set aside)
 
 1. **The explanation pass is complete** (all 25 topics, 2026-10-17). What

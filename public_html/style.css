@@ -524,6 +524,34 @@ body {
 .dash-topics-box > .topic-grid { padding: 1.1rem 1.35rem 1.35rem; margin-bottom: 0; }
 .dash-topics-box > .drive-body { padding: 0 1.35rem 1.35rem; }
 .dash-topics-box > .drive-body h3:first-child { margin-top: .4rem; }
+/* Practice for the driving test (20261104r): the flashcards above the page. */
+.dash-topics-box > .drive-practice { padding: .2rem 1.35rem 1rem; border-bottom: 1px solid var(--border); margin-bottom: .8rem; }
+.drive-practice .dp-title { margin: .6rem 0 .4rem; font-size: 1.05rem; }
+.drive-practice .dp-intro, .drive-practice .dp-note { color: var(--muted-text, var(--muted)); font-size: .92rem; margin: .3rem 0 .6rem; }
+.drive-practice .dp-hide { display: flex; gap: .5rem; align-items: center; font-size: .92rem; margin: .2rem 0 .8rem; }
+.drive-practice .dp-deck { border: 1px solid var(--border); border-radius: 8px; padding: .7rem .8rem; margin: .5rem 0; }
+.drive-practice .dp-deck-row { display: flex; gap: .8rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.drive-practice .dp-count { display: block; color: var(--muted-text, var(--muted)); font-size: .88rem; margin-top: .1rem; }
+.drive-practice .dp-all { color: var(--muted-text, var(--muted)); font-size: .92rem; }
+.drive-practice .dp-done { margin-top: .5rem; font-size: .92rem; }
+.drive-practice .dp-done summary { cursor: pointer; }
+.drive-practice .dp-done ul { margin: .4rem 0; padding-left: 1.1rem; }
+.drive-practice .dp-done li { margin: .25rem 0; }
+.drive-practice .dp-card { border: 2px solid var(--accent-border, var(--border)); border-radius: 10px; padding: .9rem 1rem; margin: .5rem 0; }
+.drive-practice .dp-meta { display: flex; justify-content: space-between; gap: .8rem; color: var(--muted-text, var(--muted)); font-size: .85rem; margin: 0 0 .6rem; }
+.drive-practice .dp-q { font-size: 1.25rem; font-weight: 600; margin: .4rem 0 .9rem; line-height: 1.35; }
+.drive-practice .dp-speak { font-size: 1.15rem; }
+.drive-practice .dp-audio-only { font-size: .95rem; font-weight: 400; color: var(--muted-text, var(--muted)); }
+.drive-practice .dp-answer { border-top: 1px solid var(--border); margin-top: .4rem; padding-top: .6rem; }
+.drive-practice .dp-row { margin: .5rem 0 .2rem; }
+.drive-practice .dp-a-it { font-weight: 600; }
+.drive-practice .dp-a-en { color: var(--muted-text, var(--muted)); }
+.drive-practice .dp-answer ol, .drive-practice .dp-answer ul { margin: .2rem 0 .6rem; padding-left: 1.3rem; }
+.drive-practice .dp-answer li { margin: .25rem 0; }
+.drive-practice .dp-fail { border-left: 3px solid var(--wrong, #c0392b); padding-left: .3rem; }
+.drive-practice .dp-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin: .8rem 0 .2rem; }
+.drive-practice .dp-foot { margin: .6rem 0 0; font-size: .9rem; }
+@media (max-width: 440px) { .dash-topics-box > .drive-practice { padding: .2rem .9rem .9rem; } }
 /* Each maneuver folds on its own (20261103c). */
 .drive-body .dt-fold { border: 1px solid var(--border); border-radius: 8px; margin: .6rem 0; }
 .drive-body .dt-fold > summary { cursor: pointer; padding: .6rem .8rem; list-style-position: inside; }
