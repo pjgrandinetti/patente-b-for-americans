@@ -7118,12 +7118,20 @@ to areas open to the public, and the two Reference rows whose only source was
     washer fluid goes, the hood release, what to do for the temperature
     and battery lights, the hill start and the emergency stop. A new card
     is searched in the bank before it ships.
+  - **Moving off leads Part 2 (20261104w, maintainer: the maneuver that
+    failed him was not in the Part 2 list).** *Vada avanti* sat among the
+    Part 3 directions. It is not one of the circular's four maneuvers, but
+    Part 2 begins with the car standing still, so it is the first thing
+    judged there. The card is now in `p2` with `first: true`, which puts
+    it at the head of that deck's queue whatever the shuffle; its id is
+    still `dir-avanti`, ids being permanent. The page's Part 2 opening
+    says the same in both halves. *Riparta* stays among the directions.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 26 checks in each face.
+  `scripts/check_drive_practice.js`, 27 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

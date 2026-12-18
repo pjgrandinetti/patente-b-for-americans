@@ -88,6 +88,11 @@ setTimeout(()=>{
   w.mergeDriveCards(JSON.stringify({[a]:{m:0,t:200},[b]:{m:0,t:250},[c]:{m:1,t:50}}));
   ok(!w.driveCardMastered(a) && w.driveCardMastered(b) && w.driveCardMastered(c),'the merge is card by card: a later choice wins, an earlier one loses, and a card only the other device knew is kept');
   ok(typeof w.buildProgressBundle().settings.driveCards==='string','the record travels in the sync bundle');
+  // Moving off leads Part 2 (20261104w): it is the first thing judged there.
+  { const lead=cards.find(c=>c.first); let allFirst=true;
+    for(let i=0;i<8;i++){ w.startDriveDrill('p2'); if(w.eval('_dp.queue[0]')!==lead.id) allFirst=false; }
+    w.eval('_dp=null; _dpVer++'); w.renderDashboard();
+    ok(lead && lead.q==='Vada avanti.' && lead.deck==='p2' && allFirst,'"Vada avanti" is in Part 2 and opens that deck every time, whatever the shuffle'); }
   // Reviewer comments (20261104u): none outside reviewer mode, one ⚑ per card inside it.
   P().querySelector('[data-dp=begin]').click();
   ok(!P().querySelector('.entry-flag'),'no ⚑ on a card outside reviewer mode');

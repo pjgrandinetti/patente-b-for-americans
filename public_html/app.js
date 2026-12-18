@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104v';
+const APP_VERSION     = '20261104w';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1808,7 +1808,7 @@ You perform at least two of the four maneuvers below, and at least one of them
 is in reverse. The examiner says which ones and how, naming each in Italian, so
 the Italian name is given beside each one. If you make a mistake in a
 maneuver, the examiner may let you repeat it. A second mistake in the same
-maneuver ends the test.
+maneuver ends the test. Part 2 begins with the car standing still, so the first thing the examiner judges is how you move off. Look in the mirrors, turn your head, and only then go.
 
 Every maneuver begins with a turn signal. The Code (art. 154) requires you to signal in good time before you reverse, turn around, change lanes, pull out or pull over, to keep the signal on for the whole maneuver, and to switch it off when you have finished. Keep both hands on the wheel. The circular allows one hand only while you reverse in a straight line and turn to look back.
 
@@ -2096,7 +2096,7 @@ L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L
 Esegui almeno due delle quattro manovre qui sotto, e almeno una è in
 retromarcia. L'esaminatore dice quali e come. Se sbagli una manovra,
 l'esaminatore può farti ripetere. Un secondo errore nella stessa manovra
-conclude l'esame.
+conclude l'esame. La seconda fase comincia con l'auto ferma, quindi la prima cosa che l'esaminatore valuta è come parti. Guarda negli specchi, gira la testa, e solo allora parti.
 
 Ogni manovra comincia con una freccia. Il Codice (art. 154) impone di segnalare con sufficiente anticipo prima di fare retromarcia, invertire la marcia, cambiare corsia, immetterti nella circolazione o accostare, di tenere la freccia inserita per tutta la manovra e di spegnerla quando hai finito. Tieni entrambe le mani sul volante. La circolare ammette una sola mano soltanto mentre fai retromarcia in linea retta e ti giri per guardare indietro.
 
@@ -11561,6 +11561,14 @@ const DRIVE_CARDS = [
     know: [['For other drivers the limit is 0.5 grams per liter.', 'Per gli altri conducenti il limite è 0,5 grammi per litro.']],
     fail: [] },
   // ── Part 2: the maneuvers ──
+  // Moving off is not one of the circular's four maneuvers, but Part 2 begins
+  // with the car standing still, so it is the first thing judged there. The
+  // card leads the deck (first: true) and keeps the id it had in 'dir'.
+  { id: 'dir-avanti', deck: 'p2', first: true, q: 'Vada avanti.', en: 'Go forward.', sec: 'part1',
+    know: [
+      ['This is how Part 2 begins, with the car standing still. It is judged like any maneuver, even in an empty parking lot and even when you are going straight ahead.', 'La seconda fase comincia così, con l\u2019auto ferma. Viene valutata come ogni manovra, anche in un parcheggio vuoto e anche quando vai dritto.'],
+    ],
+    do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
   { id: 'p2-retro-linea', deck: 'p2', q: 'Faccia retromarcia in linea retta.', en: 'Reverse in a straight line.', sec: 'rev',
     do: [
       ['Look in the interior mirror and the right mirror.', 'Guarda nello specchio interno e nello specchio destro.'],
@@ -11707,7 +11715,6 @@ const DRIVE_CARDS = [
       ['Moving off without looking.', 'Partire senza guardare.'],
     ] },
   // ── Directions in traffic ──
-  { id: 'dir-avanti', deck: 'dir', q: 'Vada avanti.', en: 'Go forward.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
   { id: 'dir-riparta', deck: 'dir', q: 'Riparta.', en: 'Move off again.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
   { id: 'dir-destra', deck: 'dir', q: 'Giri a destra.', en: 'Turn right.', sec: 'part3',
     do: [
@@ -12016,6 +12023,8 @@ function startDriveDrill(deck) {
   const st = driveCardState();
   const ids = driveDeckCards(deck).filter(c => !driveCardMastered(c.id, st)).map(c => c.id);
   for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  // A card marked first leads its deck, whatever the shuffle.
+  ids.sort((a, b) => (DRIVE_CARDS.find(c => c.id === b).first ? 1 : 0) - (DRIVE_CARDS.find(c => c.id === a).first ? 1 : 0));
   _dp = ids.length ? { deck, queue: ids, shown: false } : null;
   _dpVer++;
 }
