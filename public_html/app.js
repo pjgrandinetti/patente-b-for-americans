@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104t';
+const APP_VERSION     = '20261104u';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -11197,6 +11197,13 @@ function entryFlagHtml(number, set, idx) {
 }
 function entryFlagFields(btn, rowEl) {
   const number = btn.dataset.fnum;
+  if (number.startsWith('card: ')) {
+    // A practice card of the driving test: the record carries the whole card.
+    const c = DRIVE_CARDS.find(x => 'card: ' + x.id === number) || {};
+    const side = i => [i ? c.q : c.en, i ? c.a : c.aEn].concat((c.do || []).map(r => r[i]), (c.know || []).map(r => r[i]),
+      (c.fail || []).map(r => r[i])).filter(Boolean).join(' | ');
+    return () => ({ topic: 'Driving test practice', italian: side(1), english: side(0) });
+  }
   if (btn.dataset.ftopic) {
     const text = proseFlagText(rowEl);
     const it = btn.dataset.flang === 'it';
@@ -12041,7 +12048,11 @@ function drivePracticeHtml() {
         `<button type="button" class="btn-primary" data-dp="mastered">${e(t('dp.mastered'))}</button> ` +
         `<button type="button" class="btn-secondary" data-dp="keep">${e(t('dp.keep'))}</button></p>`;
     }
-    h += `<p class="dp-foot"><button type="button" class="link-btn" data-dp="stop">${e(t('dp.stop'))}</button></p></div>`;
+    h += `<p class="dp-foot"><button type="button" class="link-btn" data-dp="stop">${e(t('dp.stop'))}</button></p>`;
+    // Reviewer comments (20261104u, maintainer): one ⚑ for the whole card.
+    const fset = entryFlagSet();
+    if (fset) h += `<div class="dp-flagrow flag-host">${entryFlagHtml('card: ' + card.id, fset).replace('<button ', '<button data-ftopic="Driving test practice" ')}</div>`;
+    h += `</div>`;
     return h;
   }
   let h = `<p class="dp-intro">${e(t('dp.intro'))}</p>`;
@@ -12100,13 +12111,14 @@ function paintDrivePractice(box) {
       paintDrivePractice(box);
       if (act !== 'again' && act !== 'restart') panel.scrollIntoView({ block: 'nearest' });
     });
+    bindEntryFlags(panel);
     panel.addEventListener('change', e => {
       if (e.target.dataset.dp !== 'hide') return;
       try { localStorage.setItem(DRIVE_HIDE_KEY, e.target.checked ? '1' : '0'); } catch { }
       _dpVer++;
     });
   }
-  const key = (browserPrefersItalian() ? 'it' : 'en') + ':' + _dpVer;
+  const key = (browserPrefersItalian() ? 'it' : 'en') + ':' + _dpVer + (entryFlagSet() ? ':rev' : '');
   if (panel.dataset.rendered === key) return;
   // The open state of each "Mastered" list survives the redraw.
   const open = new Set([...panel.querySelectorAll('.dp-deck')].filter(d => d.querySelector('details[open]')).map(d => d.dataset.deck));

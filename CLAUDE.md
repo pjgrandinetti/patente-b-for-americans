@@ -7095,7 +7095,12 @@ to areas open to the public, and the two Reference rows whose only source was
     when they arrive. Content comes from circular 28819 as the page states it and
     from the theory for turning, yielding and the autostrada; the Italian
     lines are ordinary Italian, not an examiner's recorded words.
-  `scripts/check_drive_practice.js`, 22 checks in each face.
+  - **Reviewers can comment on a card (20261104u, maintainer).** In
+    reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
+    numbered `card: <id>`, with the passage categories. The record
+    carries the whole card in both languages (`entryFlagFields`), and
+    `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
+  `scripts/check_drive_practice.js`, 26 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

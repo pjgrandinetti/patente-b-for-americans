@@ -88,5 +88,17 @@ setTimeout(()=>{
   w.mergeDriveCards(JSON.stringify({[a]:{m:0,t:200},[b]:{m:0,t:250},[c]:{m:1,t:50}}));
   ok(!w.driveCardMastered(a) && w.driveCardMastered(b) && w.driveCardMastered(c),'the merge is card by card: a later choice wins, an earlier one loses, and a card only the other device knew is kept');
   ok(typeof w.buildProgressBundle().settings.driveCards==='string','the record travels in the sync bundle');
+  // Reviewer comments (20261104u): none outside reviewer mode, one ⚑ per card inside it.
+  P().querySelector('[data-dp=begin]').click();
+  ok(!P().querySelector('.entry-flag'),'no ⚑ on a card outside reviewer mode');
+  w.localStorage.setItem('patente_dev','1'); w.renderDashboard();
+  const fb=P().querySelector('.dp-card .entry-flag'), cid=P().querySelector('.dp-card').dataset.card;
+  ok(!!fb && fb.dataset.fnum==='card: '+cid,'in reviewer mode the card carries one ⚑, named by the card\'s id');
+  fb.click();
+  const form=P().querySelector('.dp-flagrow > .dev-flag');
+  ok(!!form && !!P().querySelector('.dp-card'),'the ⚑ opens the comment form and the card stays');
+  form.querySelector('.dev-flag-note').value='wrong step'; form.querySelector('.dev-flag-save').click();
+  const rec=w.eval('loadFlags()').find(f=>f.number==='card: '+cid), cc=cards.find(c=>c.id===cid);
+  ok(!!rec && rec.note==='wrong step' && rec.topic==='Driving test practice' && rec.italian.startsWith(cc.q) && rec.english.startsWith(cc.en),'the saved comment carries the card\'s Italian and English');
   console.log(fails?fails+' FAILED':'all passed'); process.exit(fails?1:0);
 },2500);

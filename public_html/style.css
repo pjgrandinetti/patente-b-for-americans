@@ -553,6 +553,8 @@ body {
 .drive-practice .dp-fail { border-left: 3px solid var(--wrong, #c0392b); padding-left: .3rem; }
 .drive-practice .dp-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin: .8rem 0 .2rem; }
 .drive-practice .dp-foot { margin: .6rem 0 0; font-size: .9rem; }
+.drive-practice .dp-flagrow { margin-top: .5rem; text-align: right; }
+.drive-practice .dp-flagrow .dev-flag { text-align: left; }
 @media (max-width: 440px) { .dash-topics-box > .drive-practice { padding: .2rem .9rem .9rem; } }
 /* Each maneuver folds on its own (20261103c). */
 .drive-body .dt-fold { border: 1px solid var(--border); border-radius: 8px; margin: .6rem 0; }
