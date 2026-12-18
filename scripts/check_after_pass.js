@@ -39,7 +39,7 @@ setTimeout(()=>{
   ok(w.document.querySelectorAll('.confetti-layer .confetti').length>50,'confetti the first time');
   w.document.querySelectorAll('.confetti-layer').forEach(e=>e.remove()); w.renderDashboard();
   ok(!w.document.querySelector('.confetti-layer'),'and only the first time on this device');
-  ok(!vis($('nav-resume')),'no Begin or Resume after a pass');
+  ok(vis($('nav-resume')) && /^(Begin|Inizia)$/.test($('nav-resume-label').textContent.trim()) && /driving test|esame di guida/.test($('nav-resume').title),'after a pass Begin starts the driving test practice, not theory work (20261104y)');
   ok(!vis($('daily-loop')),'no daily block (Today, streak, pace, ready date) after a pass (20261030o)');
   { const all=[...w.document.querySelectorAll('#screen-dashboard *')];
     const at=el=>all.indexOf(el);

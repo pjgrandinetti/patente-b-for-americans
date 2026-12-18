@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104x';
+const APP_VERSION     = '20261104y';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -713,6 +713,8 @@ const T = {
   'nav.beginTip':  { en: 'Begin {0}, the first topic at this level', it: 'Inizia {0}, il primo argomento di questo livello' },
   'nav.beginReviewTip': { en: 'Begin today\u2019s review', it: 'Inizia il ripasso di oggi' },
   'nav.resumeReviewTip': { en: 'Go back to today\u2019s review', it: 'Torna al ripasso di oggi' },
+  'nav.beginDriveTip': { en: 'Begin the practice for the driving test', it: 'Inizia gli esercizi per l\u2019esame di guida' },
+  'nav.resumeDriveTip': { en: 'Resume the practice for the driving test', it: 'Riprendi gli esercizi per l\u2019esame di guida' },
   'nav.beginDrillTip': { en: 'Every question is cleared; begin a round of the weak-spot drill', it: 'Tutte le domande sono superate; inizia un giro di ripasso dei punti deboli' },
   'nav.resumeDrillTip': { en: 'Go back to the weak-spot drill, at the question you had reached on any device', it: 'Torna al ripasso dei punti deboli, alla domanda a cui eri arrivato su qualsiasi dispositivo' },
   'study.imageToReview': { en: 'Open the Concepts notes at this sign', it: 'Apri i Concetti su questo segnale' },
@@ -7293,7 +7295,21 @@ function updateResumeButton() {
   const btn = document.getElementById('nav-resume');
   if (!btn || !questions.length) return;
   // Once the theory exam is passed nothing asks for theory work (20261030g).
-  if (theoryPassed()) { btn.classList.add('hidden'); return; }
+  // The button then belongs to the driving test practice (20261104y,
+  // maintainer): Begin before the first card is mastered, Resume after, and
+  // hidden once every card is mastered or the driving test is passed.
+  if (theoryPassed()) {
+    const st = driveCardState();
+    const left = DRIVE_CARDS.filter(c => !driveCardMastered(c.id, st)).length;
+    const show = left > 0 && !drivePassed();
+    btn.classList.toggle('hidden', !show);
+    if (!show) return;
+    const resume = !!_dp || left < DRIVE_CARDS.length;
+    const lab = document.getElementById('nav-resume-label');
+    if (lab) lab.textContent = t(resume ? 'nav.resume' : 'nav.begin');
+    btn.title = t(resume ? 'nav.resumeDriveTip' : 'nav.beginDriveTip');
+    return;
+  }
   if (inReviewPhase()) {
     invalidateDrillMemo();
     const live = liveDailySession();
@@ -7355,6 +7371,7 @@ function liveDrillSession() {
     && session.queue.length > 0 && session.index < session.queue.length;
 }
 function resumeStudy() {
+  if (theoryPassed()) { resumeDrivePractice(); return; }
   if (inReviewPhase()) {
     if (liveDailySession()) {
       // Back to the card that was open, as the drill does.
@@ -12105,6 +12122,30 @@ function drivePracticeHtml() {
   h += `<p class="dp-note">${e(t('dp.note'))}</p>`;
   return h;
 }
+// The nav's Begin or Resume after the theory exam (20261104y): the drill in
+// progress, or else the first deck that still has a card to master, opened in
+// the driving test box on the dashboard.
+function resumeDrivePractice() {
+  if (drivePassed()) return;
+  if (!_dp) {
+    const st = driveCardState();
+    const deck = DRIVE_DECKS.find(d => driveDeckCards(d.id).some(c => !driveCardMastered(c.id, st)));
+    if (!deck) return;
+    startDriveDrill(deck.id);
+    // Spoken inside the tap, which iOS requires for speech.
+    if (_dp && driveHideText()) speakItalian(DRIVE_CARDS.find(c => c.id === _dp.queue[0]).q);
+  }
+  showScreen('dashboard');
+  setNavActive('dashboard');
+  renderDashboard();
+  const box = document.getElementById('dash-drivetest-box');
+  if (!box) return;
+  box.open = true; _driveOpen = true;
+  paintDrivePractice(box);
+  updateResumeButton();
+  const panel = box.querySelector('.drive-practice');
+  requestAnimationFrame(() => { try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { } });
+}
 function paintDrivePractice(box) {
   let panel = box.querySelector('.drive-practice');
   if (!panel) {
@@ -12140,6 +12181,7 @@ function paintDrivePractice(box) {
         return;
       }
       paintDrivePractice(box);
+      updateResumeButton();
       if (act !== 'again' && act !== 'restart') panel.scrollIntoView({ block: 'nearest' });
     });
     bindEntryFlags(panel);

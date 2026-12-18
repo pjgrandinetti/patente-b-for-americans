@@ -7134,12 +7134,24 @@ to areas open to the public, and the two Reference rows whose only source was
     fold. Part 2's opening says "after moving off, at least two of the
     four maneuvers that follow". The card links to it (`DP_SEC.off`).
     109 pills.
+  - **The nav's Begin and Resume start the practice after a pass
+    (20261104y, maintainer: the theory study had the button, so the
+    driving practice should).** `updateResumeButton` used to hide the
+    button once the theory exam was passed (20261030g). It now reads Begin
+    while no card is mastered and no drill is open, Resume after, and is
+    hidden once every card is mastered or the driving test is passed.
+    `resumeStudy` hands over to `resumeDrivePractice`, which returns to
+    the drill in progress or starts the first deck with a card left, shows
+    the dashboard, opens the driving test box and scrolls to the panel.
+    The panel's own actions refresh the button. Nothing else about the
+    after-pass dashboard changed. `check_after_pass.js` asserts Begin for
+    the practice where it asserted no button.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 27 checks in each face.
+  `scripts/check_drive_practice.js`, 32 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

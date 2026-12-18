@@ -88,6 +88,22 @@ setTimeout(()=>{
   w.mergeDriveCards(JSON.stringify({[a]:{m:0,t:200},[b]:{m:0,t:250},[c]:{m:1,t:50}}));
   ok(!w.driveCardMastered(a) && w.driveCardMastered(b) && w.driveCardMastered(c),'the merge is card by card: a later choice wins, an earlier one loses, and a card only the other device knew is kept');
   ok(typeof w.buildProgressBundle().settings.driveCards==='string','the record travels in the sync bundle');
+  // The nav's Begin and Resume (20261104y).
+  { const nb=$('nav-resume'), lab=()=>$('nav-resume-label').textContent.trim(), hid=()=>nb.classList.contains('hidden');
+    w.setDriveCardMastered(cards.map(c=>c.id),false); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); w.updateResumeButton();
+    ok(!hid() && lab()===(IT?'Inizia':'Begin'),'with no card mastered the nav button reads Begin');
+    box.open=false; nb.click();
+    const first=decks[0].id;
+    ok(box.open && !!P().querySelector('.dp-card') && w.eval('_dp.deck')===first && lab()===(IT?'Riprendi':'Resume'),'it opens the driving test box on a card of the first deck, and then reads Resume');
+    const open0=P().querySelector('.dp-card').dataset.card; w.showScreen('exam'); nb.click();
+    ok(P().querySelector('.dp-card').dataset.card===open0 && !$('screen-dashboard').classList.contains('hidden'),'from another screen Resume returns to the same card on the dashboard');
+    P().querySelector('[data-dp=stop]').click();
+    w.setDriveCardMastered(cards.filter(c=>c.deck===first).map(c=>c.id),true); w.renderDashboard(); nb.click();
+    ok(w.eval('_dp.deck')===decks[1].id,'with the first deck mastered it starts the next deck');
+    P().querySelector('[data-dp=stop]').click();
+    w.setDriveCardMastered(cards.map(c=>c.id),true); w.renderDashboard(); w.updateResumeButton();
+    ok(hid(),'with every card mastered the button is hidden');
+    w.setDriveCardMastered(cards.map(c=>c.id),false); w.renderDashboard(); }
   // Moving off leads Part 2 (20261104w): it is the first thing judged there.
   { const lead=cards.find(c=>c.first); let allFirst=true;
     for(let i=0;i<8;i++){ w.startDriveDrill('p2'); if(w.eval('_dp.queue[0]')!==lead.id) allFirst=false; }
