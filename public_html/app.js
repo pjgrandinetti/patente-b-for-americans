@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104y';
+const APP_VERSION     = '20261104z';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -489,7 +489,9 @@ const T = {
   'dp.do':       { en: 'What to do, in order', it: 'Che cosa fare, in ordine' },
   'dp.know':     { en: 'What to know', it: 'Da sapere' },
   'dp.fail':     { en: 'What would fail it', it: 'Che cosa è un errore' },
-  'dp.page':     { en: 'Read this part of the page below', it: 'Leggi questa parte della pagina qui sotto' },
+  'dp.page':     { en: 'Read this part of the driving test page', it: 'Leggi questa parte della pagina sull\u2019esame di guida' },
+  'dp.exit':     { en: '✕ Exit', it: '✕ Esci' },
+  'dp.progress': { en: '{0} of {1} cards mastered', it: '{0} di {1} schede imparate' },
   'dp.mastered': { en: 'Mastered', it: 'Imparata' },
   'dp.keep':     { en: 'Keep practicing', it: 'Da ripassare' },
   'dp.stop':     { en: 'Stop for now', it: 'Interrompi per ora' },
@@ -8226,7 +8228,9 @@ function syncNavProgress() {
   const wrap = document.getElementById('nav-progress-bar');
   if (!wrap) return;
   const onStudy = document.getElementById('screen-study')?.classList.contains('active');
-  const { total, cleared } = onStudy ? studyCardCounts() : { total: 0, cleared: 0 };
+  // The driving test practice has a screen of its own and reports its deck.
+  const onDrive = document.getElementById('screen-drive')?.classList.contains('active');
+  const { total, cleared } = onStudy ? studyCardCounts() : onDrive ? driveDeckCounts() : { total: 0, cleared: 0 };
   wrap.classList.remove('score-warn', 'score-danger');   // a stale class from before 20261004g
   if (!total) { wrap.style.width = '0'; wrap.replaceChildren(); wrap.dataset.sig = ''; return; }
   wrap.style.width = '100%';
@@ -12066,51 +12070,152 @@ function startDriveDrill(deck) {
   _dp = ids.length ? { deck, queue: ids, shown: false } : null;
   _dpVer++;
 }
+// The drill runs on a screen of its own, laid out like the theory study
+// screen (20261104z, maintainer: "it doesn't have the same look and feel as
+// the theory part, with a separate page, and progress bar"): Exit and a
+// progress label at the top, one segment per card of the deck with the
+// mastered ones filled, the card, and the actions underneath. The dashboard
+// panel is the list of decks. The screen is built here, since index.html is
+// cached apart from app.js.
+function ensureDriveScreen() {
+  let scr = document.getElementById('screen-drive');
+  if (scr) return scr;
+  scr = document.createElement('section');
+  scr.id = 'screen-drive';
+  scr.className = 'screen hidden';
+  scr.innerHTML =
+    `<div class="study-header"><button type="button" id="drive-exit" class="btn-ghost" data-dp="stop"></button>` +
+    `<span id="drive-progress-label"></span></div>` +
+    `<div class="study-progress-bar-wrap"><div id="drive-progress-bar" class="study-progress-bar"></div></div>` +
+    `<div id="drive-card" class="card"></div>` +
+    `<div id="drive-actions" class="study-nav"></div>`;
+  const after = document.getElementById('screen-study');
+  after.parentNode.insertBefore(scr, after.nextSibling);
+  bindEntryFlags(scr);
+  scr.addEventListener('click', e => {
+    const b = e.target.closest('[data-dp]');
+    if (!b) return;
+    const act = b.dataset.dp;
+    if (act === 'speak') { speakItalian(b.dataset.speak); return; }
+    if (act === 'page') { openDrivePageAt(b.dataset.sec); return; }
+    if (act === 'stop') { leaveDriveScreen(); return; }
+    if (!_dp) return;
+    if (act === 'show') { _dp.shown = true; _dpVer++; }
+    else if (act === 'mastered' || act === 'keep') {
+      const id = _dp.queue.shift();
+      if (act === 'mastered') setDriveCardMastered(id, true); else _dp.queue.push(id);
+      _dp.shown = false; _dpVer++;
+      if (!_dp.queue.length) { _dp = null; leaveDriveScreen(); return; }
+      // Spoken inside the tap, which iOS requires for speech.
+      if (driveHideText()) speakItalian(DRIVE_CARDS.find(c => c.id === _dp.queue[0]).q);
+    }
+    renderDriveScreen();
+    window.scrollTo(0, 0);
+  });
+  return scr;
+}
+function driveDeckCounts() {
+  if (!_dp) return { total: 0, cleared: 0 };
+  const st = driveCardState(), cards = driveDeckCards(_dp.deck);
+  return { total: cards.length, cleared: cards.filter(c => driveCardMastered(c.id, st)).length };
+}
+function renderDriveScreen() {
+  const scr = ensureDriveScreen();
+  if (!_dp) return;
+  const it = browserPrefersItalian(), L = it ? 'it' : 'en', e = escHtml;
+  const card = DRIVE_CARDS.find(c => c.id === _dp.queue[0]);
+  const deck = DRIVE_DECKS.find(d => d.id === _dp.deck);
+  const { total, cleared } = driveDeckCounts();
+  scr.querySelector('#drive-exit').textContent = t('dp.exit');
+  scr.querySelector('#drive-progress-label').textContent = t('dp.progress', cleared, total);
+  drawCardSegments(scr.querySelector('#drive-progress-bar'), total, cleared, 'study-progress-seg');
+  const speak = (text, cls = '') => `<button type="button" class="speak-btn gr-speak dp-speak ${cls}" data-dp="speak" data-speak="${e(text)}" aria-label="${e(vt('stmt.listen'))}" title="${e(vt('stmt.listen'))}">🔊</button>`;
+  const hide = driveHideText() && !_dp.shown;
+  let h = `<div class="topic-badge">${e(deck[L])}</div>` +
+    (card.img ? `<div class="card-image dp-figure"><img class="dp-img" src="${e(card.img)}" alt=""></div>` : '') +
+    `<p class="dp-q">${speak(card.q, 'dp-speak-q')} ` +
+    (hide ? `<span class="dp-audio-only">${e(t('dp.audioOnly'))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>`;
+  if (_dp.shown) {
+    h += `<div class="dp-answer">`;
+    if (!it) h += `<p class="dp-row"><strong>${e(t('dp.means'))}</strong> ${e(card.en)}</p>`;
+    if (card.a) h += `<p class="dp-row"><strong>${e(t('dp.answer'))}</strong> ${speak(card.a)} <span lang="it" class="dp-a-it">${e(card.a)}</span>` +
+      (!it && card.aEn ? `<br><span class="dp-a-en">${e(card.aEn)}</span>` : '') + `</p>`;
+    const list = (rows, tag) => `<${tag}>` + rows.map(r => `<li>${e(r[it ? 1 : 0])}</li>`).join('') + `</${tag}>`;
+    if (card.know && card.know.length) h += `<p class="dp-row"><strong>${e(t('dp.know'))}</strong></p>` + list(card.know, 'ul');
+    if (card.do && card.do.length) h += `<p class="dp-row"><strong>${e(t('dp.do'))}</strong></p>` + list(card.do, 'ol');
+    if (card.fail && card.fail.length) h += `<p class="dp-row dp-fail-h"><strong>${e(t('dp.fail'))}</strong></p>` + `<div class="dp-fail">` + list(card.fail, 'ul') + `</div>`;
+    if (card.sec && DP_SEC[card.sec]) h += `<p><button type="button" class="link-btn" data-dp="page" data-sec="${e(card.sec)}">${e(t('dp.page'))}</button></p>`;
+    h += `</div>`;
+  }
+  // Reviewer comments (20261104u, maintainer): one ⚑ for the whole card.
+  const fset = entryFlagSet();
+  if (fset) h += `<div class="dp-flagrow flag-host">${entryFlagHtml('card: ' + card.id, fset).replace('<button ', '<button data-ftopic="Driving test practice" ')}</div>`;
+  const box = scr.querySelector('#drive-card');
+  box.dataset.card = card.id;
+  box.className = 'card dp-card';
+  box.innerHTML = h;
+  scr.querySelector('#drive-actions').innerHTML = _dp.shown
+    ? `<button type="button" class="btn-secondary" data-dp="keep">${e(t('dp.keep'))}</button>` +
+      `<button type="button" class="btn-primary dp-right" data-dp="mastered">${e(t('dp.mastered'))}</button>`
+    : `<button type="button" class="btn-primary dp-right" data-dp="show">${e(t('dp.show'))}</button>`;
+  try { syncNavProgress(); } catch { }
+}
+// The queue of a drill left open is brought up to date before it is shown
+// again: a card mastered meanwhile (on another device, or put back and
+// mastered) leaves it, and a card put back into the drill joins its end.
+function refreshDriveQueue() {
+  if (!_dp) return;
+  const st = driveCardState();
+  const want = driveDeckCards(_dp.deck).filter(c => !driveCardMastered(c.id, st)).map(c => c.id);
+  const head = _dp.queue[0];
+  _dp.queue = _dp.queue.filter(id => want.includes(id)).concat(want.filter(id => !_dp.queue.includes(id)));
+  if (_dp.queue[0] !== head) _dp.shown = false;
+  if (!_dp.queue.length) _dp = null;
+  _dpVer++;
+}
+function showDriveScreen() {
+  ensureDriveScreen();
+  showScreen('drive');
+  setNavActive('');
+  renderDriveScreen();
+  updateResumeButton();
+  window.scrollTo(0, 0);
+}
+// Back to the dashboard with the driving test box open, where the decks are.
+function leaveDriveScreen(then) {
+  showScreen('dashboard');
+  setNavActive('dashboard');
+  renderDashboard();
+  const box = document.getElementById('dash-drivetest-box');
+  if (box) { box.open = true; _driveOpen = true; paintDrivePractice(box); }
+  updateResumeButton();
+  requestAnimationFrame(() => { try { then ? then(box) : box && box.scrollIntoView({ block: 'start' }); } catch { } });
+}
+// "Read this part of the page": the drill stays open, and Resume returns to it.
+function openDrivePageAt(sec) {
+  const name = DP_SEC[sec][browserPrefersItalian() ? 'it' : 'en'];
+  leaveDriveScreen(box => {
+    const body = box && box.querySelector('.drive-body');
+    const h = body && [...body.querySelectorAll('h3, h4')].find(x => x.textContent.trim().startsWith(name));
+    if (!h) return;
+    const fold = h.closest('details.dt-fold'); if (fold) fold.open = true;
+    h.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+}
+// The dashboard panel: the decks, each with its count and its Begin or Resume.
 function drivePracticeHtml() {
   const it = browserPrefersItalian(), L = it ? 'it' : 'en';
   const st = driveCardState();
   const e = escHtml;
-  const speak = (text, cls = '') => `<button type="button" class="speak-btn gr-speak dp-speak ${cls}" data-dp="speak" data-speak="${e(text)}" aria-label="${e(vt('stmt.listen'))}" title="${e(vt('stmt.listen'))}">🔊</button>`;
-  if (_dp) {
-    const card = DRIVE_CARDS.find(c => c.id === _dp.queue[0]);
-    const deck = DRIVE_DECKS.find(d => d.id === _dp.deck);
-    const hide = driveHideText() && !_dp.shown;
-    let h = `<div class="dp-card" data-card="${e(card.id)}">` +
-      `<p class="dp-meta"><span>${e(deck[L])}</span><span>${e(t('dp.left', _dp.queue.length))}</span></p>` +
-      (card.img ? `<p class="dp-figure"><img class="dp-img" src="${e(card.img)}" alt=""></p>` : '') +
-      `<p class="dp-q">${speak(card.q, 'dp-speak-q')} ` +
-      (hide ? `<span class="dp-audio-only">${e(t('dp.audioOnly'))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>`;
-    if (!_dp.shown) {
-      h += `<p class="dp-actions"><button type="button" class="btn-primary" data-dp="show">${e(t('dp.show'))}</button></p>`;
-    } else {
-      h += `<div class="dp-answer">`;
-      if (!it) h += `<p class="dp-row"><strong>${e(t('dp.means'))}</strong> ${e(card.en)}</p>`;
-      if (card.a) h += `<p class="dp-row"><strong>${e(t('dp.answer'))}</strong> ${speak(card.a)} <span lang="it" class="dp-a-it">${e(card.a)}</span>` +
-        (!it && card.aEn ? `<br><span class="dp-a-en">${e(card.aEn)}</span>` : '') + `</p>`;
-      const list = (rows, tag) => `<${tag}>` + rows.map(r => `<li>${e(r[it ? 1 : 0])}</li>`).join('') + `</${tag}>`;
-      if (card.do && card.do.length) h += `<p class="dp-row"><strong>${e(t('dp.do'))}</strong></p>` + list(card.do, 'ol');
-      if (card.know && card.know.length) h += `<p class="dp-row"><strong>${e(t('dp.know'))}</strong></p>` + list(card.know, 'ul');
-      if (card.fail && card.fail.length) h += `<p class="dp-row dp-fail-h"><strong>${e(t('dp.fail'))}</strong></p>` + `<div class="dp-fail">` + list(card.fail, 'ul') + `</div>`;
-      if (card.sec && DP_SEC[card.sec]) h += `<p><button type="button" class="link-btn" data-dp="page" data-sec="${e(card.sec)}">${e(t('dp.page'))}</button></p>`;
-      h += `</div><p class="dp-actions">` +
-        `<button type="button" class="btn-primary" data-dp="mastered">${e(t('dp.mastered'))}</button> ` +
-        `<button type="button" class="btn-secondary" data-dp="keep">${e(t('dp.keep'))}</button></p>`;
-    }
-    h += `<p class="dp-foot"><button type="button" class="link-btn" data-dp="stop">${e(t('dp.stop'))}</button></p>`;
-    // Reviewer comments (20261104u, maintainer): one ⚑ for the whole card.
-    const fset = entryFlagSet();
-    if (fset) h += `<div class="dp-flagrow flag-host">${entryFlagHtml('card: ' + card.id, fset).replace('<button ', '<button data-ftopic="Driving test practice" ')}</div>`;
-    h += `</div>`;
-    return h;
-  }
   let h = `<p class="dp-intro">${e(t('dp.intro'))}</p>`;
   h += `<label class="dp-hide"><input type="checkbox" data-dp="hide"${driveHideText() ? ' checked' : ''}> ${e(t('dp.hide'))}</label>`;
   for (const d of DRIVE_DECKS) {
     const cards = driveDeckCards(d.id), done = cards.filter(c => driveCardMastered(c.id, st));
     const left = cards.length - done.length;
+    const live = _dp && _dp.deck === d.id;
     h += `<div class="dp-deck" data-deck="${e(d.id)}"><div class="dp-deck-row"><div><strong>${e(d[L])}</strong>` +
       `<span class="dp-count">${e(t('dp.count', done.length, cards.length))}</span></div>` +
-      (left ? `<button type="button" class="btn-primary" data-dp="begin" data-deck="${e(d.id)}">${e(t(done.length ? 'dp.resume' : 'dp.begin'))}</button>`
+      (left ? `<button type="button" class="btn-primary" data-dp="begin" data-deck="${e(d.id)}">${e(t(done.length || live ? 'dp.resume' : 'dp.begin'))}</button>`
             : `<span class="dp-all">${e(t('dp.all'))}</span>`) + `</div>`;
     if (done.length) {
       h += `<details class="dp-done"><summary>${e(t('dp.doneList', done.length))}</summary><ul>` +
@@ -12122,29 +12227,26 @@ function drivePracticeHtml() {
   h += `<p class="dp-note">${e(t('dp.note'))}</p>`;
   return h;
 }
+// Start or return to a deck's drill, on its own screen.
+function openDriveDeck(deck) {
+  if (_dp && _dp.deck === deck) refreshDriveQueue();
+  if (!_dp || _dp.deck !== deck) {
+    startDriveDrill(deck);
+    if (!_dp) return;
+    // Spoken inside the tap, which iOS requires for speech.
+    if (driveHideText()) speakItalian(DRIVE_CARDS.find(c => c.id === _dp.queue[0]).q);
+  }
+  showDriveScreen();
+}
 // The nav's Begin or Resume after the theory exam (20261104y): the drill in
-// progress, or else the first deck that still has a card to master, opened in
-// the driving test box on the dashboard.
+// progress, or else the first deck that still has a card to master.
 function resumeDrivePractice() {
   if (drivePassed()) return;
-  if (!_dp) {
-    const st = driveCardState();
-    const deck = DRIVE_DECKS.find(d => driveDeckCards(d.id).some(c => !driveCardMastered(c.id, st)));
-    if (!deck) return;
-    startDriveDrill(deck.id);
-    // Spoken inside the tap, which iOS requires for speech.
-    if (_dp && driveHideText()) speakItalian(DRIVE_CARDS.find(c => c.id === _dp.queue[0]).q);
-  }
-  showScreen('dashboard');
-  setNavActive('dashboard');
-  renderDashboard();
-  const box = document.getElementById('dash-drivetest-box');
-  if (!box) return;
-  box.open = true; _driveOpen = true;
-  paintDrivePractice(box);
-  updateResumeButton();
-  const panel = box.querySelector('.drive-practice');
-  requestAnimationFrame(() => { try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { } });
+  refreshDriveQueue();
+  if (_dp) { showDriveScreen(); return; }
+  const st = driveCardState();
+  const deck = DRIVE_DECKS.find(d => driveDeckCards(d.id).some(c => !driveCardMastered(c.id, st)));
+  if (deck) openDriveDeck(deck.id);
 }
 function paintDrivePractice(box) {
   let panel = box.querySelector('.drive-practice');
@@ -12156,42 +12258,22 @@ function paintDrivePractice(box) {
       const b = e.target.closest('[data-dp]');
       if (!b || b.tagName === 'INPUT') return;
       const act = b.dataset.dp;
-      if (act === 'speak') { speakItalian(b.dataset.speak); return; }
-      if (act === 'begin') {
-        startDriveDrill(b.dataset.deck);
-        // Spoken inside the tap, which iOS requires for speech.
-        if (_dp && driveHideText()) speakItalian(DRIVE_CARDS.find(c => c.id === _dp.queue[0]).q);
-      }
-      else if (act === 'show' && _dp) { _dp.shown = true; _dpVer++; }
-      else if ((act === 'mastered' || act === 'keep') && _dp) {
-        const id = _dp.queue.shift();
-        if (act === 'mastered') setDriveCardMastered(id, true); else _dp.queue.push(id);
-        _dp.shown = false; _dpVer++;
-        if (!_dp.queue.length) _dp = null;
-        else if (driveHideText()) speakItalian(DRIVE_CARDS.find(c => c.id === _dp.queue[0]).q);
-      }
-      else if (act === 'stop') { _dp = null; _dpVer++; }
-      else if (act === 'again') setDriveCardMastered(b.dataset.card, false);
-      else if (act === 'restart') setDriveCardMastered(driveDeckCards(b.dataset.deck).map(c => c.id), false);
-      else if (act === 'page') {
-        const name = DP_SEC[b.dataset.sec][browserPrefersItalian() ? 'it' : 'en'];
-        const body = box.querySelector('.drive-body');
-        const h = body && [...body.querySelectorAll('h3, h4')].find(x => x.textContent.trim().startsWith(name));
-        if (h) { const fold = h.closest('details.dt-fold'); if (fold) fold.open = true; h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
-        return;
+      if (act === 'begin') { openDriveDeck(b.dataset.deck); return; }
+      if (act === 'again') setDriveCardMastered(b.dataset.card, false);
+      else if (act === 'restart') {
+        setDriveCardMastered(driveDeckCards(b.dataset.deck).map(c => c.id), false);
+        if (_dp && _dp.deck === b.dataset.deck) { _dp = null; _dpVer++; }
       }
       paintDrivePractice(box);
       updateResumeButton();
-      if (act !== 'again' && act !== 'restart') panel.scrollIntoView({ block: 'nearest' });
     });
-    bindEntryFlags(panel);
     panel.addEventListener('change', e => {
       if (e.target.dataset.dp !== 'hide') return;
       try { localStorage.setItem(DRIVE_HIDE_KEY, e.target.checked ? '1' : '0'); } catch { }
       _dpVer++;
     });
   }
-  const key = (browserPrefersItalian() ? 'it' : 'en') + ':' + _dpVer + (entryFlagSet() ? ':rev' : '');
+  const key = (browserPrefersItalian() ? 'it' : 'en') + ':' + _dpVer;
   if (panel.dataset.rendered === key) return;
   // The open state of each "Mastered" list survives the redraw.
   const open = new Set([...panel.querySelectorAll('.dp-deck')].filter(d => d.querySelector('details[open]')).map(d => d.dataset.deck));

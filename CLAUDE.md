@@ -7146,12 +7146,33 @@ to areas open to the public, and the two Reference rows whose only source was
     The panel's own actions refresh the button. Nothing else about the
     after-pass dashboard changed. `check_after_pass.js` asserts Begin for
     the practice where it asserted no button.
+  - **The drill has a screen of its own, laid out like the study screen
+    (20261104z, maintainer: "it doesn't have the same look and feel as the
+    theory part, with a separate page, and progress bar").** It ran inline
+    in the dashboard box for a day. `ensureDriveScreen` builds
+    `#screen-drive` in JS (index.html is cached apart) and it reuses the
+    study screen's own classes: `.study-header` with ✕ Exit and the label
+    "N of M cards mastered", `.study-progress-bar` drawn by
+    `drawCardSegments` with one segment per card of the deck and the
+    mastered ones filled, `.card` with the deck in a `.topic-badge`, and
+    `.study-nav` holding Show the answer, then Keep practicing and
+    Mastered. The nav's progress line reports the deck too
+    (`syncNavProgress`, `driveDeckCounts`). The dashboard panel is now the
+    deck list alone; Begin or Resume on a deck opens the screen
+    (`openDriveDeck`). Exit, and the last card mastered, return to the
+    dashboard with the box open (`leaveDriveScreen`). Exit keeps the drill
+    in memory, and `refreshDriveQueue` brings its queue up to date before
+    it is shown again, so a card mastered or put back meanwhile is
+    handled. "Read this part of the driving test page" goes to the page
+    and keeps the drill for Resume. The reviewer's ⚑ sits in the card.
+    `.link-btn` was styled only inside the exam date box; it now covers
+    the panel and this screen.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 32 checks in each face.
+  `scripts/check_drive_practice.js`, 35 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

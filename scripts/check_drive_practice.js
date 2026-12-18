@@ -23,10 +23,13 @@ setTimeout(()=>{
   w.italianoComplete=()=>true; w.renderDashboard();
   $('exam-date-box').querySelector('[data-ed=pass]').click();
   const box=$('dash-drivetest-box'); box.open=true; box.dispatchEvent(new w.Event('toggle'));
-  const P=()=>box.querySelector('.drive-practice');
+  // The decks are in the box's panel; the drill is on its own screen. P() looks in whichever is showing.
+  const panel=()=>box.querySelector('.drive-practice'), scr=()=>$('screen-drive');
+  const onDrive=()=>!!scr() && scr().classList.contains('active');
+  const P=()=>({querySelector:s=>(onDrive()?scr():panel()).querySelector(s), querySelectorAll:s=>(onDrive()?scr():panel()).querySelectorAll(s)});
   const cards=w.eval('DRIVE_CARDS'), decks=w.eval('DRIVE_DECKS');
   const said=[]; w.speakItalian=t=>said.push(t);
-  ok(!!P() && P().nextElementSibling===box.querySelector('.drive-body'),'the practice panel sits above the page');
+  ok(!!panel() && panel().nextElementSibling===box.querySelector('.drive-body') && !onDrive(),'the deck list sits above the page, and no drill screen is showing');
   // The content itself.
   const ids=new Set(cards.map(c=>c.id));
   ok(ids.size===cards.length && cards.every(c=>decks.some(d=>d.id===c.deck)),'every card has its own id and a deck: '+cards.length+' cards in '+decks.length+' decks');
@@ -45,23 +48,26 @@ setTimeout(()=>{
   // A card: the front holds the Italian alone.
   rows[0].querySelector('[data-dp=begin]').click();
   let card=P().querySelector('.dp-card'); const first=cards.find(c=>c.id===card.dataset.card);
-  ok(card.querySelector('.dp-q-it').textContent===first.q && !card.querySelector('.dp-answer') && !card.textContent.includes(first.en) && !!card.querySelector('[data-dp=show]'),'the front shows the Italian and a Show button, with no meaning and no answer');
+  { const n=cards.filter(c=>c.deck===decks[0].id).length, segs=scr().querySelectorAll('#drive-progress-bar .study-progress-seg');
+    ok(onDrive() && $('screen-dashboard').classList.contains('hidden') && /^✕ (Exit|Esci)$/.test(scr().querySelector('.study-header #drive-exit').textContent) && !!scr().querySelector('.topic-badge') && scr().querySelector('#drive-card').classList.contains('card'),'the drill opens on a screen of its own, with the study screen\'s header, badge and card (20261104z)');
+    ok(new RegExp('^0 (of|di) '+n+' ').test($('drive-progress-label').textContent) && (segs.length===n || segs.length===1) && !scr().querySelector('.study-progress-seg.is-done'),'the progress label and bar count the deck\'s cards: '+$('drive-progress-label').textContent); }
+  ok(card.querySelector('.dp-q-it').textContent===first.q && !card.querySelector('.dp-answer') && !card.textContent.includes(first.en) && !!P().querySelector('[data-dp=show]'),'the front shows the Italian and a Show button, with no meaning and no answer');
   card.querySelector('.dp-speak-q').click();
   ok(said[said.length-1]===first.q,'the 🔊 reads the Italian');
-  card.querySelector('[data-dp=show]').click(); card=P().querySelector('.dp-card');
+  P().querySelector('[data-dp=show]').click(); card=P().querySelector('.dp-card');
   const ans=card.querySelector('.dp-answer');
   ok(!!ans && (IT ? !ans.textContent.includes(first.en) : ans.textContent.includes(first.en)) && ans.querySelectorAll('ol li').length===(first.do||[]).length && ans.querySelectorAll('.dp-fail li').length===first.fail.length && (!first.do || ans.querySelector('ol li').textContent===first.do[0][IT?1:0]) && (!first.know || [...ans.querySelectorAll('ul li')].some(li=>li.textContent===first.know[0][IT?1:0])),'the answer shows the meaning ('+(IT?'none for an Italian browser':'English')+'), the steps in order and what fails it, in the reader\'s language');
-  ok(!!card.querySelector('[data-dp=mastered]') && !!card.querySelector('[data-dp=keep]') && !card.querySelector('[data-dp=show]'),'then Mastered and Keep practicing');
+  ok(!!P().querySelector('[data-dp=mastered]') && !!P().querySelector('[data-dp=keep]') && !P().querySelector('[data-dp=show]'),'then Mastered and Keep practicing');
   // Keep practicing sends the card to the back; Mastered takes it out.
   const n0=w.eval('_dp.queue.length');
-  card.querySelector('[data-dp=keep]').click();
+  P().querySelector('[data-dp=keep]').click();
   ok(w.eval('_dp.queue.length')===n0 && w.eval('_dp.queue[_dp.queue.length-1]')===first.id && !P().querySelector('.dp-answer'),'Keep practicing puts the card at the back, and the next card opens with its answer hidden');
   const second=P().querySelector('.dp-card').dataset.card;
   P().querySelector('[data-dp=show]').click(); P().querySelector('[data-dp=mastered]').click();
-  ok(w.eval('_dp.queue.length')===n0-1 && w.driveCardMastered(second) && !w.driveCardMastered(first.id),'Mastered takes the card out of the drill and records it');
+  ok(w.eval('_dp.queue.length')===n0-1 && w.driveCardMastered(second) && !w.driveCardMastered(first.id) && /^1 /.test($('drive-progress-label').textContent) && scr().querySelectorAll('.study-progress-seg.is-done').length===1,'Mastered takes the card out of the drill, records it, and moves the progress bar');
   P().querySelector('[data-dp=stop]').click();
   const row0=P().querySelector('.dp-deck');
-  ok(!P().querySelector('.dp-card') && /^1 /.test(row0.querySelector('.dp-count').textContent) && row0.querySelector('[data-dp=begin]').textContent===(IT?'Riprendi':'Resume') && row0.querySelectorAll('.dp-done li').length===1,'Stop returns to the decks: 1 mastered, Resume, and the mastered card listed');
+  ok(!onDrive() && !$('screen-dashboard').classList.contains('hidden') && box.open && /^1 /.test(row0.querySelector('.dp-count').textContent) && row0.querySelector('[data-dp=begin]').textContent===(IT?'Riprendi':'Resume') && row0.querySelectorAll('.dp-done li').length===1,'Exit returns to the dashboard with the box open: 1 mastered, Resume, and the mastered card listed');
   // Practice again puts one back; the drill then holds it.
   row0.querySelector('[data-dp=again]').click();
   ok(!w.driveCardMastered(second) && /^0 /.test(P().querySelector('.dp-count').textContent),'Practice again puts a mastered card back');
@@ -71,7 +77,7 @@ setTimeout(()=>{
   P().querySelector('[data-dp=begin]').click();
   P().querySelector('[data-dp=show]').click(); P().querySelector('[data-dp=mastered]').click();
   const r=P().querySelector('.dp-deck');
-  ok(!P().querySelector('.dp-card') && !r.querySelector('[data-dp=begin]') && !!r.querySelector('.dp-all'),'the last card mastered ends the drill, and the deck reads All mastered');
+  ok(!onDrive() && !r.querySelector('[data-dp=begin]') && !!r.querySelector('.dp-all'),'the last card mastered ends the drill, and the deck reads All mastered');
   r.querySelector('[data-dp=restart]').click();
   ok(all.every(c=>!w.driveCardMastered(c.id)) && !!P().querySelector('.dp-deck [data-dp=begin]'),'Start this deck over puts every card back');
   // Audio only.
@@ -79,7 +85,7 @@ setTimeout(()=>{
   said.length=0; P().querySelector('[data-dp=begin]').click();
   card=P().querySelector('.dp-card'); const c3=cards.find(c=>c.id===card.dataset.card);
   ok(!card.querySelector('.dp-q-it') && !!card.querySelector('.dp-audio-only') && said[0]===c3.q,'with the text hidden the front shows no Italian and the card is read aloud');
-  card.querySelector('[data-dp=show]').click();
+  P().querySelector('[data-dp=show]').click();
   ok(P().querySelector('.dp-q-it').textContent===c3.q,'and the answer shows the Italian text');
   P().querySelector('[data-dp=stop]').click();
   // Sync: card by card, the later choice wins, and both devices' cards are kept.
@@ -94,9 +100,9 @@ setTimeout(()=>{
     ok(!hid() && lab()===(IT?'Inizia':'Begin'),'with no card mastered the nav button reads Begin');
     box.open=false; nb.click();
     const first=decks[0].id;
-    ok(box.open && !!P().querySelector('.dp-card') && w.eval('_dp.deck')===first && lab()===(IT?'Riprendi':'Resume'),'it opens the driving test box on a card of the first deck, and then reads Resume');
+    ok(onDrive() && !!P().querySelector('.dp-card') && w.eval('_dp.deck')===first && lab()===(IT?'Riprendi':'Resume'),'it opens the drill screen on a card of the first deck, and then reads Resume');
     const open0=P().querySelector('.dp-card').dataset.card; w.showScreen('exam'); nb.click();
-    ok(P().querySelector('.dp-card').dataset.card===open0 && !$('screen-dashboard').classList.contains('hidden'),'from another screen Resume returns to the same card on the dashboard');
+    ok(onDrive() && P().querySelector('.dp-card').dataset.card===open0,'from another screen Resume returns to the same card');
     P().querySelector('[data-dp=stop]').click();
     w.setDriveCardMastered(cards.filter(c=>c.deck===first).map(c=>c.id),true); w.renderDashboard(); nb.click();
     ok(w.eval('_dp.deck')===decks[1].id,'with the first deck mastered it starts the next deck');
@@ -109,10 +115,16 @@ setTimeout(()=>{
     for(let i=0;i<8;i++){ w.startDriveDrill('p2'); if(w.eval('_dp.queue[0]')!==lead.id) allFirst=false; }
     w.eval('_dp=null; _dpVer++'); w.renderDashboard();
     ok(lead && lead.q==='Vada avanti.' && lead.deck==='p2' && allFirst,'"Vada avanti" is in Part 2 and opens that deck every time, whatever the shuffle'); }
+  // The link into the page leaves the drill open (20261104z).
+  { w.setDriveCardMastered(cards.map(c=>c.id),false); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
+    panel().querySelector('[data-dp=begin][data-deck=p2]').click(); P().querySelector('[data-dp=show]').click();
+    P().querySelector('[data-dp=page]').click();
+    ok(!onDrive() && box.open && !!w.eval('_dp') && w.eval('_dp.shown'),'"Read this part of the page" goes to the dashboard and keeps the drill for Resume');
+    $('nav-resume').click(); P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   // Reviewer comments (20261104u): none outside reviewer mode, one ⚑ per card inside it.
   P().querySelector('[data-dp=begin]').click();
   ok(!P().querySelector('.entry-flag'),'no ⚑ on a card outside reviewer mode');
-  w.localStorage.setItem('patente_dev','1'); w.renderDashboard();
+  w.localStorage.setItem('patente_dev','1'); w.renderDriveScreen();
   const fb=P().querySelector('.dp-card .entry-flag'), cid=P().querySelector('.dp-card').dataset.card;
   ok(!!fb && fb.dataset.fnum==='card: '+cid,'in reviewer mode the card carries one ⚑, named by the card\'s id');
   fb.click();
