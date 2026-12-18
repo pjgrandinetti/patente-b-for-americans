@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104o';
+const APP_VERSION     = '20261104p';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1759,7 +1759,7 @@ let you drive a manual.
 The test car must have dual controls, at least for the clutch and the brake,
 and reach at least 100 km/h. A driving school's student takes the test in a car
 registered to the school, and a private candidate in a school's car or one
-rented without a driver.
+rented without a driver. The car may not be the one from your lessons. Before the test day, ask the school which car will be used. If you have not driven it, ask for a few minutes in it before the test, to find where the clutch engages and where the controls for the lights, the horn and the hood are.
 
 A candidate from outside the EU must show a valid residence permit (*permesso
 di soggiorno*) at the driving test ([circular 41095 of 29 December 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
@@ -2055,7 +2055,7 @@ consente di guidare un'auto con cambio manuale.
 L'auto d'esame deve avere i doppi comandi, almeno per frizione e freno, e
 raggiungere almeno 100 km/h. L'allievo di un'autoscuola sostiene l'esame su
 un'auto intestata alla scuola, il privatista su un'auto di un'autoscuola o
-noleggiata senza conducente.
+noleggiata senza conducente. L'auto può non essere quella delle guide. Prima del giorno dell'esame, chiedi alla scuola quale auto sarà usata. Se non l'hai mai guidata, chiedi qualche minuto per provarla prima dell'esame, per trovare il punto di stacco della frizione e i comandi delle luci, del clacson e del cofano.
 
 Un candidato non comunitario deve presentare all'esame di guida un permesso di
 soggiorno in corso di validità ([circolare 41095 del 29 dicembre 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).

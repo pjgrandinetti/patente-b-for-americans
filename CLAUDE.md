@@ -7024,6 +7024,10 @@ to areas open to the public, and the two Reference rows whose only source was
   new-driver limits, a breakdown) and what to do, with no account of who
   was asked what. A report is a reason to add preparation and is recorded
   here, never told on the screen.
+  **The test car may differ from the lessons' car (20261104p).** The
+  test car paragraph of "How the test works" says so in both halves, and
+  tells the reader to ask the school which car will be used and for a few
+  minutes in it beforehand. No rule read requires the same car.
 
 ## To do (the maintainer's list of larger work set aside)
 
