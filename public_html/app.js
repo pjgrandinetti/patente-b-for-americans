@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104u';
+const APP_VERSION     = '20261104v';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -11367,6 +11367,7 @@ const DRIVE_CARDS = [
     do: [
       ['Fasten the belt before you start the engine.', 'Allaccia la cintura prima di avviare il motore.'],
       ['Set its height, if the car allows it, so that it crosses your shoulder and not your neck.', 'Regolane l\u2019altezza, se l\u2019auto lo consente, in modo che passi sulla spalla e non sul collo.'],
+      ['Check that your passengers have fastened theirs.', 'Controlla che i passeggeri abbiano allacciato le loro.'],
     ],
     fail: [['Driving without the seat belt ends the test at once.', 'Guidare senza cintura conclude subito l\u2019esame.']] },
   { id: 'p1-sedile', deck: 'p1', q: 'Regoli il sedile e gli specchi.', en: 'Adjust the seat and the mirrors.', sec: 'part1',
@@ -11725,12 +11726,12 @@ const DRIVE_CARDS = [
     do: [
       ['Look in the interior mirror and the left mirror, and turn your head to the left.', 'Guarda nello specchio interno e nello specchio sinistro, e gira la testa a sinistra.'],
       ['Signal left in good time.', 'Metti la freccia a sinistra con sufficiente anticipo.'],
-      ['Move toward the center of the road, or into the left lane on a one-way road.', 'Portati verso il centro della strada, o nella corsia di sinistra su una strada a senso unico.'],
-      ['Yield to oncoming vehicles and to pedestrians crossing the road you are entering.', 'Dai la precedenza ai veicoli che arrivano di fronte e ai pedoni che attraversano la strada in cui entri.'],
-      ['Turn without cutting the corner, then switch the signal off.', 'Gira senza tagliare la curva, poi spegni la freccia.'],
+      ['On a two-way road, move toward the center of the carriageway. On a one-way road, keep to the left edge.', 'Su una strada a doppio senso, avvicinati al centro della carreggiata. Su una strada a senso unico, tieniti sul margine sinistro.'],
+      ['Yield to vehicles coming from the right and to oncoming vehicles, unless a sign says otherwise. Yield to pedestrians crossing the road you are entering.', 'Dai la precedenza ai veicoli che arrivano da destra e a quelli che arrivano di fronte, salvo diversa segnalazione. Dai la precedenza ai pedoni che attraversano la strada in cui entri.'],
+      ['Turn leaving the center of the junction on your right, without cutting the corner. Then switch the signal off.', 'Gira lasciando il centro dell\u2019incrocio alla tua destra, senza tagliare la curva. Poi spegni la freccia.'],
     ],
     fail: [
-      ['Turning across an oncoming vehicle that has priority.', 'Girare davanti a un veicolo di fronte che ha la precedenza.'],
+      ['Turning across a vehicle that has priority, from the right or from ahead.', 'Girare davanti a un veicolo che ha la precedenza, da destra o di fronte.'],
       ['Turning without a signal, or without looking.', 'Girare senza freccia, o senza guardare.'],
       ['Cutting the corner into the lane for oncoming traffic.', 'Tagliare la curva entrando nella corsia del senso opposto.'],
     ] },
@@ -11792,7 +11793,7 @@ const DRIVE_CARDS = [
   { id: 'dir-rot1', deck: 'dir', q: 'Alla rotatoria prenda la prima uscita.', en: 'At the roundabout, take the first exit.', sec: 'round',
     do: [
       ['Approach near the right edge, slowly, and signal right as you approach.', 'Avvicinati tenendo il margine destro, piano, e metti la freccia a destra mentre ti avvicini.'],
-      ['Yield at the entrance where the sign says so.', 'Dai la precedenza all\u2019ingresso dove il segnale lo indica.'],
+      ['Yield at the entrance where the sign says so. Where there is no sign, yield to the right.', 'Dai la precedenza all\u2019ingresso dove il segnale lo indica. Dove non c\u2019è segnale, dai la precedenza a destra.'],
       ['Keep to the right lane and keep the signal on until you have left.', 'Tieni la corsia di destra e lascia la freccia inserita finché non sei uscito.'],
     ],
     fail: [
@@ -11869,7 +11870,7 @@ const DRIVE_CARDS = [
     ] },
   { id: 'dir-spenga', deck: 'dir', q: 'Spenga il motore. Può scendere.', en: 'Turn off the engine. You may get out.', sec: 'part3',
     do: [
-      ['Apply the parking brake and turn off the engine.', 'Inserisci il freno a mano e spegni il motore.'],
+      ['Apply the parking brake, select first gear and turn off the engine.', 'Inserisci il freno a mano, inserisci la prima e spegni il motore.'],
       ['Before you open the door, look in the left mirror and turn your head.', 'Prima di aprire la porta, guarda nello specchio sinistro e gira la testa.'],
       ['Open the door only when no vehicle or cyclist is coming.', 'Apri la porta solo quando non arriva nessun veicolo o ciclista.'],
     ],

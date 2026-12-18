@@ -7095,6 +7095,29 @@ to areas open to the public, and the two Reference rows whose only source was
     when they arrive. Content comes from circular 28819 as the page states it and
     from the theory for turning, yielding and the autostrada; the Italian
     lines are ordinary Italian, not an examiner's recorded words.
+  - **The cards were read against the bank (20261104v, maintainer's
+    question, 2026-12-18).** Every factual claim was searched in the live
+    statements. Four cards were corrected to the bank's own wording: the
+    left turn (toward the center on a two-way road, the LEFT EDGE on a
+    one-way road, 22803 and 22851; yield to the right as well as to
+    oncoming traffic, 22806 and 20980; leave the center of the junction
+    on your right, 22850), parking (the brake AND the lowest gear, 23704),
+    the belt (check the passengers', 23637) and the roundabout with no
+    sign (yield to the right, 22946). Confirmed as written: the triangle
+    at 50 m and visible from 100 m (23831, 23833), the vest (23845 to
+    23851), tire pressure cold (25233), the documents (23631), the mirrors
+    after the seat and never in motion (23003, 23022), the yellow light
+    (21001), the deceleration lane from its start (23890), reversing
+    yields to everyone (22882), the rear fog light (24152), the new-driver
+    100 and 90 (22357, 22358) and every warning light (cards 4588 to
+    4592). NOT in the bank, and so resting on other grounds: the zero
+    alcohol limit for a new driver (Code art. 186-bis c. 1 a, read in
+    `sources/285_1992.pdf`; the bank tests zero only for a combination
+    over 3.5 t), 112 (topic 17's notes), and, on ordinary knowledge of
+    cars with no source, how to check the oil and the coolant, where the
+    washer fluid goes, the hood release, what to do for the temperature
+    and battery lights, the hill start and the emergency stop. A new card
+    is searched in the bank before it ships.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record
