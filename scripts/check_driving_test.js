@@ -40,7 +40,7 @@ setTimeout(()=>{
   if(!IT){
     const lis=[...body.querySelectorAll('[data-rb]')];
     const withPill=lis.filter(e=>e.querySelector(':scope > .rb-it')).length;
-    ok(withPill===97,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
+    ok(withPill===98,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
     { const fear=lis.find(e=>/^Many learners dread driving on the autostrada/.test(e.textContent)), fp=fear&&fear.querySelector(':scope > .rb-it');
       if(fp) fp.click();
       const host=fear&&fear.closest('li');
@@ -61,7 +61,7 @@ setTimeout(()=>{
       w.speakItalian=t=>said.push(t);
       const accosti=sp.find(b=>b.dataset.speak==='Accosti a destra.'); if(accosti) accosti.click();
       const tail=body.innerHTML.slice(body.innerHTML.indexOf('Directions the examiner gives'));
-      ok(dh===8 && sp.length===24 && !/rb-it/.test(tail) && said[0]==='Accosti a destra.','the examiner\'s directions (20261031e): last, 24 lines each with a 🔊 that reads its Italian, and no pill'); }
+      ok(dh===8 && sp.length===49 && !/rb-it/.test(tail) && said[0]==='Accosti a destra.','the examiner\'s directions (20261031e): last, 49 lines each with a 🔊 that reads its Italian, and no pill'); }
     const first=body.querySelector('.rb-it'); first.click();
     ok(/circolare 28819/.test(first.nextElementSibling.textContent),'the first pill opens its own Italian twin');
     ok(['Reversing (retromarcia)','Turning around (inversione di marcia)','Parking (parcheggio)','Stopping at a given point (frenata di precisione)'].every(h=>[...body.querySelectorAll('h4')].some(e=>e.textContent===h)) && /a pettine/.test(txt) && /a spina di pesce/.test(txt),'each maneuver carries the Italian name the examiner uses (20261030n)');

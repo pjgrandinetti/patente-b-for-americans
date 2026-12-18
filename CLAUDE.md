@@ -6984,6 +6984,31 @@ to areas open to the public, and the two Reference rows whose only source was
   dropped at the next save. The school's record is where the hours are
   counted. Do not bring a lessons tracker back unasked.
 
+- **The driving test page against a real test (20261104m, 2026-12-18, one
+  candidate's account).** Two things the page did not prepare for. The
+  examiner opened with questions asked aloud in Italian (the new-driver
+  limits, how long they last, the dashboard warning lights, the brake
+  warning light on the autostrada), where Part 1 had said "This part is not
+  a theory test"; and the test ended at the first move-off, in an empty
+  parking lot going straight ahead, because the candidate checked the
+  mirrors and did not turn his head to the side window, twice, not having
+  understood the correction. Changed, in both halves where the text is
+  shared: Part 1's opening says the circular does not describe a theory
+  test and that an examiner may still ask questions aloud; a paragraph
+  "Before the car moves." / "Prima che l'auto si muova." closes Part 1
+  (mirrors, then the head, at every start from a standstill, judged as a
+  check made and not as a way that was clear); Summary points 2 and 3
+  follow. English only, at the head of "Directions the examiner gives":
+  "If you do not understand, or the examiner stops you" (nine lines, the
+  first two for the candidate to say) and "Questions asked aloud, with
+  answers" (fifteen lines, each question followed by an answer to say),
+  plus *Vada avanti* among the directions. 49 spoken lines, 98 pills.
+  The Italian lines are ordinary Italian, not the examiner's recorded
+  words, and the breakdown answer follows the theory (emergency lane or
+  lay-by, hazard lights, vest, roadside assistance) with no source for what
+  an examiner accepts; both groups say to ask the instructor. One account
+  from one office, so every sentence says "may" or "one candidate".
+
 ## To do (the maintainer's list of larger work set aside)
 
 1. **The explanation pass is complete** (all 25 topics, 2026-10-17). What

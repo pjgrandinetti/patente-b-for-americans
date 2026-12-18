@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104l';
+const APP_VERSION     = '20261104m';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1767,8 +1767,7 @@ The receipt for a permit application or renewal counts as the permit.
 
 ## Part 1: getting ready to drive
 
-This part is not a theory test. The examiner watches you prepare the car the
-way a careful driver does.
+The examiner watches you prepare the car the way a careful driver does. The circular does not describe this part as a theory test. An examiner may still open with questions asked aloud, in Italian. One candidate was asked the speed limits for a new driver, how long the new-driver rules last, what the dashboard warning lights mean, and what to do if the brake warning light comes on on the autostrada. The questions and their answers in Italian are at the end of this page.
 
 - Adjust the seat for distance from the pedals and the wheel, then its height and the angle of the backrest.
 - Adjust the interior mirror and both side mirrors.
@@ -1778,6 +1777,8 @@ way a careful driver does.
 - Know how to open the hood and how the child locks work.
 - Be ready to check or use at least two items the examiner picks at random. They are the tires, the steering, the brakes, the horn and lights, and the fluid levels (oil, coolant, brake fluid and washer fluid).
 - Be ready to switch on the low beams, high beams, turn signals, hazard lights and fog lights, and to sound the horn.
+
+**Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. One candidate checked the mirrors only at the first move-off, did the same when asked to repeat it, and the test ended there.
 
 ## Part 2: the maneuvers
 
@@ -1939,8 +1940,8 @@ pass, you receive your license there and then.
 ## Summary
 
 1. The test has three parts, in order: preparing the car, at least two maneuvers with one in reverse, and 25 minutes in traffic. You must pass each part to go on to the next.
-2. Prepare the car the way a careful driver does. Adjust the seat, mirrors, seat belt and head restraint, and be ready to show the lights, the horn and two checks the examiner picks.
-3. In every maneuver, look before you move, and let the examiner see you look. A second mistake in the same maneuver ends the test.
+2. Prepare the car the way a careful driver does. Adjust the seat, mirrors, seat belt and head restraint, and be ready to show the lights, the horn and two checks the examiner picks. The examiner may also ask questions aloud.
+3. Every time the car leaves a standstill, and in every maneuver, look in the mirrors and turn your head before you move, and let the examiner see you look. A second mistake in the same maneuver ends the test.
 4. Turn around in several moves even on a wide road, and park without touching anything or blocking traffic.
 5. At a roundabout, yield on entering where the sign says so. On a single-lane roundabout, you do not need to signal left. Signal right before your exit.
 6. The examiner judges how you control the car, observe, yield, keep your position, distance and speed, and obey signs and signal. Above all, the examiner judges your care for pedestrians and cyclists.
@@ -1961,6 +1962,40 @@ likely to miss.
 These are common directions in the polite form an examiner uses. They are
 ordinary Italian, not a record of what examiners say, so ask your instructor
 which ones your examiners use. Tap 🔊 to hear each one.
+
+### If you do not understand, or the examiner stops you
+
+Say the first two lines yourself. A correction you do not understand cannot be put right, and the examiner may allow only one repeat.
+
+- *Mi scusi, non ho capito. Può ripetere, per favore?* Excuse me, I did not understand. Could you repeat that, please?
+- *Che errore ho fatto?* What mistake did I make?
+- *Si fermi.* Stop.
+- *Ha commesso un errore.* You made a mistake.
+- *Non ha guardato a sinistra.* You did not look to the left.
+- *Deve girare la testa e guardare.* You must turn your head and look.
+- *Ripeta la manovra.* Repeat the maneuver.
+- *Riprovi.* Try again.
+- *L'esame non è superato.* You did not pass the test.
+
+### Questions asked aloud, with answers
+
+One candidate was asked these before driving. Each question is followed by an answer you can say. The answers follow the theory, so ask your instructor what your examiners expect.
+
+- *Qual è il limite di velocità in autostrada per un neopatentato?* What is the speed limit on the autostrada for a new driver?
+- *Cento chilometri all'ora.* 100 km/h.
+- *E sulle strade extraurbane principali?* And on main extra-urban roads?
+- *Novanta chilometri all'ora.* 90 km/h.
+- *Per quanto tempo valgono i limiti per i neopatentati?* How long do the new-driver limits apply?
+- *Per i primi tre anni dalla patente.* For the first three years after the license.
+- *Che cosa indica questa spia?* What does this warning light mean?
+- *È la spia dei freni.* It is the brake warning light.
+- *È la spia dell'olio.* It is the oil warning light.
+- *È la spia della temperatura del motore.* It is the engine temperature warning light.
+- *È la spia della batteria.* It is the battery warning light.
+- *Che cosa fa se si accende la spia dei freni in autostrada?* What do you do if the brake warning light comes on on the autostrada?
+- *Mi fermo appena possibile sulla corsia di emergenza o in una piazzola di sosta.* I stop as soon as possible in the emergency lane or in a lay-by.
+- *Accendo le quattro frecce e indosso il giubbotto.* I switch on the hazard lights and put on the vest.
+- *Chiamo il soccorso stradale, dalla colonnina SOS o con il telefono.* I call roadside assistance, from the SOS column or by phone.
 
 ### Getting ready
 
@@ -1987,6 +2022,7 @@ which ones your examiners use. Tap 🔊 to hear each one.
 - *Accosti a destra.* Pull over to the right.
 - *Si fermi qui.* Stop here.
 - *Si fermi all'altezza del cartello.* Stop level with the sign.
+- *Vada avanti.* Go forward.
 - *Riparta.* Move off.
 - *Faccia inversione di marcia.* Turn around.
 - *Faccia retromarcia.* Reverse.
@@ -2019,8 +2055,7 @@ La ricevuta della richiesta di rilascio o di rinnovo vale come permesso.
 
 ## Prima fase: la preparazione alla guida
 
-Questa fase non è un esame di teoria. L'esaminatore osserva come prepari
-l'auto, come farebbe un conducente attento.
+L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. La circolare non descrive questa fase come un esame di teoria. Un esaminatore può comunque cominciare con domande a voce. A un candidato sono stati chiesti i limiti di velocità per i neopatentati, per quanto tempo valgono le regole per i neopatentati, che cosa indicano le spie del cruscotto, e che cosa fare se in autostrada si accende la spia dei freni.
 
 - Regola la distanza del sedile dai pedali e dal volante, poi l'altezza e l'inclinazione dello schienale.
 - Regola lo specchio interno ed entrambi gli specchi esterni.
@@ -2030,6 +2065,8 @@ l'auto, come farebbe un conducente attento.
 - Sappi come si apre il cofano e come funziona la sicura per bambini.
 - Preparati a controllare o usare almeno due dispositivi scelti a caso dall'esaminatore. Sono gli pneumatici, lo sterzo, i freni, l'avvisatore acustico e le luci, e i livelli dei liquidi (olio, liquido di raffreddamento, liquido dei freni e liquido lavavetri).
 - Preparati ad accendere gli anabbaglianti, gli abbaglianti, gli indicatori di direzione, le luci di emergenza e i fendinebbia, e a usare l'avvisatore acustico.
+
+**Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Un candidato ha guardato solo gli specchi alla prima partenza, ha fatto lo stesso quando gli è stato chiesto di ripetere, e l'esame è finito lì.
 
 ## Seconda fase: le manovre
 
@@ -2188,8 +2225,8 @@ negativo. Se superi l'esame, ricevi la patente subito.
 ## Riepilogo
 
 1. L'esame ha tre fasi, in ordine: la preparazione dell'auto, almeno due manovre di cui una in retromarcia, e 25 minuti nel traffico. Per passare alla fase successiva devi superare quella precedente.
-2. Prepara l'auto come farebbe un conducente attento. Regola sedile, specchi, cintura e poggiatesta, e sii pronto a mostrare le luci, il clacson e due controlli scelti dall'esaminatore.
-3. In ogni manovra guarda prima di muoverti, e fai in modo che l'esaminatore ti veda guardare. Un secondo errore nella stessa manovra conclude l'esame.
+2. Prepara l'auto come farebbe un conducente attento. Regola sedile, specchi, cintura e poggiatesta, e sii pronto a mostrare le luci, il clacson e due controlli scelti dall'esaminatore. L'esaminatore può anche fare domande a voce.
+3. Ogni volta che l'auto parte da ferma, e in ogni manovra, guarda negli specchi e gira la testa prima di muoverti, e fai in modo che l'esaminatore ti veda guardare. Un secondo errore nella stessa manovra conclude l'esame.
 4. Fai l'inversione di marcia in più manovre anche su una strada larga, e parcheggia senza toccare nulla e senza intralciare il traffico.
 5. In rotatoria dai la precedenza all'ingresso dove il segnale lo indica. In una rotatoria a una corsia non è necessario segnalare a sinistra. Metti la freccia a destra prima dell'uscita.
 6. L'esaminatore valuta come controlli l'auto, osservi, dai la precedenza, mantieni posizione, distanza e velocità, rispetti i segnali e segnali le manovre. Soprattutto, valuta la tua attenzione per pedoni e ciclisti.
