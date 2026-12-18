@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104s';
+const APP_VERSION     = '20261104t';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -11327,12 +11327,18 @@ function addDriveTestSpeak(body) {
 // lines are ordinary Italian, not a record of an examiner's words.
 const DRIVE_DECKS = [
   { id: 'p1',   en: 'Part 1: requests and questions before driving', it: 'Prima fase: richieste e domande prima di partire' },
+  { id: 'p2',   en: 'Part 2: the maneuvers', it: 'Seconda fase: le manovre' },
   { id: 'dir',  en: 'Part 3: directions in traffic', it: 'Terza fase: le indicazioni nel traffico' },
   { id: 'corr', en: 'Corrections from the examiner', it: 'Le correzioni dell\u2019esaminatore' },
 ];
 const DP_SEC = {
   how:   { en: 'How the test works', it: "Come si svolge l'esame" },
   part1: { en: 'Part 1: getting ready to drive', it: 'Prima fase: la preparazione alla guida' },
+  p2:    { en: 'Part 2: the maneuvers', it: 'Seconda fase: le manovre' },
+  rev:   { en: 'Reversing', it: 'La retromarcia' },
+  turn:  { en: 'Turning around', it: "L'inversione di marcia" },
+  park:  { en: 'Parking', it: 'Il parcheggio' },
+  stop:  { en: 'Stopping at a given point', it: 'La frenata di precisione' },
   part3: { en: 'Part 3: driving in traffic', it: 'Terza fase: la guida nel traffico' },
   round: { en: 'Roundabouts', it: 'Le rotatorie' },
   ends:  { en: 'What ends the test at once', it: "Che cosa conclude subito l'esame" },
@@ -11546,6 +11552,152 @@ const DRIVE_CARDS = [
     a: 'Niente. Per i primi tre anni il limite è zero.', aEn: 'None. For the first three years the limit is zero.',
     know: [['For other drivers the limit is 0.5 grams per liter.', 'Per gli altri conducenti il limite è 0,5 grammi per litro.']],
     fail: [] },
+  // ── Part 2: the maneuvers ──
+  { id: 'p2-retro-linea', deck: 'p2', q: 'Faccia retromarcia in linea retta.', en: 'Reverse in a straight line.', sec: 'rev',
+    do: [
+      ['Look in the interior mirror and the right mirror.', 'Guarda nello specchio interno e nello specchio destro.'],
+      ['Switch on the right turn signal.', 'Metti la freccia a destra.'],
+      ['Turn your head and upper body to the right and look back directly. The examiner must see you do it.', 'Gira la testa e il busto a destra e guarda indietro direttamente. L\u2019esaminatore deve vederti farlo.'],
+      ['Keep one hand on top of the wheel and, if you can, your right arm behind the passenger seat.', 'Tieni una mano sulla parte alta del volante e, se puoi, il braccio destro dietro il sedile del passeggero.'],
+      ['Reverse slowly, parallel to the curb, with small corrections of the wheel.', 'Fai retromarcia lentamente, parallelo al marciapiede, con piccole correzioni del volante.'],
+      ['Stop, and switch the signal off.', 'Fermati, e spegni la freccia.'],
+    ],
+    fail: [
+      ['Reversing on the mirrors alone, without turning to look back.', 'Fare retromarcia solo con gli specchi, senza girarti a guardare indietro.'],
+      ['Reversing without the signal.', 'Fare retromarcia senza freccia.'],
+      ['Reversing fast, or drifting away from the curb.', 'Fare retromarcia velocemente, o allontanarti dal marciapiede.'],
+      ['Failing to yield to a vehicle or a pedestrian behind you.', 'Non dare la precedenza a un veicolo o a un pedone dietro di te.'],
+    ] },
+  { id: 'p2-retro-curva', deck: 'p2', q: 'Faccia retromarcia girando a destra.', en: 'Reverse around the corner to the right.', sec: 'rev',
+    do: [
+      ['Look in the interior mirror and the right mirror.', 'Guarda nello specchio interno e nello specchio destro.'],
+      ['Switch on the right turn signal.', 'Metti la freccia a destra.'],
+      ['Turn your head and upper body to check the blind spot on the right directly.', 'Gira la testa e il busto per controllare direttamente l\u2019angolo cieco a destra.'],
+      ['Keep both hands on the wheel and rely more on the mirrors than in a straight line.', 'Tieni entrambe le mani sul volante e affidati agli specchi più che in linea retta.'],
+      ['Reverse slowly, following the curb around the corner.', 'Fai retromarcia lentamente, seguendo il marciapiede lungo la curva.'],
+      ['Stop parallel to the curb, and switch the signal off.', 'Fermati parallelo al marciapiede, e spegni la freccia.'],
+    ],
+    fail: [
+      ['Reversing without first looking directly to the right and behind.', 'Fare retromarcia senza aver prima guardato direttamente a destra e dietro.'],
+      ['Swinging wide into the road you are reversing into.', 'Allargarti nella strada in cui entri in retromarcia.'],
+      ['Failing to yield to a vehicle or a pedestrian.', 'Non dare la precedenza a un veicolo o a un pedone.'],
+    ] },
+  { id: 'p2-inversione', deck: 'p2', q: 'Faccia inversione di marcia.', en: 'Turn around.', sec: 'turn',
+    know: [
+      ['Do it in several moves, forward and in reverse, even where the road is wide enough to turn in one.', 'Falla in più manovre, in avanti e in retromarcia, anche dove la strada è abbastanza larga per girare in una sola.'],
+    ],
+    do: [
+      ['Start at the right edge, in first gear. Look ahead, behind and to both sides, and turn your head to the left.', 'Parti dal margine destro, in prima. Guarda avanti, dietro e ai lati, e gira la testa a sinistra.'],
+      ['When nothing is coming, signal left and check the left mirror again.', 'Quando non arriva nessuno, metti la freccia a sinistra e ricontrolla lo specchio sinistro.'],
+      ['Move forward at walking pace, steering quickly to the left, and stop before the left edge.', 'Avanza a passo d\u2019uomo, sterzando rapidamente a sinistra, e fermati prima del margine sinistro.'],
+      ['Signal right and select reverse. Look back through the rear window, then glance ahead, right and left.', 'Metti la freccia a destra e inserisci la retromarcia. Guarda indietro dal lunotto, poi dai un\u2019occhiata avanti, a destra e a sinistra.'],
+      ['Reverse far enough to leave room for the last move.', 'Fai retromarcia quanto basta per lasciare spazio all\u2019ultima manovra.'],
+      ['Select first gear and signal left. Look right and left, and yield to any vehicle that is coming.', 'Inserisci la prima e metti la freccia a sinistra. Guarda a destra e a sinistra, e dai la precedenza a chi arriva.'],
+      ['Move promptly into the right lane.', 'Portati prontamente nella corsia di destra.'],
+    ],
+    fail: [
+      ['Turning in a single move.', 'Girare in una sola manovra.'],
+      ['Letting the front of the car go over the sidewalk.', 'Far passare la parte anteriore dell\u2019auto sopra il marciapiede.'],
+      ['Starting a move without looking, or without its signal.', 'Cominciare una manovra senza guardare, o senza la sua freccia.'],
+      ['Making a vehicle that is coming brake or swerve.', 'Costringere un veicolo che arriva a frenare o a deviare.'],
+    ] },
+  { id: 'p2-park-linea', deck: 'p2', q: 'Parcheggi in linea.', en: 'Park parallel to the curb.', sec: 'park',
+    do: [
+      ['Check behind and to both sides.', 'Controlla dietro e ai lati.'],
+      ['Signal toward the side of the space before you slow down.', 'Metti la freccia verso il lato dello spazio prima di rallentare.'],
+      ['Stop beside the car ahead of the space, select reverse, and turn to look back.', 'Fermati accanto all\u2019auto davanti allo spazio, inserisci la retromarcia, e girati a guardare indietro.'],
+      ['Reverse slowly into the space, checking your angle as you go.', 'Entra lentamente in retromarcia, controllando l\u2019angolo mentre ti muovi.'],
+      ['Finish parallel to the curb and inside the bay, then switch the signal off.', 'Finisci parallelo al marciapiede e dentro lo stallo, poi spegni la freccia.'],
+    ],
+    fail: [
+      ['Hitting another vehicle.', 'Urtare un altro veicolo.'],
+      ['Finishing at an angle to the curb, or outside the bay.', 'Finire obliquo rispetto al marciapiede, o fuori dallo stallo.'],
+      ['Blocking traffic, or putting someone at risk.', 'Intralciare il traffico, o mettere qualcuno in pericolo.'],
+      ['Parking without the signal, or without looking back.', 'Parcheggiare senza freccia, o senza guardare indietro.'],
+    ] },
+  { id: 'p2-park-pettine', deck: 'p2', q: 'Parcheggi a pettine.', en: 'Park in a bay at a right angle to the curb.', sec: 'park',
+    do: [
+      ['Check behind and to both sides.', 'Controlla dietro e ai lati.'],
+      ['Signal toward the side of the bay before you slow down.', 'Metti la freccia verso il lato dello stallo prima di rallentare.'],
+      ['Turn into the bay slowly, forward or in reverse as the examiner asked.', 'Entra lentamente nello stallo, in avanti o in retromarcia come ha chiesto l\u2019esaminatore.'],
+      ['Finish straight, between the lines, then switch the signal off.', 'Finisci dritto, tra le linee, poi spegni la freccia.'],
+    ],
+    fail: [
+      ['Hitting the vehicle beside you.', 'Urtare il veicolo accanto.'],
+      ['Finishing across a line, or at an angle.', 'Finire sopra una linea, o obliquo.'],
+      ['Entering without the signal, or without looking.', 'Entrare senza freccia, o senza guardare.'],
+    ] },
+  { id: 'p2-park-spina', deck: 'p2', q: 'Parcheggi a spina di pesce.', en: 'Park in a bay at an angle to the curb.', sec: 'park',
+    do: [
+      ['Check behind and to both sides.', 'Controlla dietro e ai lati.'],
+      ['Signal toward the side of the bay before you slow down.', 'Metti la freccia verso il lato dello stallo prima di rallentare.'],
+      ['Turn into the bay slowly, following its angle.', 'Entra lentamente nello stallo, seguendone l\u2019inclinazione.'],
+      ['Finish between the lines, then switch the signal off.', 'Finisci tra le linee, poi spegni la freccia.'],
+    ],
+    fail: [
+      ['Hitting the vehicle beside you.', 'Urtare il veicolo accanto.'],
+      ['Finishing across a line.', 'Finire sopra una linea.'],
+      ['Entering without the signal, or without looking.', 'Entrare senza freccia, o senza guardare.'],
+    ] },
+  { id: 'p2-park-retro', deck: 'p2', q: 'Parcheggi in retromarcia.', en: 'Park in reverse.', sec: 'park',
+    do: [
+      ['Check behind and to both sides.', 'Controlla dietro e ai lati.'],
+      ['Signal toward the side of the space before you slow down.', 'Metti la freccia verso il lato dello spazio prima di rallentare.'],
+      ['Stop past the space, select reverse, and turn to look back.', 'Fermati oltre lo spazio, inserisci la retromarcia, e girati a guardare indietro.'],
+      ['Reverse slowly into the space, glancing at the mirrors.', 'Entra lentamente in retromarcia, con brevi occhiate agli specchi.'],
+      ['Finish inside the bay, then switch the signal off.', 'Finisci dentro lo stallo, poi spegni la freccia.'],
+    ],
+    fail: [
+      ['Reversing on the mirrors alone.', 'Fare retromarcia solo con gli specchi.'],
+      ['Hitting another vehicle, or blocking traffic.', 'Urtare un altro veicolo, o intralciare il traffico.'],
+    ] },
+  { id: 'p2-esca', deck: 'p2', q: 'Esca dal parcheggio.', en: 'Pull out of the parking space.', sec: 'park',
+    do: [
+      ['Signal toward the road.', 'Metti la freccia verso la strada.'],
+      ['Check every mirror.', 'Controlla tutti gli specchi.'],
+      ['Turn your head to check both blind spots.', 'Gira la testa per controllare entrambi gli angoli ciechi.'],
+      ['Yield to the vehicles on the road, then move off promptly and join the right lane.', 'Dai la precedenza ai veicoli sulla strada, poi parti prontamente e portati nella corsia di destra.'],
+      ['Switch the signal off.', 'Spegni la freccia.'],
+    ],
+    fail: [
+      ['Pulling out on the mirrors alone, without turning your head.', 'Uscire solo con gli specchi, senza girare la testa.'],
+      ['Pulling out in front of a vehicle that is coming.', 'Uscire davanti a un veicolo che arriva.'],
+      ['Pulling out without the signal.', 'Uscire senza freccia.'],
+    ] },
+  { id: 'p2-precisione', deck: 'p2', q: 'Si fermi all\u2019altezza del cartello.', en: 'Stop level with the sign.', sec: 'stop',
+    know: [
+      ['This is the frenata di precisione. The examiner names a point, and you stop exactly there.', 'È la frenata di precisione. L\u2019esaminatore indica un punto, e ti fermi esattamente lì.'],
+    ],
+    do: [
+      ['Look in the mirrors, and signal right if you are pulling over to the edge.', 'Guarda negli specchi, e metti la freccia a destra se accosti al margine.'],
+      ['Slow down early and smoothly.', 'Rallenta per tempo e con dolcezza.'],
+      ['Stop with the car level with the point named.', 'Fermati con l\u2019auto all\u2019altezza del punto indicato.'],
+    ],
+    fail: [
+      ['Stopping well short of the point, or past it.', 'Fermarti molto prima del punto, o oltre.'],
+      ['Braking hard at the last moment.', 'Frenare bruscamente all\u2019ultimo momento.'],
+    ] },
+  { id: 'p2-emergenza', deck: 'p2', q: 'Faccia una frenata di emergenza.', en: 'Make an emergency stop.', sec: 'stop',
+    know: [
+      ['The emergency stop may be asked for, but it is optional.', 'La frenata di emergenza può essere richiesta, ma è facoltativa.'],
+      ['Ask your instructor how your examiners want it done, and practice it in the test car.', 'Chiedi all\u2019istruttore come la vogliono i tuoi esaminatori, e provala sull\u2019auto d\u2019esame.'],
+    ],
+    fail: [] },
+  { id: 'p2-salita', deck: 'p2', q: 'Parta in salita.', en: 'Move off uphill.', sec: 'p2',
+    do: [
+      ['With the parking brake on, select first gear.', 'Con il freno a mano inserito, inserisci la prima.'],
+      ['Look in the mirrors, signal, and turn your head.', 'Guarda negli specchi, metti la freccia, e gira la testa.'],
+      ['Lift the clutch until the car begins to pull, and add a little gas.', 'Alza la frizione finché l\u2019auto comincia a tirare, e dai un po\u2019 di acceleratore.'],
+      ['Release the parking brake and move off without rolling back.', 'Togli il freno a mano e parti senza arretrare.'],
+    ],
+    know: [
+      ['Many newer cars hold the brakes for about 2 seconds after you lift your foot from the brake pedal. Ask how the test car behaves.', 'Molte auto recenti tengono i freni per circa 2 secondi dopo che alzi il piede dal freno. Chiedi come si comporta l\u2019auto d\u2019esame.'],
+    ],
+    fail: [
+      ['Rolling back toward the vehicle behind.', 'Arretrare verso il veicolo che segue.'],
+      ['Stalling the engine several times.', 'Far spegnere il motore più volte.'],
+      ['Moving off without looking.', 'Partire senza guardare.'],
+    ] },
   // ── Directions in traffic ──
   { id: 'dir-avanti', deck: 'dir', q: 'Vada avanti.', en: 'Go forward.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
   { id: 'dir-riparta', deck: 'dir', q: 'Riparta.', en: 'Move off again.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },

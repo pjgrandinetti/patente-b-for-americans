@@ -7071,7 +7071,7 @@ to areas open to the public, and the two Reference rows whose only source was
     permanent: renaming one orphans its record.
   - Every line of a card is `[English, Italian]`; an Italian browser gets
     the Italian and no meaning line. No anecdotes in a card.
-  - **Built so far: steps 1 and 2 of 3.** Decks `p1` (31 cards, 20261104s),
+  - **All four decks are drafted (20261104t).** Decks `p1` (31 cards, 20261104s),
     `dir` (17 directions in traffic, moving off included) and `corr` (11
     corrections). `p1` holds the requests before driving (belt, seat and
     mirrors, lights, hazard lights, horn, wipers, hood), the checks (oil,
@@ -7083,8 +7083,16 @@ to areas open to the public, and the two Reference rows whose only source was
     in the mastered list the five cards that ask "Che cosa indica questa
     spia?". The warning-light answers follow the bank's own VERO
     statements on cards 4588 to 4592. Card text is escaped, so it takes no
-    asterisks. Still to write: Part 2 maneuvers, to be checked against the
-    instructor's written instructions when they arrive. Content comes from circular 28819 as the page states it and
+    asterisks. `p2` (11 cards, 20261104t) holds reversing in a straight
+    line and around a corner, turning around, parking in linea, a pettine,
+    a spina di pesce and in reverse, pulling out, the frenata di
+    precisione, the emergency stop and the hill start. Its steps and
+    failures are the page's Part 2, that is, circular 28819. Two cards
+    are NOT from the circular: the hill start (ordinary driving practice;
+    the circular has no rule on it) and the emergency stop, which gives no
+    method and tells the learner to ask the instructor. The whole deck is
+    a draft to be corrected against the instructor's written instructions
+    when they arrive. Content comes from circular 28819 as the page states it and
     from the theory for turning, yielding and the autostrada; the Italian
     lines are ordinary Italian, not an examiner's recorded words.
   `scripts/check_drive_practice.js`, 22 checks in each face.
