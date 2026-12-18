@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104n';
+const APP_VERSION     = '20261104o';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1767,7 +1767,7 @@ The receipt for a permit application or renewal counts as the permit.
 
 ## Part 1: getting ready to drive
 
-The examiner watches you prepare the car the way a careful driver does. The circular does not describe this part as a theory test. An examiner may still open with questions asked aloud, in Italian. One candidate was asked the speed limits for a new driver, how long the new-driver rules last, what the dashboard warning lights mean, and what to do if the brake warning light comes on on the autostrada. The questions and their answers in Italian are at the end of this page.
+The examiner watches you prepare the car the way a careful driver does. The examiner may also ask questions aloud, in Italian. Be ready to name each dashboard warning light and to say what you do when it comes on. Be ready to describe each check in the list below. Be ready to state the limits that apply to a new driver, and to say what you do if the car breaks down. Questions of this kind, with answers in Italian, are at the end of this page.
 
 - Adjust the seat for distance from the pedals and the wheel, then its height and the angle of the backrest.
 - Adjust the interior mirror and both side mirrors.
@@ -1777,10 +1777,10 @@ The examiner watches you prepare the car the way a careful driver does. The circ
 - Know how to open the hood and how the child locks work.
 - Be ready to check or use at least two items the examiner picks at random. They are the tires, the steering, the brakes, the horn and lights, and the fluid levels (oil, coolant, brake fluid and washer fluid).
 - Be ready to switch on the low beams, high beams, turn signals, hazard lights and fog lights, and to sound the horn.
-- Know how to check the oil level. Guides for candidates report this question. With the engine off and the car on level ground, pull out the dipstick, wipe it, put it back in, and pull it out again. The oil must be between the minimum and maximum marks.
-- Know what the coolant is and where it is. Guides for candidates report this question too. The coolant is the liquid that cools the engine. It is in the expansion tank under the hood, and with the engine cold its level must be between the minimum and maximum marks.
+- Know how to check the oil level. With the engine off and the car on level ground, pull out the dipstick, wipe it, put it back in, and pull it out again. The oil must be between the minimum and maximum marks.
+- Know what the coolant is and where it is. The coolant is the liquid that cools the engine. It is in the expansion tank under the hood, and with the engine cold its level must be between the minimum and maximum marks.
 
-**Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. One candidate checked the mirrors only at the first move-off, did the same when asked to repeat it, and the test ended there.
+**Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. If the examiner stops you after a start, this check is the first thing to correct.
 
 ## Part 2: the maneuvers
 
@@ -1936,7 +1936,7 @@ following.
 - A collision caused by following too closely.
 - Driving without your seat belt, or using a phone.
 
-Guides for candidates also report that stalling the engine several times can fail the test. The circular does not list it among these cases.
+Stalling the engine several times can also fail the test. The circular does not list it among these cases.
 
 The result is given at the end of the test, with a reason if you fail. If you
 pass, you receive your license there and then.
@@ -1983,7 +1983,7 @@ Say the first two lines yourself. A correction you do not understand cannot be p
 
 ### Questions asked aloud, with answers
 
-One candidate was asked these before driving. Each question is followed by an answer you can say. The answers follow the theory, so ask your instructor what your examiners expect.
+An examiner may ask questions like these before you drive. Each question is followed by an answer you can say. The answers follow the theory, so ask your instructor what your examiners expect.
 
 - *Qual è il limite di velocità in autostrada per un neopatentato?* What is the speed limit on the autostrada for a new driver?
 - *Cento chilometri all'ora.* 100 km/h.
@@ -2063,7 +2063,7 @@ La ricevuta della richiesta di rilascio o di rinnovo vale come permesso.
 
 ## Prima fase: la preparazione alla guida
 
-L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. La circolare non descrive questa fase come un esame di teoria. Un esaminatore può comunque cominciare con domande a voce. A un candidato sono stati chiesti i limiti di velocità per i neopatentati, per quanto tempo valgono le regole per i neopatentati, che cosa indicano le spie del cruscotto, e che cosa fare se in autostrada si accende la spia dei freni.
+L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L'esaminatore può anche fare domande a voce. Preparati a riconoscere ogni spia del cruscotto e a dire che cosa fai quando si accende. Preparati a descrivere ogni controllo dell'elenco qui sotto. Preparati a dire i limiti che valgono per i neopatentati, e che cosa fai se l'auto ha un guasto.
 
 - Regola la distanza del sedile dai pedali e dal volante, poi l'altezza e l'inclinazione dello schienale.
 - Regola lo specchio interno ed entrambi gli specchi esterni.
@@ -2073,10 +2073,10 @@ L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L
 - Sappi come si apre il cofano e come funziona la sicura per bambini.
 - Preparati a controllare o usare almeno due dispositivi scelti a caso dall'esaminatore. Sono gli pneumatici, lo sterzo, i freni, l'avvisatore acustico e le luci, e i livelli dei liquidi (olio, liquido di raffreddamento, liquido dei freni e liquido lavavetri).
 - Preparati ad accendere gli anabbaglianti, gli abbaglianti, gli indicatori di direzione, le luci di emergenza e i fendinebbia, e a usare l'avvisatore acustico.
-- Sappi come si controlla il livello dell'olio. Le guide per i candidati riferiscono questa domanda. A motore spento e con l'auto in piano, estrai l'astina, puliscila, reinseriscila ed estraila di nuovo. L'olio deve essere tra i segni di minimo e di massimo.
-- Sappi che cos'è il liquido di raffreddamento e dove si trova. Le guide per i candidati riferiscono anche questa domanda. Il liquido di raffreddamento è il liquido che raffredda il motore. Si trova nella vaschetta di espansione sotto il cofano, e a motore freddo il livello deve essere tra i segni di minimo e di massimo.
+- Sappi come si controlla il livello dell'olio. A motore spento e con l'auto in piano, estrai l'astina, puliscila, reinseriscila ed estraila di nuovo. L'olio deve essere tra i segni di minimo e di massimo.
+- Sappi che cos'è il liquido di raffreddamento e dove si trova. Il liquido di raffreddamento è il liquido che raffredda il motore. Si trova nella vaschetta di espansione sotto il cofano, e a motore freddo il livello deve essere tra i segni di minimo e di massimo.
 
-**Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Un candidato ha guardato solo gli specchi alla prima partenza, ha fatto lo stesso quando gli è stato chiesto di ripetere, e l'esame è finito lì.
+**Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Se l'esaminatore ti ferma dopo una partenza, questo controllo è la prima cosa da correggere.
 
 ## Seconda fase: le manovre
 
@@ -2229,7 +2229,7 @@ subito per uno qualsiasi dei casi seguenti.
 - Una collisione causata da una distanza di sicurezza insufficiente.
 - La guida senza cintura di sicurezza, o l'uso del telefono.
 
-Le guide per i candidati riferiscono anche che far spegnere il motore più volte può far fallire l'esame. La circolare non lo elenca tra questi casi.
+Anche far spegnere il motore più volte può far fallire l'esame. La circolare non lo elenca tra questi casi.
 
 L'esito viene comunicato alla fine dell'esame, con la motivazione se è
 negativo. Se superi l'esame, ricevi la patente subito.

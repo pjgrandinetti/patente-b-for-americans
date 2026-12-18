@@ -7017,6 +7017,13 @@ to areas open to the public, and the two Reference rows whose only source was
   reported by guides. 53 spoken lines, 101 pills. The circular describes
   what examiners are told, not what they do, so check the page against
   candidates' reports as well.
+  **No anecdotes in the app (20261104o, maintainer, 2026-12-18).** The
+  page said "One candidate was asked ..." and "Guides for candidates
+  report ...". He rejected both. The page now states what to be ready for
+  (name each warning light and what to do, describe each check, the
+  new-driver limits, a breakdown) and what to do, with no account of who
+  was asked what. A report is a reason to add preparation and is recorded
+  here, never told on the screen.
 
 ## To do (the maintainer's list of larger work set aside)
 
