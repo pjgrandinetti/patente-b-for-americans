@@ -7126,6 +7126,14 @@ to areas open to the public, and the two Reference rows whose only source was
     it at the head of that deck's queue whatever the shuffle; its id is
     still `dir-avanti`, ids being permanent. The page's Part 2 opening
     says the same in both halves. *Riparta* stays among the directions.
+    **And moving off is a maneuver of its own on the page (20261104x,
+    maintainer: "it doesn't appear in Part 2: the maneuvers").** A
+    subsection "### Moving off (*partenza da fermo*)" /
+    "### La partenza da fermo" opens Part 2 in both halves, with the four
+    steps and the mistake, and folds like the others, so six maneuvers
+    fold. Part 2's opening says "after moving off, at least two of the
+    four maneuvers that follow". The card links to it (`DP_SEC.off`).
+    109 pills.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record

@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104w';
+const APP_VERSION     = '20261104x';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1804,13 +1804,23 @@ The examiner watches you prepare the car the way a careful driver does. The exam
 
 ## Part 2: the maneuvers
 
-You perform at least two of the four maneuvers below, and at least one of them
+After moving off, you perform at least two of the four maneuvers that follow it below, and at least one of them
 is in reverse. The examiner says which ones and how, naming each in Italian, so
 the Italian name is given beside each one. If you make a mistake in a
 maneuver, the examiner may let you repeat it. A second mistake in the same
 maneuver ends the test. Part 2 begins with the car standing still, so the first thing the examiner judges is how you move off. Look in the mirrors, turn your head, and only then go.
 
 Every maneuver begins with a turn signal. The Code (art. 154) requires you to signal in good time before you reverse, turn around, change lanes, pull out or pull over, to keep the signal on for the whole maneuver, and to switch it off when you have finished. Keep both hands on the wheel. The circular allows one hand only while you reverse in a straight line and turn to look back.
+
+### Moving off (*partenza da fermo*)
+
+Part 2 begins with this, and the examiner judges it like any other maneuver. It applies every time the car leaves a standstill, in an empty parking lot as on the road, and when you are going straight ahead as when you turn.
+
+- Look in the interior mirror and the side mirrors.
+- Signal if you are leaving the edge of the road or a parking space.
+- Turn your head and look out the side window, toward the side traffic could come from. That is the left when the car stands on the right.
+- Move off only then, smoothly.
+- Looking in the mirrors alone is a mistake, even when the way is clear. The examiner judges the check, not the result.
 
 ### Reversing (*retromarcia*)
 
@@ -2093,12 +2103,22 @@ L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L
 
 ## Seconda fase: le manovre
 
-Esegui almeno due delle quattro manovre qui sotto, e almeno una è in
+Dopo la partenza, esegui almeno due delle quattro manovre che la seguono qui sotto, e almeno una è in
 retromarcia. L'esaminatore dice quali e come. Se sbagli una manovra,
 l'esaminatore può farti ripetere. Un secondo errore nella stessa manovra
 conclude l'esame. La seconda fase comincia con l'auto ferma, quindi la prima cosa che l'esaminatore valuta è come parti. Guarda negli specchi, gira la testa, e solo allora parti.
 
 Ogni manovra comincia con una freccia. Il Codice (art. 154) impone di segnalare con sufficiente anticipo prima di fare retromarcia, invertire la marcia, cambiare corsia, immetterti nella circolazione o accostare, di tenere la freccia inserita per tutta la manovra e di spegnerla quando hai finito. Tieni entrambe le mani sul volante. La circolare ammette una sola mano soltanto mentre fai retromarcia in linea retta e ti giri per guardare indietro.
+
+### La partenza da fermo
+
+La seconda fase comincia così, e l'esaminatore la valuta come ogni altra manovra. Vale ogni volta che l'auto parte da ferma, in un parcheggio vuoto come su strada, e quando vai dritto come quando giri.
+
+- Guarda nello specchio interno e negli specchi esterni.
+- Metti la freccia se lasci il margine della strada o un parcheggio.
+- Gira la testa e guarda dal finestrino laterale, dal lato da cui può arrivare il traffico. È il sinistro quando l'auto è ferma a destra.
+- Solo allora parti, con dolcezza.
+- Guardare solo negli specchi è un errore, anche quando la via è libera. L'esaminatore valuta il controllo, non il risultato.
 
 ### La retromarcia
 
@@ -11342,6 +11362,7 @@ const DP_SEC = {
   how:   { en: 'How the test works', it: "Come si svolge l'esame" },
   part1: { en: 'Part 1: getting ready to drive', it: 'Prima fase: la preparazione alla guida' },
   p2:    { en: 'Part 2: the maneuvers', it: 'Seconda fase: le manovre' },
+  off:   { en: 'Moving off', it: 'La partenza da fermo' },
   rev:   { en: 'Reversing', it: 'La retromarcia' },
   turn:  { en: 'Turning around', it: "L'inversione di marcia" },
   park:  { en: 'Parking', it: 'Il parcheggio' },
@@ -11564,7 +11585,7 @@ const DRIVE_CARDS = [
   // Moving off is not one of the circular's four maneuvers, but Part 2 begins
   // with the car standing still, so it is the first thing judged there. The
   // card leads the deck (first: true) and keeps the id it had in 'dir'.
-  { id: 'dir-avanti', deck: 'p2', first: true, q: 'Vada avanti.', en: 'Go forward.', sec: 'part1',
+  { id: 'dir-avanti', deck: 'p2', first: true, q: 'Vada avanti.', en: 'Go forward.', sec: 'off',
     know: [
       ['This is how Part 2 begins, with the car standing still. It is judged like any maneuver, even in an empty parking lot and even when you are going straight ahead.', 'La seconda fase comincia così, con l\u2019auto ferma. Viene valutata come ogni manovra, anche in un parcheggio vuoto e anche quando vai dritto.'],
     ],
