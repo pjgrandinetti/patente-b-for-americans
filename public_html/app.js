@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104p';
+const APP_VERSION     = '20261104q';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1747,23 +1747,19 @@ the B driving test ([circular 28819 of 19 September 2019](https://mit.gov.it/nor
 
 ## How the test works
 
-The test has three parts, taken in order, and you must pass each part to go on
-to the next. The examiner sits in the car with you, and your instructor sits
-beside you with dual controls. The office allows about 40 minutes for each
-candidate, of which 25 are driving in traffic.
+**Three parts.** The test has three parts, taken in order. In Part 1 you prepare the car and answer the examiner's questions. In Part 2 you perform maneuvers. In Part 3 you drive in traffic. You must pass each part to go on to the next, so the test can end in any part, including the first minutes.
 
-You may take the test in a car with a manual or an automatic gearbox. A test
-passed in an automatic puts code 78 on your license, and that license does not
-let you drive a manual.
+**Who is in the car.** You drive. Your instructor sits beside you with the dual controls. The examiner sits behind and gives every direction in Italian. If you do not understand a direction, ask the examiner to repeat it before you act.
 
-The test car must have dual controls, at least for the clutch and the brake,
-and reach at least 100 km/h. A driving school's student takes the test in a car
-registered to the school, and a private candidate in a school's car or one
-rented without a driver. The car may not be the one from your lessons. Before the test day, ask the school which car will be used. If you have not driven it, ask for a few minutes in it before the test, to find where the clutch engages and where the controls for the lights, the horn and the hood are.
+**How you are judged.** The examiner judges whether you make each check and each signal, and must see you do it. A move that was safe still counts as a mistake if the check was not made. After a mistake in a maneuver, the examiner may let you repeat it. A second mistake in the same maneuver ends the test. A mistake that puts someone in danger ends the test at once.
 
-A candidate from outside the EU must show a valid residence permit (*permesso
-di soggiorno*) at the driving test ([circular 41095 of 29 December 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
-The receipt for a permit application or renewal counts as the permit.
+**How long it takes.** The office allows about 40 minutes for each candidate, of which 25 are driving in traffic. A school may present several candidates on the same day, so plan for a wait.
+
+**The car.** You take the test in a car with dual controls, usually a school's. It may not be the one from your lessons. Before the test day, ask the school which car will be used. If you have not driven it, ask for a few minutes in it before the test, to find where the clutch engages and where the controls for the lights, the horn and the hood are. A test passed in an automatic puts code 78 on your license, and that license does not let you drive a manual.
+
+**What to bring.** Bring your foglio rosa and an identity document. A candidate from outside the EU must also show a valid residence permit (*permesso di soggiorno*), or the receipt for its application or renewal ([circular 41095 of 29 December 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
+
+**The result.** The examiner gives the result at the end, with the reason if you do not pass. If you pass, you receive your license there and then. If you do not pass, you may try again after one month, up to three times while your foglio rosa is valid.
 
 ## Part 1: getting ready to drive
 
@@ -1938,9 +1934,6 @@ following.
 
 Stalling the engine several times can also fail the test. The circular does not list it among these cases.
 
-The result is given at the end of the test, with a reason if you fail. If you
-pass, you receive your license there and then.
-
 ## Summary
 
 1. The test has three parts, in order: preparing the car, at least two maneuvers with one in reverse, and 25 minutes in traffic. You must pass each part to go on to the next.
@@ -2043,23 +2036,19 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 ## Come si svolge l'esame
 
-L'esame ha tre fasi, in ordine, e per passare alla fase successiva devi
-superare quella precedente. L'esaminatore è in auto con te, e l'istruttore
-siede al tuo fianco con i doppi comandi. L'ufficio prevede circa 40 minuti per
-candidato, di cui 25 di guida nel traffico.
+**Tre fasi.** L'esame ha tre fasi, in ordine. Nella prima fase prepari l'auto e rispondi alle domande dell'esaminatore. Nella seconda fase esegui le manovre. Nella terza fase guidi nel traffico. Per passare alla fase successiva devi superare quella precedente, quindi l'esame può finire in qualsiasi fase, anche nei primi minuti.
 
-Puoi sostenere l'esame su un'auto con cambio manuale o automatico. Un esame
-superato con il cambio automatico porta il codice 78 sulla patente, che non
-consente di guidare un'auto con cambio manuale.
+**Chi c'è in auto.** Guidi tu. L'istruttore siede al tuo fianco con i doppi comandi. L'esaminatore siede dietro e dà tutte le indicazioni. Se non capisci un'indicazione, chiedi all'esaminatore di ripeterla prima di agire.
 
-L'auto d'esame deve avere i doppi comandi, almeno per frizione e freno, e
-raggiungere almeno 100 km/h. L'allievo di un'autoscuola sostiene l'esame su
-un'auto intestata alla scuola, il privatista su un'auto di un'autoscuola o
-noleggiata senza conducente. L'auto può non essere quella delle guide. Prima del giorno dell'esame, chiedi alla scuola quale auto sarà usata. Se non l'hai mai guidata, chiedi qualche minuto per provarla prima dell'esame, per trovare il punto di stacco della frizione e i comandi delle luci, del clacson e del cofano.
+**Come vieni valutato.** L'esaminatore valuta se fai ogni controllo e ogni segnalazione, e deve vederti farlo. Una manovra sicura conta comunque come errore se il controllo non è stato fatto. Dopo un errore in una manovra, l'esaminatore può fartela ripetere. Un secondo errore nella stessa manovra conclude l'esame. Un errore che mette qualcuno in pericolo conclude subito l'esame.
 
-Un candidato non comunitario deve presentare all'esame di guida un permesso di
-soggiorno in corso di validità ([circolare 41095 del 29 dicembre 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
-La ricevuta della richiesta di rilascio o di rinnovo vale come permesso.
+**Quanto dura.** L'ufficio prevede circa 40 minuti per candidato, di cui 25 di guida nel traffico. Una scuola può presentare più candidati nello stesso giorno, quindi metti in conto un'attesa.
+
+**L'auto.** Sostieni l'esame su un'auto con i doppi comandi, di solito di un'autoscuola. Può non essere quella delle guide. Prima del giorno dell'esame, chiedi alla scuola quale auto sarà usata. Se non l'hai mai guidata, chiedi qualche minuto per provarla prima dell'esame, per trovare il punto di stacco della frizione e i comandi delle luci, del clacson e del cofano. Un esame superato con il cambio automatico porta il codice 78 sulla patente, che non consente di guidare un'auto con cambio manuale.
+
+**Che cosa portare.** Porta il foglio rosa e un documento di identità. Un candidato non comunitario deve mostrare anche un permesso di soggiorno in corso di validità, o la ricevuta della richiesta di rilascio o di rinnovo ([circolare 41095 del 29 dicembre 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
+
+**L'esito.** L'esaminatore comunica l'esito alla fine, con la motivazione se è negativo. Se superi l'esame, ricevi la patente subito. Se non lo superi, puoi riprovare dopo un mese, fino a tre volte entro la validità del foglio rosa.
 
 ## Prima fase: la preparazione alla guida
 
@@ -2230,9 +2219,6 @@ subito per uno qualsiasi dei casi seguenti.
 - La guida senza cintura di sicurezza, o l'uso del telefono.
 
 Anche far spegnere il motore più volte può far fallire l'esame. La circolare non lo elenca tra questi casi.
-
-L'esito viene comunicato alla fine dell'esame, con la motivazione se è
-negativo. Se superi l'esame, ricevi la patente subito.
 
 ## Riepilogo
 

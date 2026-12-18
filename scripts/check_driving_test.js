@@ -40,7 +40,7 @@ setTimeout(()=>{
   if(!IT){
     const lis=[...body.querySelectorAll('[data-rb]')];
     const withPill=lis.filter(e=>e.querySelector(':scope > .rb-it')).length;
-    ok(withPill===101,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
+    ok(withPill===103,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
     { const fear=lis.find(e=>/^Many learners dread driving on the autostrada/.test(e.textContent)), fp=fear&&fear.querySelector(':scope > .rb-it');
       if(fp) fp.click();
       const host=fear&&fear.closest('li');
@@ -48,9 +48,9 @@ setTimeout(()=>{
     { const sum=lis.find(e=>/^The test has three parts, in order/.test(e.textContent)), sp=sum&&sum.querySelector(':scope > .rb-it');
       if(sp) sp.click();
       ok(!!sp && /^L'esame ha tre fasi, in ordine/.test(sp.nextElementSibling.textContent.trim()) && heads.indexOf('Summary')===6,'the summary (20261031b) comes before the American section, and its first point pairs with its Italian twin'); }
-    { const car=lis.find(e=>/^The test car must have dual controls/.test(e.textContent)), cp=car&&car.querySelector(':scope > .rb-it');
+    { const car=lis.find(e=>/^The car\. You take the test in a car with dual controls/.test(e.textContent)), cp=car&&car.querySelector(':scope > .rb-it');
       if(cp) cp.click();
-      ok(!!cp && /^L'auto d'esame deve avere i doppi comandi/.test(cp.nextElementSibling.textContent.trim()),'the test car paragraph (20261031f) pairs with its Italian twin'); }
+      ok(!!cp && /^L'auto\. Sostieni l'esame su un'auto con i doppi comandi/.test(cp.nextElementSibling.textContent.trim()),'the test car paragraph (20261031f) pairs with its Italian twin'); }
     const permit=lis.find(e=>/residence permit/.test(e.textContent)), pp=permit&&permit.querySelector(':scope > .rb-it');
     if(pp) pp.click();
     ok(!!pp && /permesso di\s+soggiorno in corso di validità/.test(pp.nextElementSibling.textContent) && /41095/.test(permit.innerHTML),'the residence permit paragraph (20261031a) cites 41095 and its pill opens its own Italian twin');

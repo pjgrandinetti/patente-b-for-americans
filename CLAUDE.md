@@ -7028,6 +7028,18 @@ to areas open to the public, and the two Reference rows whose only source was
   test car paragraph of "How the test works" says so in both halves, and
   tells the reader to ask the school which car will be used and for a few
   minutes in it beforehand. No rule read requires the same car.
+  **"How the test works" rebuilt in the reader's order (20261104q,
+  maintainer: concise, clear, pedagogical, complete).** Seven labelled
+  paragraphs in both halves: Three parts (each named, and the test can end
+  in any part, including the first minutes), Who is in the car (the
+  examiner behind, directions in Italian in the English half, ask for a
+  repeat before acting), How you are judged (the check made and seen, not
+  the outcome; the repeat; danger ends it at once), How long it takes, The
+  car, What to bring, The result (moved here from the end of the page, with
+  the month and the three attempts). Dropped: the 100 km/h requirement and
+  whose name the car is registered in. Unsourced and worded as general: the
+  examiner's seat, the wait when a school presents several candidates, the
+  identity document. 103 pills.
 
 ## To do (the maintainer's list of larger work set aside)
 
