@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104r';
+const APP_VERSION     = '20261104s';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -487,6 +487,7 @@ const T = {
   'dp.means':    { en: 'It means:', it: 'Significa:' },
   'dp.answer':   { en: 'Say:', it: 'Rispondi:' },
   'dp.do':       { en: 'What to do, in order', it: 'Che cosa fare, in ordine' },
+  'dp.know':     { en: 'What to know', it: 'Da sapere' },
   'dp.fail':     { en: 'What would fail it', it: 'Che cosa è un errore' },
   'dp.page':     { en: 'Read this part of the page below', it: 'Leggi questa parte della pagina qui sotto' },
   'dp.mastered': { en: 'Mastered', it: 'Imparata' },
@@ -11317,12 +11318,15 @@ function addDriveTestSpeak(body) {
 // answers are not true or false, so the app does not grade them (his
 // decision, after three designs that tried to). A mastered card leaves the
 // drill and can be put back. Fields: q the Italian heard, en its meaning,
-// a / aEn an answer to say, do the steps in order, fail what fails it (each
-// [English, Italian]), sec the page heading the card rests on.
+// a / aEn an answer to say, do the steps in order, know facts in no order,
+// fail what fails it (each [English, Italian]), img a figure of the bank
+// shown on the front, tag what tells apart cards with the same q in the
+// mastered list, sec the page heading the card rests on.
 // Content comes from circular 28819 as the page states it, and from the
 // theory for the rules of turning, yielding and the autostrada. The Italian
 // lines are ordinary Italian, not a record of an examiner's words.
 const DRIVE_DECKS = [
+  { id: 'p1',   en: 'Part 1: requests and questions before driving', it: 'Prima fase: richieste e domande prima di partire' },
   { id: 'dir',  en: 'Part 3: directions in traffic', it: 'Terza fase: le indicazioni nel traffico' },
   { id: 'corr', en: 'Corrections from the examiner', it: 'Le correzioni dell\u2019esaminatore' },
 ];
@@ -11345,6 +11349,203 @@ const DP_MOVE_OFF_FAIL = [
   ['Making the same mistake again when asked to repeat. A second mistake ends the test.', 'Rifare lo stesso errore quando ti viene chiesto di ripetere. Un secondo errore conclude l\u2019esame.'],
 ];
 const DRIVE_CARDS = [
+  // ── Part 1: the examiner's requests and questions before driving ──
+  { id: 'p1-cintura', deck: 'p1', q: 'Allacci la cintura.', en: 'Fasten your seat belt.', sec: 'part1',
+    do: [
+      ['Fasten the belt before you start the engine.', 'Allaccia la cintura prima di avviare il motore.'],
+      ['Set its height, if the car allows it, so that it crosses your shoulder and not your neck.', 'Regolane l\u2019altezza, se l\u2019auto lo consente, in modo che passi sulla spalla e non sul collo.'],
+    ],
+    fail: [['Driving without the seat belt ends the test at once.', 'Guidare senza cintura conclude subito l\u2019esame.']] },
+  { id: 'p1-sedile', deck: 'p1', q: 'Regoli il sedile e gli specchi.', en: 'Adjust the seat and the mirrors.', sec: 'part1',
+    do: [
+      ['Set the seat\u2019s distance from the pedals and the wheel.', 'Regola la distanza del sedile dai pedali e dal volante.'],
+      ['Set its height and the angle of the backrest, then the head restraint.', 'Regola l\u2019altezza e l\u2019inclinazione dello schienale, poi il poggiatesta.'],
+      ['Only then adjust the interior mirror and both side mirrors, since what they show depends on where you sit.', 'Solo allora regola lo specchio interno ed entrambi gli specchi esterni, perché ciò che mostrano dipende da come sei seduto.'],
+    ],
+    fail: [
+      ['Adjusting the mirrors before the seat.', 'Regolare gli specchi prima del sedile.'],
+      ['Adjusting a mirror or the seat while the car is moving.', 'Regolare uno specchio o il sedile mentre l\u2019auto è in movimento.'],
+    ] },
+  { id: 'p1-porte', deck: 'p1', q: 'Controlli che le porte siano chiuse.', en: 'Check that the doors are closed.', sec: 'part1',
+    do: [
+      ['Look at the dashboard for the open-door warning light.', 'Guarda sul cruscotto la spia delle porte aperte.'],
+      ['Check the doors and the trunk, and close any that is open.', 'Controlla le porte e il bagagliaio, e chiudi ciò che è aperto.'],
+    ],
+    fail: [['Moving off with a door or the trunk open.', 'Partire con una porta o il bagagliaio aperti.']] },
+  { id: 'p1-anabb', deck: 'p1', q: 'Accenda gli anabbaglianti.', en: 'Switch on the low beams.', sec: 'part1', img: 'domandeb_images/4580.jpeg',
+    do: [
+      ['Turn the light switch to the low-beam position, marked with this symbol.', 'Porta il comando delle luci sulla posizione degli anabbaglianti, indicata da questo simbolo.'],
+      ['A green light on the dashboard shows that they are on.', 'Una spia verde sul cruscotto indica che sono accesi.'],
+    ],
+    fail: [['Switching on the high beams or the fog lights in their place.', 'Accendere gli abbaglianti o i fendinebbia al loro posto.']] },
+  { id: 'p1-abb', deck: 'p1', q: 'Accenda gli abbaglianti.', en: 'Switch on the high beams.', sec: 'part1', img: 'domandeb_images/4579.jpeg',
+    do: [
+      ['With the low beams on, move the stalk to the high-beam position, marked with this symbol.', 'Con gli anabbaglianti accesi, sposta la leva sulla posizione degli abbaglianti, indicata da questo simbolo.'],
+      ['A blue light on the dashboard shows that they are on.', 'Una spia blu sul cruscotto indica che sono accesi.'],
+      ['Switch them off again when you have shown them.', 'Spegnili di nuovo dopo averli mostrati.'],
+    ],
+    fail: [['Leaving the high beams on when you drive off.', 'Lasciare gli abbaglianti accesi quando parti.']] },
+  { id: 'p1-freccia', deck: 'p1', q: 'Metta la freccia a sinistra.', en: 'Switch on the left turn signal.', sec: 'part1', img: 'domandeb_images/4581.jpeg',
+    do: [
+      ['Move the stalk for the turn signals to the left position.', 'Sposta la leva degli indicatori di direzione verso la posizione di sinistra.'],
+      ['A flashing green light on the dashboard shows that the signal is on.', 'Una spia verde lampeggiante sul cruscotto indica che la freccia è inserita.'],
+    ],
+    fail: [['Signaling to the right. Sinistra is left, and destra is right.', 'Mettere la freccia a destra.']] },
+  { id: 'p1-quattro', deck: 'p1', q: 'Metta le quattro frecce.', en: 'Switch on the hazard lights.', sec: 'part1', img: 'domandeb_images/4582.jpeg',
+    do: [
+      ['Press the button marked with this symbol, a triangle.', 'Premi il pulsante indicato da questo simbolo, un triangolo.'],
+      ['All the turn signals flash together, and a red light shows that they are on.', 'Tutti gli indicatori di direzione lampeggiano insieme, e una spia rossa indica che sono accesi.'],
+    ],
+    fail: [['Switching on one turn signal only.', 'Mettere una sola freccia.']] },
+  { id: 'p1-fendi', deck: 'p1', q: 'Accenda i fendinebbia.', en: 'Switch on the fog lights.', sec: 'part1',
+    do: [
+      ['Find the fog light control, on the light switch or beside it.', 'Trova il comando dei fendinebbia, sul comando delle luci o accanto.'],
+      ['The front fog lights are the fendinebbia. The rear fog light is the retronebbia.', 'Quelli anteriori sono i fendinebbia. Quello posteriore è il retronebbia.'],
+      ['Switch them off again when you have shown them.', 'Spegnili di nuovo dopo averli mostrati.'],
+    ],
+    fail: [['Driving off with the rear fog light on in clear weather.', 'Partire con il retronebbia acceso quando la visibilità è buona.']] },
+  { id: 'p1-clacson', deck: 'p1', q: 'Suoni il clacson.', en: 'Sound the horn.', sec: 'part1',
+    do: [['Press the horn once, briefly. It is usually at the center of the steering wheel.', 'Premi il clacson una volta, brevemente. Di solito è al centro del volante.']],
+    fail: [] },
+  { id: 'p1-tergi', deck: 'p1', q: 'Azioni il tergicristallo.', en: 'Operate the windshield wipers.', sec: 'part1',
+    do: [
+      ['Move the wiper stalk to its first position.', 'Sposta la leva del tergicristallo sulla prima posizione.'],
+      ['Switch the wipers off again when you have shown them.', 'Spegni di nuovo il tergicristallo dopo averlo mostrato.'],
+    ],
+    fail: [] },
+  { id: 'p1-cofano', deck: 'p1', q: 'Apra il cofano.', en: 'Open the hood.', sec: 'part1',
+    do: [
+      ['Pull the release lever inside the car. It is usually under the dashboard on the driver\u2019s side.', 'Tira la leva di sblocco all\u2019interno dell\u2019auto. Di solito è sotto il cruscotto dal lato del conducente.'],
+      ['Go to the front, and release the safety catch under the edge of the hood.', 'Vai davanti all\u2019auto, e sgancia la sicura sotto il bordo del cofano.'],
+      ['Lift the hood and secure it with its rod.', 'Solleva il cofano e bloccalo con l\u2019asta di sostegno.'],
+    ],
+    fail: [['Not knowing where the lever is. Ask to be shown it on the test car beforehand.', 'Non sapere dov\u2019è la leva. Chiedi di vederla sull\u2019auto d\u2019esame prima dell\u2019esame.']] },
+  { id: 'p1-olio', deck: 'p1', q: 'Come si controlla il livello dell\u2019olio?', en: 'How do you check the oil level?', sec: 'part1',
+    a: 'A motore spento, estraggo l\u2019astina, la pulisco, la reinserisco e controllo che l\u2019olio sia tra il minimo e il massimo.',
+    aEn: 'With the engine off, I pull out the dipstick, wipe it, put it back in, and check that the oil is between the minimum and the maximum.',
+    know: [
+      ['The car must be on level ground.', 'L\u2019auto deve essere in piano.'],
+      ['The dipstick is the astina.', 'L\u2019astina ha due segni, il minimo e il massimo.'],
+    ],
+    fail: [['Checking with the engine running.', 'Controllare con il motore acceso.']] },
+  { id: 'p1-raffr', deck: 'p1', q: 'Che cos\u2019è il liquido di raffreddamento, e dov\u2019è?', en: 'What is the coolant, and where is it?', sec: 'part1',
+    a: 'È il liquido che raffredda il motore. È nella vaschetta di espansione, sotto il cofano.',
+    aEn: 'It is the liquid that cools the engine. It is in the expansion tank, under the hood.',
+    know: [
+      ['With the engine cold, the level must be between the minimum and maximum marks.', 'A motore freddo, il livello deve essere tra i segni di minimo e di massimo.'],
+      ['Never open the tank with the engine hot.', 'Non aprire mai la vaschetta a motore caldo.'],
+    ],
+    fail: [] },
+  { id: 'p1-liq-freni', deck: 'p1', q: 'Dove si controlla il liquido dei freni?', en: 'Where do you check the brake fluid?', sec: 'part1',
+    a: 'Nella vaschetta del liquido dei freni, sotto il cofano. Il livello deve essere tra il minimo e il massimo.',
+    aEn: 'In the brake fluid reservoir, under the hood. The level must be between the minimum and the maximum.',
+    know: [['A low level can switch on the red brake warning light.', 'Un livello scarso può far accendere la spia rossa dei freni.']],
+    fail: [] },
+  { id: 'p1-lavavetri', deck: 'p1', q: 'Dove si aggiunge il liquido lavavetri?', en: 'Where do you add the washer fluid?', sec: 'part1',
+    a: 'Nella vaschetta del lavavetri, sotto il cofano.',
+    aEn: 'In the washer fluid reservoir, under the hood.',
+    know: [['Its cap usually carries a symbol of a windshield with a jet of water.', 'Il tappo ha di solito il simbolo di un parabrezza con uno spruzzo d\u2019acqua.']],
+    fail: [] },
+  { id: 'p1-gomme', deck: 'p1', q: 'Come controlla gli pneumatici?', en: 'How do you check the tires?', sec: 'part1',
+    a: 'Controllo la pressione, l\u2019usura del battistrada e che non ci siano tagli o rigonfiamenti.',
+    aEn: 'I check the pressure, the wear of the tread, and that there are no cuts or bulges.',
+    know: [
+      ['The tread of a car tire must be at least 1.6 mm deep.', 'Il battistrada di uno pneumatico per auto deve avere almeno 1,6 mm di profondità.'],
+      ['The pressure is checked with the tires cold.', 'La pressione si controlla a pneumatici freddi.'],
+    ],
+    fail: [] },
+  { id: 'p1-sicura', deck: 'p1', q: 'Come funziona la sicura per bambini?', en: 'How do the child locks work?', sec: 'part1',
+    a: 'È una levetta sul bordo della porta posteriore. Quando è inserita, la porta non si apre dall\u2019interno.',
+    aEn: 'It is a small lever on the edge of the rear door. When it is set, the door does not open from the inside.',
+    know: [['The door still opens from the outside.', 'La porta si apre comunque dall\u2019esterno.']],
+    fail: [] },
+  { id: 'p1-documenti', deck: 'p1', q: 'Quali documenti deve avere con sé quando guida?', en: 'Which documents must you have with you when you drive?', sec: 'part1',
+    a: 'La patente, la carta di circolazione e il certificato di assicurazione.',
+    aEn: 'The license, the registration document and the insurance certificate.',
+    know: [['At the test itself you carry the foglio rosa in place of the license.', 'All\u2019esame porti il foglio rosa al posto della patente.']],
+    fail: [] },
+  { id: 'p1-spia-freni', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['brakes', 'freni'], sec: 'part1', img: 'domandeb_images/4591.jpeg',
+    a: 'È la spia dei freni. Indica un difetto dell\u2019impianto frenante.', aEn: 'It is the brake warning light. It shows a fault in the braking system.',
+    know: [
+      ['It is red.', 'È rossa.'],
+      ['It can mean worn brake pads or a low level of brake fluid.', 'Può indicare l\u2019usura delle pastiglie o un livello scarso del liquido dei freni.'],
+      ['Have the brakes checked without delay.', 'Fai controllare i freni senza ritardo.'],
+    ],
+    fail: [['Saying that you would go on driving as usual.', 'Dire che continueresti a guidare come sempre.']] },
+  { id: 'p1-spia-olio', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['oil', 'olio'], sec: 'part1', img: 'domandeb_images/4590.jpeg',
+    a: 'È la spia dell\u2019olio. Indica una pressione dell\u2019olio insufficiente.', aEn: 'It is the oil warning light. It shows that the oil pressure is too low.',
+    know: [
+      ['It is red.', 'È rossa.'],
+      ['Stop the engine at once, to avoid serious damage.', 'Spegni subito il motore, per evitare gravi danni.'],
+    ],
+    fail: [['Saying that you would drive on to a garage.', 'Dire che proseguiresti fino a un\u2019officina.']] },
+  { id: 'p1-spia-temp', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['temperature', 'temperatura'], sec: 'part1', img: 'domandeb_images/4588.jpeg',
+    a: 'È la spia della temperatura. Indica che il motore si sta surriscaldando.', aEn: 'It is the temperature warning light. It shows that the engine is overheating.',
+    know: [
+      ['It is red.', 'È rossa.'],
+      ['The coolant is hotter than the limit the maker sets.', 'Il liquido di raffreddamento supera la temperatura stabilita dal costruttore.'],
+      ['Stop as soon as you safely can and let the engine cool. Do not open the coolant tank while it is hot.', 'Fermati appena puoi farlo in sicurezza e lascia raffreddare il motore. Non aprire la vaschetta finché è caldo.'],
+    ],
+    fail: [] },
+  { id: 'p1-spia-batt', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['battery', 'batteria'], sec: 'part1', img: 'domandeb_images/4589.jpeg',
+    a: 'È la spia della batteria. Indica che l\u2019alternatore non sta ricaricando la batteria.', aEn: 'It is the battery warning light. It shows that the alternator is not charging the battery.',
+    know: [
+      ['It is red.', 'È rossa.'],
+      ['The battery will run down, so have the car checked soon.', 'La batteria si scaricherà, quindi fai controllare presto l\u2019auto.'],
+    ],
+    fail: [] },
+  { id: 'p1-spia-cinture', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['seat belts', 'cinture'], sec: 'part1', img: 'domandeb_images/4592.jpeg',
+    a: 'È la spia delle cinture. Indica che qualcuno non ha allacciato la cintura.', aEn: 'It is the seat belt warning light. It shows that someone has not fastened a seat belt.',
+    know: [
+      ['It is red, and a sound usually goes with it.', 'È rossa, e di solito è accompagnata da un segnale acustico.'],
+    ],
+    fail: [] },
+  { id: 'p1-freni-aut', deck: 'p1', q: 'Che cosa fa se si accende la spia dei freni in autostrada?', en: 'What do you do if the brake warning light comes on on the autostrada?', sec: 'part1',
+    a: 'Mi fermo appena possibile sulla corsia di emergenza o in una piazzola di sosta, e chiamo il soccorso stradale.',
+    aEn: 'I stop as soon as possible in the emergency lane or in a lay-by, and I call roadside assistance.',
+    do: [
+      ['Slow down gently and switch on the hazard lights.', 'Rallento con dolcezza e accendo le quattro frecce.'],
+      ['Stop in the emergency lane or in a lay-by.', 'Mi fermo sulla corsia di emergenza o in una piazzola di sosta.'],
+      ['Put on the reflective vest before getting out.', 'Indosso il giubbotto riflettente prima di scendere.'],
+      ['Call roadside assistance, from the SOS column or by phone.', 'Chiamo il soccorso stradale, dalla colonnina SOS o con il telefono.'],
+    ],
+    fail: [
+      ['Saying that you would drive on to a mechanic.', 'Dire che proseguiresti fino a un meccanico.'],
+      ['Saying that you would stop on the carriageway.', 'Dire che ti fermeresti sulla carreggiata.'],
+    ] },
+  { id: 'p1-guasto', deck: 'p1', q: 'Che cosa fa se l\u2019auto ha un guasto fuori città?', en: 'What do you do if the car breaks down outside town?', sec: 'part1',
+    a: 'Mi fermo fuori dalla carreggiata se posso, accendo le quattro frecce, indosso il giubbotto e metto il triangolo.',
+    aEn: 'I stop off the carriageway if I can, switch on the hazard lights, put on the vest and place the triangle.',
+    know: [
+      ['The triangle goes at least 50 m behind the car, where it can be seen from 100 m.', 'Il triangolo va almeno 50 m dietro l\u2019auto, dove sia visibile da 100 m.'],
+    ],
+    fail: [['Getting out without the vest.', 'Scendere senza il giubbotto.']] },
+  { id: 'p1-chi-chiama', deck: 'p1', q: 'Chi chiama se l\u2019auto ha un guasto?', en: 'Whom do you call if the car breaks down?', sec: 'part1',
+    a: 'Chiamo il soccorso stradale. In autostrada posso usare la colonnina SOS.',
+    aEn: 'I call roadside assistance. On the autostrada I can use the SOS column.',
+    know: [['If someone is hurt, the emergency number is 112.', 'Se c\u2019è un ferito, il numero di emergenza è il 112.']],
+    fail: [] },
+  { id: 'p1-giubbotto', deck: 'p1', q: 'Quando deve indossare il giubbotto riflettente?', en: 'When must you wear the reflective vest?', sec: 'part1',
+    a: 'Quando scendo dal veicolo fermo sulla carreggiata fuori città, di notte o con scarsa visibilità.',
+    aEn: 'When I get out of the vehicle stopped on the carriageway outside town, at night or in poor visibility.',
+    know: [['Also when you get out in an emergency lane or a lay-by.', 'Anche quando scendi su una corsia di emergenza o in una piazzola di sosta.']],
+    fail: [] },
+  { id: 'p1-neo-aut', deck: 'p1', q: 'Qual è il limite di velocità in autostrada per un neopatentato?', en: 'What is the speed limit on the autostrada for a new driver?', sec: 'part3',
+    a: 'Cento chilometri all\u2019ora.', aEn: '100 km/h.',
+    know: [['For other drivers it is 130 km/h.', 'Per gli altri conducenti è 130 km/h.']],
+    fail: [['Answering 110 or 130.', 'Rispondere 110 o 130.']] },
+  { id: 'p1-neo-princ', deck: 'p1', q: 'E sulle strade extraurbane principali?', en: 'And on main extra-urban roads?', sec: 'part3',
+    a: 'Novanta chilometri all\u2019ora.', aEn: '90 km/h.',
+    know: [['For other drivers it is 110 km/h.', 'Per gli altri conducenti è 110 km/h.']],
+    fail: [['Answering 100 or 110.', 'Rispondere 100 o 110.']] },
+  { id: 'p1-neo-tempo', deck: 'p1', q: 'Per quanto tempo valgono i limiti per i neopatentati?', en: 'How long do the new-driver limits apply?', sec: 'part3',
+    a: 'Per i primi tre anni dalla patente.', aEn: 'For the first three years after the license.',
+    know: [['Neopatentato is the word for a new driver.', 'I tre anni si contano dal conseguimento della patente.']],
+    fail: [] },
+  { id: 'p1-neo-alcol', deck: 'p1', q: 'Quanto alcol può bere un neopatentato prima di guidare?', en: 'How much alcohol may a new driver drink before driving?', sec: 'part3',
+    a: 'Niente. Per i primi tre anni il limite è zero.', aEn: 'None. For the first three years the limit is zero.',
+    know: [['For other drivers the limit is 0.5 grams per liter.', 'Per gli altri conducenti il limite è 0,5 grammi per litro.']],
+    fail: [] },
   // ── Directions in traffic ──
   { id: 'dir-avanti', deck: 'dir', q: 'Vada avanti.', en: 'Go forward.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
   { id: 'dir-riparta', deck: 'dir', q: 'Riparta.', en: 'Move off again.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
@@ -11669,6 +11870,7 @@ function drivePracticeHtml() {
     const hide = driveHideText() && !_dp.shown;
     let h = `<div class="dp-card" data-card="${e(card.id)}">` +
       `<p class="dp-meta"><span>${e(deck[L])}</span><span>${e(t('dp.left', _dp.queue.length))}</span></p>` +
+      (card.img ? `<p class="dp-figure"><img class="dp-img" src="${e(card.img)}" alt=""></p>` : '') +
       `<p class="dp-q">${speak(card.q, 'dp-speak-q')} ` +
       (hide ? `<span class="dp-audio-only">${e(t('dp.audioOnly'))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>`;
     if (!_dp.shown) {
@@ -11680,6 +11882,7 @@ function drivePracticeHtml() {
         (!it && card.aEn ? `<br><span class="dp-a-en">${e(card.aEn)}</span>` : '') + `</p>`;
       const list = (rows, tag) => `<${tag}>` + rows.map(r => `<li>${e(r[it ? 1 : 0])}</li>`).join('') + `</${tag}>`;
       if (card.do && card.do.length) h += `<p class="dp-row"><strong>${e(t('dp.do'))}</strong></p>` + list(card.do, 'ol');
+      if (card.know && card.know.length) h += `<p class="dp-row"><strong>${e(t('dp.know'))}</strong></p>` + list(card.know, 'ul');
       if (card.fail && card.fail.length) h += `<p class="dp-row dp-fail-h"><strong>${e(t('dp.fail'))}</strong></p>` + `<div class="dp-fail">` + list(card.fail, 'ul') + `</div>`;
       if (card.sec && DP_SEC[card.sec]) h += `<p><button type="button" class="link-btn" data-dp="page" data-sec="${e(card.sec)}">${e(t('dp.page'))}</button></p>`;
       h += `</div><p class="dp-actions">` +
@@ -11700,7 +11903,7 @@ function drivePracticeHtml() {
             : `<span class="dp-all">${e(t('dp.all'))}</span>`) + `</div>`;
     if (done.length) {
       h += `<details class="dp-done"><summary>${e(t('dp.doneList', done.length))}</summary><ul>` +
-        done.map(c => `<li><span lang="it">${e(c.q)}</span> <button type="button" class="link-btn" data-dp="again" data-card="${e(c.id)}">${e(t('dp.again'))}</button></li>`).join('') +
+        done.map(c => `<li><span lang="it">${e(c.q)}</span>${c.tag ? ' (' + e(c.tag[it ? 1 : 0]) + ')' : ''} <button type="button" class="link-btn" data-dp="again" data-card="${e(c.id)}">${e(t('dp.again'))}</button></li>`).join('') +
         `</ul><p><button type="button" class="link-btn" data-dp="restart" data-deck="${e(d.id)}">${e(t('dp.restart'))}</button></p></details>`;
     }
     h += `</div>`;

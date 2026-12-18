@@ -30,11 +30,15 @@ setTimeout(()=>{
   // The content itself.
   const ids=new Set(cards.map(c=>c.id));
   ok(ids.size===cards.length && cards.every(c=>decks.some(d=>d.id===c.deck)),'every card has its own id and a deck: '+cards.length+' cards in '+decks.length+' decks');
-  ok(cards.every(c=>c.q && c.en && Array.isArray(c.do) && c.do.length && Array.isArray(c.fail) && [...c.do,...c.fail].every(r=>r.length===2 && r[0] && r[1]) && (!c.a || c.aEn)),'every card has its Italian, its meaning, its steps, and both languages on every line');
+  ok(cards.every(c=>c.q && c.en && ((c.do&&c.do.length)||(c.know&&c.know.length)) && Array.isArray(c.fail) && [...(c.do||[]),...(c.know||[]),...c.fail].every(r=>r.length===2 && r[0] && r[1]) && (!c.a || c.aEn)),'every card has its Italian, its meaning, its steps, and both languages on every line');
   ok(cards.every(c=>!/\bone candidate\b|\bun candidato\b/i.test(JSON.stringify(c))),'no card tells an anecdote');
   const secs=w.eval('DP_SEC'); const body=box.querySelector('.drive-body');
   const heads=[...body.querySelectorAll('h3, h4')].map(h=>h.textContent.trim());
   ok(cards.every(c=>secs[c.sec] && heads.some(h=>h.startsWith(secs[c.sec][IT?'it':'en']))),'every card points at a heading that is on the page');
+  { const imgs=cards.filter(c=>c.img);
+    ok(imgs.length>=9 && imgs.every(c=>fs.existsSync(root+'/'+c.img)),'every figure on a card is a file of the bank: '+imgs.length);
+    const sameQ=cards.filter(c=>cards.some(o=>o!==c && o.q===c.q && o.deck===c.deck));
+    ok(sameQ.every(c=>c.tag && c.tag.length===2),'cards that share a question carry a tag for the mastered list'); }
   // The deck list.
   const rows=[...P().querySelectorAll('.dp-deck')];
   ok(rows.length===decks.length && rows.every(r=>r.querySelector('[data-dp=begin]')) && /0 (of|di) \d+/.test(rows[0].textContent),'each deck shows its count and a Begin button');
@@ -46,7 +50,7 @@ setTimeout(()=>{
   ok(said[said.length-1]===first.q,'the 🔊 reads the Italian');
   card.querySelector('[data-dp=show]').click(); card=P().querySelector('.dp-card');
   const ans=card.querySelector('.dp-answer');
-  ok(!!ans && (IT ? !ans.textContent.includes(first.en) : ans.textContent.includes(first.en)) && ans.querySelectorAll('ol li').length===first.do.length && ans.querySelectorAll('.dp-fail li').length===first.fail.length && ans.querySelector('ol li').textContent===first.do[0][IT?1:0],'the answer shows the meaning ('+(IT?'none for an Italian browser':'English')+'), the steps in order and what fails it, in the reader\'s language');
+  ok(!!ans && (IT ? !ans.textContent.includes(first.en) : ans.textContent.includes(first.en)) && ans.querySelectorAll('ol li').length===(first.do||[]).length && ans.querySelectorAll('.dp-fail li').length===first.fail.length && (!first.do || ans.querySelector('ol li').textContent===first.do[0][IT?1:0]) && (!first.know || [...ans.querySelectorAll('ul li')].some(li=>li.textContent===first.know[0][IT?1:0])),'the answer shows the meaning ('+(IT?'none for an Italian browser':'English')+'), the steps in order and what fails it, in the reader\'s language');
   ok(!!card.querySelector('[data-dp=mastered]') && !!card.querySelector('[data-dp=keep]') && !card.querySelector('[data-dp=show]'),'then Mastered and Keep practicing');
   // Keep practicing sends the card to the back; Mastered takes it out.
   const n0=w.eval('_dp.queue.length');

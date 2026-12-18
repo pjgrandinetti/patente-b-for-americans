@@ -541,6 +541,8 @@ body {
 .drive-practice .dp-meta { display: flex; justify-content: space-between; gap: .8rem; color: var(--muted-text, var(--muted)); font-size: .85rem; margin: 0 0 .6rem; }
 .drive-practice .dp-q { font-size: 1.25rem; font-weight: 600; margin: .4rem 0 .9rem; line-height: 1.35; }
 .drive-practice .dp-speak { font-size: 1.15rem; }
+.drive-practice .dp-figure { margin: .2rem 0 .6rem; text-align: center; }
+.drive-practice .dp-img { max-width: 140px; max-height: 140px; background: #fff; border-radius: 8px; padding: .3rem; }
 .drive-practice .dp-audio-only { font-size: .95rem; font-weight: 400; color: var(--muted-text, var(--muted)); }
 .drive-practice .dp-answer { border-top: 1px solid var(--border); margin-top: .4rem; padding-top: .6rem; }
 .drive-practice .dp-row { margin: .5rem 0 .2rem; }

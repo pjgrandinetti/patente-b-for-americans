@@ -7071,15 +7071,23 @@ to areas open to the public, and the two Reference rows whose only source was
     permanent: renaming one orphans its record.
   - Every line of a card is `[English, Italian]`; an Italian browser gets
     the Italian and no meaning line. No anecdotes in a card.
-  - **Built so far: step 1 of 3.** Decks `dir` (17 directions in traffic,
-    moving off included) and `corr` (11 corrections). Still to write:
-    Part 1 questions (controls and checks, warning lights with symbols,
-    new-driver rules, breakdowns) and Part 2 maneuvers, the latter to be
-    checked against the instructor's written instructions when they
-    arrive. Content comes from circular 28819 as the page states it and
+  - **Built so far: steps 1 and 2 of 3.** Decks `p1` (31 cards, 20261104s),
+    `dir` (17 directions in traffic, moving off included) and `corr` (11
+    corrections). `p1` holds the requests before driving (belt, seat and
+    mirrors, lights, hazard lights, horn, wipers, hood), the checks (oil,
+    coolant, brake fluid, washer fluid, tires, child locks, documents),
+    five warning lights, breakdowns and the new-driver rules. A card may
+    carry `img`, a figure of the bank shown on its front (nine do: 4579 to
+    4582 for the controls, 4588 to 4592 for the warning lights), `know`,
+    facts in no order under "What to know", and `tag`, which tells apart
+    in the mastered list the five cards that ask "Che cosa indica questa
+    spia?". The warning-light answers follow the bank's own VERO
+    statements on cards 4588 to 4592. Card text is escaped, so it takes no
+    asterisks. Still to write: Part 2 maneuvers, to be checked against the
+    instructor's written instructions when they arrive. Content comes from circular 28819 as the page states it and
     from the theory for turning, yielding and the autostrada; the Italian
     lines are ordinary Italian, not an examiner's recorded words.
-  `scripts/check_drive_practice.js`, 20 checks in each face.
+  `scripts/check_drive_practice.js`, 22 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 
