@@ -7341,6 +7341,25 @@ to areas open to the public, and the two Reference rows whose only source was
       page's "Questions asked aloud" carries the same short answers. The
       check fails on an answer over twelve words. Write a new answer as the
       shortest correct thing to say, and put the rest under What to know.
+    - **The tire size has a figure (20261105n, maintainer: the cards name
+      the registration document, so show the learner one).**
+      `review_media/tire-size-en.svg` and `-it.svg`, drawn by
+      `scripts/draw_tire_size.py` (edit the labels there and rerun), lead
+      the Tires section in both halves. Above, the marking on the sidewall
+      taken apart: width in mm, height as a percentage of the width,
+      radial, rim in inches, load index, speed code. Below, a schematic of
+      the carta di circolazione, four numbered panels, with panel 3
+      enlarged and the line ELENCO PNEUMATICI AMMESSI marked. The layout
+      follows one real document of 2026 (Mod. MC 820 D), seen in
+      `private/`; nothing else of it is drawn, the other lines are gray
+      bars and the size is an example. One document, so the new bullet
+      says "on a recent document that line is in panel 3"; older documents
+      place it elsewhere. The parts of a tire marking are ordinary
+      knowledge with no source read. The words on the document stay
+      Italian in both files. Both are in the worker's precache. The card
+      `p1-gomme-misura` names the line under What to know and points to
+      the notes; the figure is not on the card's front, where it would
+      give the answer. 177 pills.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out

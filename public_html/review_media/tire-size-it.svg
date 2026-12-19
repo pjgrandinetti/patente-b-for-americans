@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Dove si legge la misura dello pneumatico. In alto, la sigla 195/55 R16 87H sul fianco di uno pneumatico, con il nome di ogni parte: larghezza in millimetri, altezza in percentuale della larghezza, pneumatico radiale, diametro del cerchio in pollici, indice di carico e codice di velocità. In basso, la carta di circolazione con i suoi quattro riquadri numerati, e il riquadro 3 ingrandito, dove la riga ELENCO PNEUMATICI AMMESSI è seguita dalla stessa misura.</title>
+<rect width="640" height="640" fill="#ffffff"/>
+<defs><clipPath id="slice"><rect x="30" y="34" width="580" height="96"/></clipPath><path id="arc" d="M -150 560 A 470 470 0 0 1 790 560"/></defs>
+<text x="320" y="24" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2937">Sul fianco dello pneumatico</text>
+<g clip-path="url(#slice)"><circle cx="320" cy="560" r="520" fill="#374151"/><circle cx="320" cy="560" r="520" fill="none" stroke="#111827" stroke-width="10" stroke-dasharray="14 10"/><circle cx="320" cy="560" r="440" fill="#CBD5E1"/><circle cx="320" cy="560" r="440" fill="none" stroke="#94A3B8" stroke-width="3"/></g>
+<text font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="30" font-weight="700" fill="#ffffff" letter-spacing="2"><textPath href="#arc" startOffset="50%" text-anchor="middle">195/55 R16 87H</textPath></text>
+<text x="70" y="186" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="38" font-weight="700" fill="#1F2937">195</text>
+<text x="150" y="186" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="38" font-weight="700" fill="#5B6472">/</text>
+<text x="200" y="186" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="38" font-weight="700" fill="#1F2937">55</text>
+<text x="290" y="186" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="38" font-weight="700" fill="#1F2937">R</text>
+<text x="375" y="186" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="38" font-weight="700" fill="#1F2937">16</text>
+<text x="475" y="186" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="38" font-weight="700" fill="#1F2937">87</text>
+<text x="565" y="186" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="38" font-weight="700" fill="#1F2937">H</text>
+<path d="M 34 196 v 6 h 72 v -6" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="70" y="222" text-anchor="middle" font-size="14" fill="#1F2937">larghezza</text>
+<text x="70" y="240" text-anchor="middle" font-size="14" fill="#1F2937">in mm</text>
+<path d="M 174 196 v 6 h 52 v -6" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="200" y="222" text-anchor="middle" font-size="14" fill="#1F2937">altezza, in %</text>
+<text x="200" y="240" text-anchor="middle" font-size="14" fill="#1F2937">della larghezza</text>
+<path d="M 276 196 v 6 h 28 v -6" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="290" y="222" text-anchor="middle" font-size="14" fill="#1F2937">pneumatico</text>
+<text x="290" y="240" text-anchor="middle" font-size="14" fill="#1F2937">radiale</text>
+<path d="M 349 196 v 6 h 52 v -6" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="375" y="222" text-anchor="middle" font-size="14" fill="#1F2937">cerchio,</text>
+<text x="375" y="240" text-anchor="middle" font-size="14" fill="#1F2937">in pollici</text>
+<path d="M 449 196 v 6 h 52 v -6" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="475" y="222" text-anchor="middle" font-size="14" fill="#1F2937">indice</text>
+<text x="475" y="240" text-anchor="middle" font-size="14" fill="#1F2937">di carico</text>
+<path d="M 551 196 v 6 h 28 v -6" fill="none" stroke="#1D4ED8" stroke-width="2"/>
+<text x="565" y="222" text-anchor="middle" font-size="14" fill="#1F2937">codice di</text>
+<text x="565" y="240" text-anchor="middle" font-size="14" fill="#1F2937">velocità</text>
+<text x="320" y="282" text-anchor="middle" font-size="16" font-weight="600" fill="#1D4ED8">La misura sullo pneumatico deve essere una di quelle</text>
+<text x="320" y="303" text-anchor="middle" font-size="16" font-weight="600" fill="#1D4ED8">elencate sulla carta di circolazione.</text>
+<text x="125" y="350" text-anchor="middle" font-size="16" font-weight="600" fill="#1F2937">Carta di circolazione</text>
+<rect x="32" y="364" width="88" height="118" rx="3" fill="#FBF7E2" stroke="#7D97D6" stroke-width="1.5"/>
+<rect x="96" y="370" width="18" height="18" rx="2" fill="#7D97D6"/>
+<text x="105" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+<rect x="40" y="398" width="40" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="411" width="50" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="424" width="36" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="437" width="54" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="450" width="43" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="463" width="32" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="130" y="364" width="88" height="118" rx="3" fill="#FBF7E2" stroke="#7D97D6" stroke-width="1.5"/>
+<rect x="194" y="370" width="18" height="18" rx="2" fill="#7D97D6"/>
+<text x="203" y="384" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+<rect x="138" y="398" width="40" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="138" y="411" width="50" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="138" y="424" width="36" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="138" y="437" width="54" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="138" y="450" width="43" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="138" y="463" width="32" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="32" y="492" width="88" height="118" rx="3" fill="#FBF7E2" stroke="#1D4ED8" stroke-width="3"/>
+<rect x="96" y="498" width="18" height="18" rx="2" fill="#1D4ED8"/>
+<text x="105" y="512" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+<rect x="40" y="526" width="40" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="539" width="50" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="552" width="36" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="565" width="54" height="6" rx="2" fill="#F59E0B"/>
+<rect x="40" y="578" width="43" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="40" y="591" width="32" height="6" rx="2" fill="#D9D3B4"/>
+<rect x="130" y="492" width="88" height="118" rx="3" fill="#FBF7E2" stroke="#7D97D6" stroke-width="1.5"/>
+<rect x="194" y="498" width="18" height="18" rx="2" fill="#7D97D6"/>
+<text x="203" y="512" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+<path d="M 120 512 L 262 354 M 120 602 L 262 606" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+<rect x="262" y="338" width="348" height="284" rx="5" fill="#FBF7E2" stroke="#1D4ED8" stroke-width="3"/>
+<rect x="570" y="348" width="30" height="30" rx="3" fill="#1D4ED8"/>
+<text x="585" y="371" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">3</text>
+<text x="278" y="369" font-size="15" font-weight="600" fill="#1F2937">Riquadro 3, ingrandito</text>
+<rect x="278" y="391" width="196" height="10" rx="3" fill="#D9D3B4"/>
+<rect x="278" y="415" width="246" height="10" rx="3" fill="#D9D3B4"/>
+<rect x="278" y="439" width="158" height="10" rx="3" fill="#D9D3B4"/>
+<rect x="278" y="463" width="221" height="10" rx="3" fill="#D9D3B4"/>
+<text x="278" y="500" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#1F2937">ELENCO PNEUMATICI AMMESSI</text>
+<rect x="272" y="508" width="328" height="30" rx="4" fill="#FDE68A" stroke="#F59E0B" stroke-width="2"/>
+<text x="278" y="531" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#1F2937">195/55 R16 87H</text>
+<rect x="278" y="557" width="174" height="10" rx="3" fill="#D9D3B4"/>
+<rect x="278" y="581" width="253" height="10" rx="3" fill="#D9D3B4"/>
+<rect x="278" y="605" width="209" height="10" rx="3" fill="#D9D3B4"/>
+</svg>

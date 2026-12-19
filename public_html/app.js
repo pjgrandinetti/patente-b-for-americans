@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105m';
+const APP_VERSION     = '20261105n';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1816,8 +1816,11 @@ The topics below follow the Ministry's examination sheet for category B, attache
 
 ### Tires
 
+![!xl The tire size, on the sidewall and on the registration document](review_media/tire-size-en.svg)
+
 - Check the tread and the pressure by eye, and look for cuts or bulges on the sidewalls.
 - Know where the recommended pressure is given, and that the tire size must match the registration document.
+- The registration document (*carta di circolazione*) lists the sizes allowed under *ELENCO PNEUMATICI AMMESSI*. On a recent document that line is in panel 3.
 - Know whether the car carries a spare wheel, a compact spare (*ruotino*) or a repair kit.
 - The tread of a car tire must be at least 1.6 mm deep, and the pressure is checked with the tires cold.
 
@@ -2237,8 +2240,11 @@ Gli argomenti qui sotto seguono la scheda d'esame del Ministero per la categoria
 
 ### Pneumatici
 
+![!xl La misura dello pneumatico, sul fianco e sulla carta di circolazione](review_media/tire-size-it.svg)
+
 - Controlla a vista il battistrada e la pressione, e che sui fianchi non ci siano tagli o rigonfiamenti.
 - Sappi dove è indicata la pressione consigliata, e che la misura degli pneumatici deve corrispondere a quella della carta di circolazione.
+- La carta di circolazione elenca le misure ammesse sotto *ELENCO PNEUMATICI AMMESSI*. Su un documento recente quella riga è nel riquadro 3.
 - Sappi se l'auto ha la ruota di scorta, il ruotino o il kit di riparazione.
 - Il battistrada di uno pneumatico per auto deve avere almeno 1,6 mm di profondità, e la pressione si controlla a pneumatici freddi.
 
@@ -11823,6 +11829,8 @@ const DRIVE_CARDS = [
     aEn: 'I compare the size on the tire with the registration document.',
     know: [
       ['The size is printed on the sidewall of the tire.', 'La misura è stampata sul fianco dello pneumatico.'],
+      ['On the registration document the sizes allowed are listed under ELENCO PNEUMATICI AMMESSI.', 'Sulla carta di circolazione le misure ammesse sono sotto ELENCO PNEUMATICI AMMESSI.'],
+      ['The notes for this topic show both in a figure.', 'Gli appunti di questo argomento mostrano entrambe in una figura.'],
     ],
     fail: [] },
   { id: 'p1-gomme-pressione', deck: 'p1', q: 'Dove trova la pressione di gonfiaggio consigliata?', en: 'Where do you find the recommended tire pressure?', sec: 'part1',

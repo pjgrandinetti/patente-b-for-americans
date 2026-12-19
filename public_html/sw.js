@@ -15,7 +15,7 @@
  *     not just for images already viewed.
  */
 
-const CACHE_VERSION = 'patente-netfirst-20261105m';
+const CACHE_VERSION = 'patente-netfirst-20261105n';
 const BASE          = '';
 
 // Small app shell — versioned cache, network-first so code/UI updates apply at once.
@@ -58,6 +58,8 @@ const SHELL_ASSETS  = [
   BASE + '/review_media/turnaround-2-it.svg',
   BASE + '/review_media/turnaround-3-en.svg',
   BASE + '/review_media/turnaround-3-it.svg',
+  BASE + '/review_media/tire-size-en.svg',
+  BASE + '/review_media/tire-size-it.svg',
 ];
 
 // Large data files — kept in a SEPARATE cache, served cache-first, and asked
