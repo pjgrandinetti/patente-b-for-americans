@@ -7687,7 +7687,7 @@ to areas open to the public, and the two Reference rows whose only source was
       con precisione* and give the next request your whole attention. A
       situation card `p1-non-ricordo` closes that topic with the same
       answer to say and three steps, the last being the check at the next
-      start. 107 cards. The wording is "by those instructions ... not by
+      start. 103 cards. The wording is "by those instructions ... not by
       itself", never "cannot": the circular leaves the final judgment to
       the examiner, and it is the 2019 text, not re-checked for
       amendments. No account of any candidate is on the page.
@@ -7790,7 +7790,7 @@ to areas open to the public, and the two Reference rows whose only source was
       (twelve words), with "ask your instructor whether this is wise",
       there being no source for how examiners take it. (4) At the lessons,
       ask for every direction and correction in Italian at normal speed.
-      The spoken lines to say are four, 54 lines in all; 109 cards. Do not
+      The spoken lines to say are four, 54 lines in all; 105 cards. Do not
       answer this problem by adding more example sentences, which repeats
       the weakness, or by a graded listening test, which he ruled out.
     - **The gray list does not repeat the red one (20261107o, maintainer:
@@ -7800,6 +7800,16 @@ to areas open to the public, and the two Reference rows whose only source was
       moved to the red list (`DRIVE_ENDS.speed`, on `corr-piano`). A
       card's `fail` lines name mistakes; what ends the test goes in
       `DRIVE_ENDS` only. The check fails on a `fail` line that says so.
+    - **A printed checklist for an instructor (2026-12-19, maintainer:
+      how to have an instructor confirm the practice is complete without
+      sending him the app).** `scripts/build_road_test_checklist.py` reads
+      the topics and cards from app.js and prints an Italian PDF of lists:
+      each topic with the examiner's sentences in quotes and the situations
+      without, then every question with the short answer the app gives,
+      then four questions for the instructor. Four pages, printed with the
+      headless Chromium as `build_sheet_en.py` is. The output goes to
+      `private/` by default and is not part of the repository or the app.
+      Corrections that come back go into `DRIVE_CARDS`.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
