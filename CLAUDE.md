@@ -7458,6 +7458,21 @@ to areas open to the public, and the two Reference rows whose only source was
       is handed to the candidate. The English half of Part 1's opening
       links it beside the Italian original; the Italian half does not. Do
       not bring the line-by-line section back.
+    - **How the test works is short (20261106g, maintainer: it repeated
+      what the cards and topics hold).** The page is now the opening, the
+      "How the test works" section and "What ends the test at once"; the
+      three part openings (`driveLead`) are no longer on it. Two paragraphs
+      that lived only in those openings moved into the section, in both
+      halves at the same positions: **Where it takes place** (where the
+      public drives, every check even in an empty parking lot, the
+      autostrada only where one is near) and **The examiner's sheet** (the
+      PDF links). It closes with **What to study**: what you need for each
+      part is in the practice topics, each with its notes and its cards.
+      "Three parts" says at least two maneuvers, one in reverse. The part
+      openings stay in `DRIVING_TEST_MD` and show only in the whole page
+      (`openDrivingTest`), which nothing links; a rule that must reach the
+      learner goes into a topic's section or into this one, not into a
+      part opening. 181 pills.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106f';
+const APP_VERSION     = '20261106g';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1789,7 +1789,7 @@ the B road test ([circular 28819 of 19 September 2019](https://mit.gov.it/normat
 
 ## How the test works
 
-**Three parts.** The test has three parts, taken in order. In Part 1 you prepare the car and answer the examiner's questions. In Part 2 you perform maneuvers. In Part 3 you drive in traffic. You must pass each part to go on to the next, so the test can end in any part, including the first minutes.
+**Three parts.** The test has three parts, taken in order. In Part 1 you prepare the car and answer the examiner's questions. In Part 2 you perform at least two maneuvers, one of them in reverse. In Part 3 you drive in traffic. You must pass each part to go on to the next, so the test can end in any part, including the first minutes.
 
 **Who is in the car.** You drive. Your instructor sits beside you with the dual controls. The examiner sits behind and gives every direction in Italian. If you do not understand a direction, ask the examiner to repeat it before you act.
 
@@ -1797,19 +1797,23 @@ the B road test ([circular 28819 of 19 September 2019](https://mit.gov.it/normat
 
 **How long it takes.** The office allows about 40 minutes for each candidate, of which 25 are driving in traffic. A school may present several candidates on the same day, so plan for a wait.
 
+**Where it takes place.** The whole test is held where the public drives, on streets or in a parking lot, and no area is set aside for it. Every rule of the road applies from the first move. Make every check, including the turn of the head, even in an empty parking lot with nothing in sight. The route includes the autostrada, or a main extra-urban road, only where one is near the exam site.
+
 **The car.** You take the test in a car with dual controls, usually a school's. It may not be the one from your lessons. Before the test day, ask the school which car will be used. If you have not driven it, ask for a few minutes in it before the test, to find where the clutch engages and where the controls for the lights, the horn and the hood are. A test passed in an automatic puts code 78 on your license, and that license does not let you drive a manual.
 
 **What to bring.** Bring your foglio rosa and an identity document. A candidate from outside the EU must also show a valid residence permit (*permesso di soggiorno*), or the receipt for its application or renewal ([circular 41095 of 29 December 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
 
 **The result.** The examiner gives the result at the end, with the reason if you do not pass. If you pass, you receive your license there and then. If you do not pass, you may try again after one month, up to three times while your foglio rosa is valid.
 
+**The examiner's sheet.** You can read [the Ministry's examination sheet](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf) (PDF, in Italian), or [this app's English translation of it](https://patente.physyapps.com/files/road-test-sheet-english.pdf) (PDF). It lists what is checked in each of the three parts. Its use by examiners was suspended, so you will not be given one.
+
+**What to study.** What you need to know for each part is in the practice topics. Each topic has its notes, under Concepts, and its cards.
+
 ## Part 1: getting ready to drive
 
 The examiner watches you prepare the car the way a careful driver does. The examiner may also ask questions aloud, in Italian. Be ready to name each dashboard warning light and to say what you do when it comes on. Be ready to describe each check in the list below. Be ready to state the limits that apply to a new driver, and to say what you do if the car breaks down. Questions of this kind, with answers in Italian, are at the end of this page.
 
 The topics of this part follow the Ministry's examination sheet for category B, attached to circular 18501 of 7 September 2017. The first topic is checked in every test. Of the next six, the examiner picks at least two at random. The last three are questions the examiner may ask aloud.
-
-You can read [the Ministry's examination sheet](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf) (PDF, in Italian), or [this app's English translation of it](https://patente.physyapps.com/files/road-test-sheet-english.pdf) (PDF). It lists what is checked in each of the three parts. Its use by examiners was suspended, so you will not be given one.
 
 **Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. If the examiner stops you after a start, this check is the first thing to correct.
 
@@ -1890,8 +1894,6 @@ is in reverse. The examiner says which ones and how, naming each in Italian, so
 the Italian name is given beside each one. If you make a mistake in a
 maneuver, the examiner may let you repeat it. A second mistake in the same
 maneuver ends the test. The car leaves a standstill for the first time here, so the first thing the examiner judges is how you move off. Look in the mirrors, turn your head, and only then go. Part 3 describes moving off in full.
-
-The maneuvers are performed where the public drives, on a street or in a parking lot, and no area is set aside for the test. Every rule of the road applies while you maneuver. The examiner judges whether you made each check, not whether anyone was there. Make every check, including the turn of the head, even in an empty parking lot with nothing in sight.
 
 Every maneuver begins with a turn signal. The Code (art. 154) requires you to signal in good time before you reverse, turn around, change lanes, pull out or pull over, to keep the signal on for the whole maneuver, and to switch it off when you have finished. Keep both hands on the wheel. The circular allows one hand only while you reverse in a straight line and turn to look back.
 
@@ -2218,7 +2220,7 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 ## Come si svolge l'esame
 
-**Tre fasi.** L'esame ha tre fasi, in ordine. Nella prima fase prepari l'auto e rispondi alle domande dell'esaminatore. Nella seconda fase esegui le manovre. Nella terza fase guidi nel traffico. Per passare alla fase successiva devi superare quella precedente, quindi l'esame può finire in qualsiasi fase, anche nei primi minuti.
+**Tre fasi.** L'esame ha tre fasi, in ordine. Nella prima fase prepari l'auto e rispondi alle domande dell'esaminatore. Nella seconda fase esegui almeno due manovre, una delle quali in retromarcia. Nella terza fase guidi nel traffico. Per passare alla fase successiva devi superare quella precedente, quindi l'esame può finire in qualsiasi fase, anche nei primi minuti.
 
 **Chi c'è in auto.** Guidi tu. L'istruttore siede al tuo fianco con i doppi comandi. L'esaminatore siede dietro e dà tutte le indicazioni. Se non capisci un'indicazione, chiedi all'esaminatore di ripeterla prima di agire.
 
@@ -2226,19 +2228,23 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 **Quanto dura.** L'ufficio prevede circa 40 minuti per candidato, di cui 25 di guida nel traffico. Una scuola può presentare più candidati nello stesso giorno, quindi metti in conto un'attesa.
 
+**Dove si svolge.** Tutto l'esame si svolge dove circola il pubblico, su strada o in un parcheggio, e nessuna area è riservata all'esame. Tutte le regole della strada valgono dal primo movimento. Fai ogni controllo, compreso girare la testa, anche in un parcheggio vuoto senza nessuno in vista. Il percorso comprende l'autostrada, o una strada extraurbana principale, solo dove ce n'è una vicina alla sede d'esame.
+
 **L'auto.** Sostieni l'esame su un'auto con i doppi comandi, di solito di un'autoscuola. Può non essere quella delle guide. Prima del giorno dell'esame, chiedi alla scuola quale auto sarà usata. Se non l'hai mai guidata, chiedi qualche minuto per provarla prima dell'esame, per trovare il punto di stacco della frizione e i comandi delle luci, del clacson e del cofano. Un esame superato con il cambio automatico porta il codice 78 sulla patente, che non consente di guidare un'auto con cambio manuale.
 
 **Che cosa portare.** Porta il foglio rosa e un documento di identità. Un candidato non comunitario deve mostrare anche un permesso di soggiorno in corso di validità, o la ricevuta della richiesta di rilascio o di rinnovo ([circolare 41095 del 29 dicembre 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
 
 **L'esito.** L'esaminatore comunica l'esito alla fine, con la motivazione se è negativo. Se superi l'esame, ricevi la patente subito. Se non lo superi, puoi riprovare dopo un mese, fino a tre volte entro la validità del foglio rosa.
 
+**La scheda dell'esaminatore.** Puoi leggere [la scheda d'esame del Ministero](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf) (PDF). Elenca che cosa si controlla in ognuna delle tre fasi. Il suo uso da parte degli esaminatori è stato sospeso, quindi non te ne verrà consegnata una.
+
+**Che cosa studiare.** Quello che devi sapere per ogni fase è negli argomenti degli esercizi. Ogni argomento ha le sue note, sotto Concetti, e le sue schede.
+
 ## Prima fase: la preparazione alla guida
 
 L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L'esaminatore può anche fare domande a voce. Preparati a riconoscere ogni spia del cruscotto e a dire che cosa fai quando si accende. Preparati a descrivere ogni controllo dell'elenco qui sotto. Preparati a dire i limiti che valgono per i neopatentati, e che cosa fai se l'auto ha un guasto.
 
 Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la categoria B, allegata alla circolare 18501 del 7 settembre 2017. Il primo argomento si controlla in ogni esame. Dei sei successivi, l'esaminatore ne sceglie almeno due a caso. Gli ultimi tre sono domande che l'esaminatore può fare a voce.
-
-Puoi leggere [la scheda d'esame del Ministero](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf) (PDF). Elenca che cosa si controlla in ognuna delle tre fasi. Il suo uso da parte degli esaminatori è stato sospeso, quindi non te ne verrà consegnata una.
 
 **Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Se l'esaminatore ti ferma dopo una partenza, questo controllo è la prima cosa da correggere.
 
@@ -2318,8 +2324,6 @@ Esegui almeno due delle quattro manovre qui sotto, e almeno una è in
 retromarcia. L'esaminatore dice quali e come. Se sbagli una manovra,
 l'esaminatore può farti ripetere. Un secondo errore nella stessa manovra
 conclude l'esame. Qui l'auto parte da ferma per la prima volta, quindi la prima cosa che l'esaminatore valuta è come parti. Guarda negli specchi, gira la testa, e solo allora parti. La terza fase descrive la partenza per intero.
-
-Le manovre si eseguono dove circola il pubblico, su una strada o in un parcheggio, e nessuna area è riservata all'esame. Durante la manovra valgono tutte le regole della strada. L'esaminatore valuta se hai fatto ogni controllo, non se c'era qualcuno. Fai ogni controllo, compreso girare la testa, anche in un parcheggio vuoto senza nessuno in vista.
 
 Ogni manovra comincia con una freccia. Il Codice (art. 154) impone di segnalare con sufficiente anticipo prima di fare retromarcia, invertire la marcia, cambiare corsia, immetterti nella circolazione o accostare, di tenere la freccia inserita per tutta la manovra e di spegnerla quando hai finito. Tieni entrambe le mani sul volante. La circolare ammette una sola mano soltanto mentre fai retromarcia in linea retta e ti giri per guardare indietro.
 
@@ -12885,7 +12889,9 @@ function driveSection(md, name) {
 // English only and are not offered to an Italian browser. Same single source.
 const DRIVE_ABOUT = [
   { id: 'a-how', en: 'How the test works', it: 'Come si svolge l\u2019esame',
-    parts: [['intro'], ['sec', 'how'], ['lead', 'part1'], ['lead', 'p2'], ['lead', 'part3'], ['sec', 'ends']] },
+    // The part openings are no longer on this page (20261106g, maintainer:
+    // it repeated the topics' notes and cards); it says where to study.
+    parts: [['intro'], ['sec', 'how'], ['sec', 'ends']] },
   // The Summary covers the topics' notes too, so its tile comes after the
   // topics, not before them (20261105y, maintainer).
   { id: 'a-sum', en: 'Summary', it: 'Riepilogo', parts: [['sec', 'summary']], last: true },
