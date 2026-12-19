@@ -541,12 +541,22 @@ body {
 /* The drill's own screen (20261104z), laid out like the study screen: it
    reuses .study-header, .study-progress-bar, .card, .topic-badge and .study-nav. */
 #drive-progress-label { flex: 1; text-align: center; color: var(--muted); font-size: .85rem; line-height: 1.3; min-width: 0; }
-#screen-drive .dp-q { font-size: 1.3rem; font-weight: 600; margin: .4rem 0 .6rem; line-height: 1.35; }
+#screen-drive .dp-group { margin: .2rem 0 .6rem; font-size: 1.1rem; }
+/* One row per card of the group (20261105b). */
+#screen-drive .dp-item { border-top: 1px solid var(--border); padding: .8rem 0; }
+#screen-drive .dp-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+#screen-drive .dp-item-head .dp-q { flex: 1 1 14rem; margin: 0; }
+#screen-drive .dp-item-head .dp-img { flex: 0 0 auto; }
+#screen-drive .dp-show { padding: .4rem .9rem; font-size: .92rem; }
+#screen-drive .dp-chip { font-size: .85rem; color: var(--muted-text, var(--muted)); }
+#screen-drive .dp-chip-done { color: var(--correct, #2e7d32); font-weight: 600; }
+#screen-drive .dp-item.is-mastered .dp-q-it { color: var(--muted-text, var(--muted)); }
+#screen-drive .dp-actions { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; margin-top: .6rem; }
+#screen-drive .dp-q { font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
 #screen-drive .dp-speak { font-size: 1.15rem; }
-#screen-drive .dp-figure { margin: .2rem 0 1rem; text-align: center; }
-#screen-drive .dp-img { width: auto; max-width: 160px; max-height: 160px; background: #fff; border-radius: 8px; padding: .3rem; }
+#screen-drive .dp-img { width: auto; max-width: 72px; max-height: 72px; background: #fff; border-radius: 8px; padding: .3rem; }
 #screen-drive .dp-audio-only { font-size: .95rem; font-weight: 400; color: var(--muted-text, var(--muted)); }
-#screen-drive .dp-answer { border-top: 1px solid var(--border); margin-top: .8rem; padding-top: .7rem; }
+#screen-drive .dp-answer { margin-top: .5rem; padding: .1rem 0 0 .2rem; }
 #screen-drive .dp-row { margin: .6rem 0 .2rem; }
 #screen-drive .dp-a-it { font-weight: 600; }
 #screen-drive .dp-a-en { color: var(--muted-text, var(--muted)); }

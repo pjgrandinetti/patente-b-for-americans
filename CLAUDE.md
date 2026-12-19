@@ -7197,12 +7197,34 @@ to areas open to the public, and the two Reference rows whose only source was
     recommended pressure is printed, how to check steering play and pedal
     travel, the oil filler cap, the leveling wheel's numbers. A card may
     now hold an answer alone. 114 pills.
+  - **A page holds a GROUP of cards (20261105b, maintainer, 2026-12-19:
+    one card a page was slow, and the theory puts several statements on a
+    page).** `DRIVE_GROUPS` lists sixteen groups, each with a deck, a title
+    in both languages and its card ids in order (Part 1 has eight: getting
+    seated, lights, horn and wipers with steering and brakes, tires, fluid
+    levels, warning lights, breakdowns and documents, new-driver rules). A
+    new card must be added to a group; the check fails on a card in no
+    group or in two. Each row has the Italian with its 🔊, the figure at
+    thumbnail size, and its own Show the answer. An open row carries Keep
+    practicing and Mastered, and several rows may be open at once. Keep
+    practicing closes the row and marks it "To practice again". Mastered
+    keeps the row in view with a mark and an Undo. The page does not
+    scroll on these taps. Under the card one button, Next, opens the next
+    group that still has a card to master (`nextDriveGroup`), round and
+    round, and reads Finish when the deck has none. A page's rows are the
+    group's cards not yet mastered when it opens (`openDriveGroup`,
+    `_dp = {deck, g, rows, shown, kept}`). The order is fixed, with no
+    shuffle, and the `first` flag is gone, moving off being the first row
+    of the first traffic group. With audio only, a row shows its Italian
+    once its answer is open, and nothing is read aloud on arrival. Read
+    every mention above of a queue, a shuffle or "the card" on the screen
+    as superseded by this.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 35 checks in each face.
+  `scripts/check_drive_practice.js`, 43 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 
