@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105i';
+const APP_VERSION     = '20261105j';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -484,6 +484,7 @@ const T = {
   'dp.all':      { en: 'All mastered', it: 'Tutte imparate' },
   'dp.left':     { en: '{0} left', it: '{0} rimaste' },
   'dp.audioOnly': { en: 'Audio only', it: 'Solo audio' },
+  'dp.noMale':   { en: 'The examiner\u2019s lines are read in a man\u2019s voice where this device has an Italian one. None is installed here. On an iPhone, iPad or Mac you can add the voice Luca in Settings, under Accessibility, Spoken Content, Voices, Italian.', it: 'Le frasi dell\u2019esaminatore sono lette con una voce maschile dove il dispositivo ne ha una italiana. Qui non è installata. Su iPhone, iPad o Mac puoi aggiungere la voce Luca in Impostazioni, sotto Accessibilità, Contenuto letto ad alta voce, Voci, Italiano.' },
   'dp.showText': { en: 'Show the Italian', it: 'Mostra il testo' },
   'dp.show':     { en: 'Show the answer', it: 'Mostra la risposta' },
   'dp.means':    { en: 'It means:', it: 'Significa:' },
@@ -3548,7 +3549,7 @@ function setItAll(on) {
 }
 document.getElementById('review-body')?.addEventListener('click', e => {
   const sp = e.target.closest('.dt-speak');
-  if (sp) { speakItalian(sp.dataset.speak); return; }
+  if (sp) { speakItalian(sp.dataset.speak, { male: true }); return; }
   const btn = e.target.closest('.rb-it');
   if (btn) { e.preventDefault(); toggleItBlock(btn); }
 });
@@ -5556,7 +5557,7 @@ function paintDriveTestBox() {
     // The page's own controls, as the overlay binds them on #review-body.
     body.addEventListener('click', e => {
       const sp = e.target.closest('.dt-speak');
-      if (sp) { speakItalian(sp.dataset.speak); return; }
+      if (sp) { speakItalian(sp.dataset.speak, { male: true }); return; }
       const btn = e.target.closest('.rb-it');
       if (btn) { e.preventDefault(); toggleItBlock(btn); }
     });
@@ -12736,7 +12737,7 @@ function ensureDriveScreen() {
     const b = e.target.closest('[data-dp]');
     if (!b) return;
     const act = b.dataset.dp, id = b.dataset.card;
-    if (act === 'speak') { speakItalian(b.dataset.speak); return; }
+    if (act === 'speak') { speakItalian(b.dataset.speak, { male: b.classList.contains('dp-speak-q') }); return; }
     if (act === 'notes') { openDriveNotes(b.dataset.topic); return; }
     if (act === 'stop') { leaveDriveScreen(); return; }
     if (!_dp) return;
@@ -12921,6 +12922,7 @@ function drivePracticeHtml() {
     }
     h += `</div>`;
   }
+  if (_voicesLoaded && _itVoice && !_itMaleVoice) h += `<p class="dp-note dp-voice">${e(t('dp.noMale'))}</p>`;
   h += `<p class="dp-note">${e(t('dp.note'))} <button type="button" class="link-btn" data-dp="restart">${e(t('dp.restart'))}</button></p>`;
   return h;
 }
@@ -18734,18 +18736,32 @@ function wireSearchClear() {
 // voice list is loaded but contains no Italian, we tell the user how to
 // install one instead of speaking garbage. getVoices() populates
 // asynchronously in some browsers, hence the voiceschanged listener.
-let _itVoice = null, _voicesLoaded = false;
+let _itVoice = null, _itMaleVoice = null, _voicesLoaded = false;
+// The examiner's lines are read in a man's voice where the device has one
+// (20261105j, maintainer: nearly all examiners are men, and the ear should
+// practice on the voice it will hear). The speech API does not say whether a
+// voice is male, so the Italian male voices are known by name: Apple's Luca
+// first, then Apple's other male voices, then Microsoft's. With none
+// installed, the examiner's lines use the ordinary Italian voice.
+const IT_MALE_VOICES = ['luca', 'rocko', 'reed', 'eddy', 'grandpa', 'cosimo', 'diego', 'giuseppe', 'benigno', 'calimero', 'cataldo', 'gianni', 'lisandro', 'pierino', 'rinaldo'];
 function pickItalianVoice() {
   try {
     const vs = speechSynthesis.getVoices();
     _voicesLoaded = vs.length > 0;
-    _itVoice = vs.find(v => /^it[-_]/i.test(v.lang) && v.localService) ||
-               vs.find(v => /^it[-_]/i.test(v.lang)) || null;
-  } catch { _itVoice = null; }
+    const its = vs.filter(v => /^it[-_]/i.test(v.lang));
+    _itVoice = its.find(v => v.localService) || its[0] || null;
+    _itMaleVoice = null;
+    for (const n of IT_MALE_VOICES) {
+      const re = new RegExp('(^|[^a-z])' + n + '([^a-z]|$)', 'i');
+      const hit = its.filter(v => re.test(v.name));
+      if (hit.length) { _itMaleVoice = hit.find(v => v.localService) || hit[0]; break; }
+    }
+  } catch { _itVoice = null; _itMaleVoice = null; }
 }
 if ('speechSynthesis' in window) {
   pickItalianVoice();
-  try { speechSynthesis.addEventListener('voiceschanged', pickItalianVoice); } catch { }
+  // The practice panel says when no male voice is installed, so it redraws once the voices are known.
+  try { speechSynthesis.addEventListener('voiceschanged', () => { pickItalianVoice(); _dpVer++; }); } catch { }
 }
 // Speech rate for the 🔊 button, set in Settings. Default is slightly below
 // natural speed, which suits most learners; slower rates help beginners parse
@@ -19195,14 +19211,15 @@ if ('speechSynthesis' in window) {
   });
 }
 
-function speakItalian(text) {
+function speakItalian(text, opts) {
   pickItalianVoice();
+  const voice = (opts && opts.male && _itMaleVoice) || _itVoice;
   if (!text || !String(text).trim()) { ttsNote('NOTHING TO SAY: the element held no text'); return; }
   if (_voicesLoaded && !_itVoice) { ttsNote('no Italian voice'); alert(t('tts.noVoice')); return; }
   ttsSpeak(() => {
     const u = new SpeechSynthesisUtterance(ttsPad(text));
     u.lang = 'it-IT';
-    if (_itVoice) u.voice = _itVoice;
+    if (voice) u.voice = voice;
     u.rate = ttsRate();   // user-set speed (Settings), default slightly slow
     return u;
   });
