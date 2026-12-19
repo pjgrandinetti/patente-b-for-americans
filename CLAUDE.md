@@ -7852,12 +7852,13 @@ to areas open to the public, and the two Reference rows whose only source was
       KEPT, by position, the two languages carrying the same bullets in
       the same order. A bullet goes only when every fact in it is in a
       card of the same topic, judged by reading, not by a rule. Kept in
-      full: Turning around (its eleven steps say more than its card), the
+      full: the
       What the examiner judges,
       and every section without cards. A row of dashboard symbols goes
       with its bullet, the cards showing the same symbols. 20 pages,
       10,200 words. The roundabout lane cases were dropped next at his
-      word (the four figures need no explanation), and figures with no
+      word (the four figures need no explanation), then the eleven
+      turning-around steps the same way, and figures with no
       list between them print in rows of two. **A new bullet in a topic's notes shifts the
       positions**, so re-read that topic's entry in `KEEP_NOTES` after
       editing its notes. `EN_LINES` gives the English edition a

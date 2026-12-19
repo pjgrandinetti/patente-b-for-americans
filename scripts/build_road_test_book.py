@@ -96,7 +96,7 @@ KEEP_NOTES = {
     't-warn': [4],           # the brake light has its card under Brakes
     't-break': [2],          # no single national number
     't-neo': [3],            # what the road test is judged on
-    # t-turn keeps all eleven steps, which carry more than its card;
+    't-turn': [],            # the three figures show the moves (maintainer: they need no explanation)
     # t-corr-what's notes are the areas judged, which no card repeats.
 }
 
@@ -206,11 +206,11 @@ def render(md, figs):
         held.clear()
         if len(figs_) == 1:
             return '\\begin{center}\\begin{minipage}{0.5\\linewidth}\\centering\n' + figs_[0] + '\\end{minipage}\\end{center}\n'
+        box = lambda f: '\\begin{minipage}[t]{0.485\\linewidth}\\centering\n' + f + '\\end{minipage}'
         for k in range(0, len(figs_), 2):
             pair = figs_[k:k + 2]
-            rows.append('\\par\\medskip\\noindent' + '\\hfill'.join(
-                '\\begin{minipage}[t]{0.485\\linewidth}\\centering\n' + f + '\\end{minipage}' for f in pair) +
-                ('\\hfill\\mbox{}' if len(pair) == 1 else '') + '\\par\n')
+            inner = box(pair[0]) + '\\hfill' + box(pair[1]) if len(pair) == 2 else '\\hfill' + box(pair[0]) + '\\hfill\\mbox{}'
+            rows.append('\\par\\medskip\\noindent' + inner + '\\par\n')
         return ''.join(rows) + '\\medskip\n\n'
 
     def flush_para():
