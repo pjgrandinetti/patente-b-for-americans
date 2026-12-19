@@ -60,7 +60,8 @@ setTimeout(()=>{
     ok(sit.length>=15 && sit.every(c=>!/[.]$/.test(c.q)),'the situations the examiner watches are cards of their own: '+sit.length); }
   // The main page: a grid of tiles under each part.
   const tiles=()=>[...panel().querySelectorAll('.dp-tile')], tile=id=>panel().querySelector('.dp-tile[data-topic="'+id+'"]');
-  ok(panel().querySelectorAll('.dp-part').length===parts.length && panel().querySelectorAll('h2.dp-head').length===2 && panel().querySelectorAll('.topic-grid').length===parts.length+1 && tiles().length===topics.length,'the main page shows a grid of topic tiles under each part: '+tiles().length+' tiles');
+  { const after=panel().querySelector('.dp-after-grid'), grids=[...panel().querySelectorAll('.topic-grid')]; ok(after && grids[grids.length-1]===after && after.querySelectorAll('.dp-about').length===1 && after.querySelector('[data-about=a-sum]') && !panel().querySelector('.dp-about-grid:not(.dp-after-grid) [data-about=a-sum]'),'the Summary tile comes after the topics, not among the About tiles'); }
+  ok(panel().querySelectorAll('.dp-part').length===parts.length+1 && panel().querySelectorAll('h2.dp-head').length===2 && panel().querySelectorAll('.topic-grid').length===parts.length+2 && tiles().length===topics.length,'the main page shows a grid of topic tiles under each part: '+tiles().length+' tiles');
   const t0=topics[0];
   ok(tile(t0.id).querySelector('.topic-title-it').textContent===t0[IT?'it':'en'] && !!tile(t0.id).querySelector('.topic-bar') && new RegExp('^0 (of|di) '+t0.cards.length+' ').test(tile(t0.id).querySelector('.topic-count').textContent) && !!tile(t0.id).querySelector('.topic-review-btn') && /^(Begin|Inizia)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent),'a tile has its name, its bar, its count, Concepts and Begin, as a theory tile has');
   // A topic's page.

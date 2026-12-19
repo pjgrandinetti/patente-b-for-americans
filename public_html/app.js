@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105x';
+const APP_VERSION     = '20261105y';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -478,6 +478,7 @@ const T = {
   'keypoints.notes': { en: 'Open the full notes', it: 'Apri le note complete' },
   'drivetest.title': { en: 'The road test', it: 'L\u2019esame di guida' },
   // Practice for the road test (20261104r): flashcards the learner judges.
+  'dp.after':    { en: 'After the topics', it: 'Dopo gli argomenti' },
   'dp.title':    { en: 'Practice by topic', it: 'Esercizi per argomento' },
   'dp.intro':    { en: 'Each card is something the examiner can say, or a situation the examiner watches, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è qualcosa che l\u2019esaminatore può dire, o una situazione che l\u2019esaminatore osserva. Decidi che cosa significa e che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
   'dp.count':    { en: '{0} of {1} mastered', it: '{0} di {1} imparate' },
@@ -12877,7 +12878,9 @@ function driveSection(md, name) {
 const DRIVE_ABOUT = [
   { id: 'a-how', en: 'How the test works', it: 'Come si svolge l\u2019esame',
     parts: [['intro'], ['sec', 'how'], ['lead', 'part1'], ['lead', 'p2'], ['lead', 'part3'], ['sec', 'ends']] },
-  { id: 'a-sum', en: 'Summary', it: 'Riepilogo', parts: [['sec', 'summary']] },
+  // The Summary covers the topics' notes too, so its tile comes after the
+  // topics, not before them (20261105y, maintainer).
+  { id: 'a-sum', en: 'Summary', it: 'Riepilogo', parts: [['sec', 'summary']], last: true },
   // The examiner's directions close this page (20261105x, maintainer): both
   // are for the same reader, and its last point sends the reader to them.
   { id: 'a-us', en: 'For American drivers', enPage: ['For American drivers', DRIVE_DIRECTIONS_HEAD] },
@@ -13025,10 +13028,9 @@ function drivePracticeHtml() {
   const st = driveCardState();
   const e = escHtml;
   let h = `<h2 class="section-title dp-head">${e(t('dp.about'))}</h2><div class="topic-grid dp-grid dp-about-grid">`;
-  for (const a of driveAboutPages()) {
-    h += `<div class="topic-card dp-about" data-about="${e(a.id)}"><h3 class="topic-title-it">${e(a[L] || a.en)}</h3>` +
+  const aboutTile = a => `<div class="topic-card dp-about" data-about="${e(a.id)}"><h3 class="topic-title-it">${e(a[L] || a.en)}</h3>` +
       `<div class="topic-actions"><button type="button" class="topic-review-btn" data-dp="notes" data-topic="${e(a.id)}">${e(t('dp.read'))}</button></div></div>`;
-  }
+  for (const a of driveAboutPages()) if (!a.last) h += aboutTile(a);
   h += `</div><h2 class="section-title dp-head">${e(t('dp.title'))}</h2><p class="dp-intro">${e(t('dp.intro'))}</p>`;
   for (const p of DRIVE_PARTS) {
     h += `<h4 class="dp-part">${e(p[L])}</h4><div class="topic-grid dp-grid">`;
@@ -13045,6 +13047,8 @@ function drivePracticeHtml() {
     }
     h += `</div>`;
   }
+  h += `<h4 class="dp-part">${e(t('dp.after'))}</h4><div class="topic-grid dp-grid dp-about-grid dp-after-grid">` +
+    driveAboutPages().filter(a => a.last).map(aboutTile).join('') + `</div>`;
   h += `<p class="dp-note">${e(t('dp.note'))} <button type="button" class="link-btn" data-dp="restart">${e(t('dp.restart'))}</button></p>`;
   return h;
 }

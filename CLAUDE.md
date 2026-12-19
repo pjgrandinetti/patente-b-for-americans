@@ -7399,6 +7399,12 @@ to areas open to the public, and the two Reference rows whose only source was
       sections, and `a-dir` is gone; the directions keep their own heading
       inside the page, and the last point says they follow below. Read
       "four About tiles" above as three.
+    - **The Summary tile comes AFTER the topics (20261105y, maintainer:
+      if it summarizes more than How the test works, it should not be at
+      the top).** `a-sum` carries `last: true`; `drivePracticeHtml` draws it
+      in a closing grid under the heading "After the topics" (`dp.after`),
+      below the last part. "About the road test" holds How the test works
+      and, in English, For American drivers.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
