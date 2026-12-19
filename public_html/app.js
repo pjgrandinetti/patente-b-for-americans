@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105z';
+const APP_VERSION     = '20261106a';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1789,7 +1789,7 @@ the B road test ([circular 28819 of 19 September 2019](https://mit.gov.it/normat
 
 ## How the test works
 
-**Three parts.** The test has three parts, taken in order. In Part 1 you prepare the car and answer the examiner's questions. In Part 2 you perform maneuvers. In Part 3 you drive in traffic. You must pass each part to go on to the next, so the test can end in any part, including the first minutes.
+**Three parts.** The test has three parts, taken in order. In Part 1 you prepare the car and answer the examiner's questions. In Part 2 you perform maneuvers, on public streets. In Part 3 you drive in traffic. You must pass each part to go on to the next, so the test can end in any part, including the first minutes.
 
 **Who is in the car.** You drive. Your instructor sits beside you with the dual controls. The examiner sits behind and gives every direction in Italian. If you do not understand a direction, ask the examiner to repeat it before you act.
 
@@ -1888,6 +1888,8 @@ is in reverse. The examiner says which ones and how, naming each in Italian, so
 the Italian name is given beside each one. If you make a mistake in a
 maneuver, the examiner may let you repeat it. A second mistake in the same
 maneuver ends the test. The car leaves a standstill for the first time here, so the first thing the examiner judges is how you move off. Look in the mirrors, turn your head, and only then go. Part 3 describes moving off in full.
+
+The maneuvers are performed on public streets, not in an area closed to traffic. Other vehicles, cyclists and pedestrians may be present, and every rule of the road applies while you maneuver. Make each check even when the street looks empty.
 
 Every maneuver begins with a turn signal. The Code (art. 154) requires you to signal in good time before you reverse, turn around, change lanes, pull out or pull over, to keep the signal on for the whole maneuver, and to switch it off when you have finished. Keep both hands on the wheel. The circular allows one hand only while you reverse in a straight line and turn to look back.
 
@@ -2214,7 +2216,7 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 ## Come si svolge l'esame
 
-**Tre fasi.** L'esame ha tre fasi, in ordine. Nella prima fase prepari l'auto e rispondi alle domande dell'esaminatore. Nella seconda fase esegui le manovre. Nella terza fase guidi nel traffico. Per passare alla fase successiva devi superare quella precedente, quindi l'esame può finire in qualsiasi fase, anche nei primi minuti.
+**Tre fasi.** L'esame ha tre fasi, in ordine. Nella prima fase prepari l'auto e rispondi alle domande dell'esaminatore. Nella seconda fase esegui le manovre, su strade pubbliche. Nella terza fase guidi nel traffico. Per passare alla fase successiva devi superare quella precedente, quindi l'esame può finire in qualsiasi fase, anche nei primi minuti.
 
 **Chi c'è in auto.** Guidi tu. L'istruttore siede al tuo fianco con i doppi comandi. L'esaminatore siede dietro e dà tutte le indicazioni. Se non capisci un'indicazione, chiedi all'esaminatore di ripeterla prima di agire.
 
@@ -2312,6 +2314,8 @@ Esegui almeno due delle quattro manovre qui sotto, e almeno una è in
 retromarcia. L'esaminatore dice quali e come. Se sbagli una manovra,
 l'esaminatore può farti ripetere. Un secondo errore nella stessa manovra
 conclude l'esame. Qui l'auto parte da ferma per la prima volta, quindi la prima cosa che l'esaminatore valuta è come parti. Guarda negli specchi, gira la testa, e solo allora parti. La terza fase descrive la partenza per intero.
+
+Le manovre si eseguono su strade pubbliche, non in un'area chiusa al traffico. Possono esserci altri veicoli, ciclisti e pedoni, e durante la manovra valgono tutte le regole della strada. Fai ogni controllo anche quando la strada sembra vuota.
 
 Ogni manovra comincia con una freccia. Il Codice (art. 154) impone di segnalare con sufficiente anticipo prima di fare retromarcia, invertire la marcia, cambiare corsia, immetterti nella circolazione o accostare, di tenere la freccia inserita per tutta la manovra e di spegnerla quando hai finito. Tieni entrambe le mani sul volante. La circolare ammette una sola mano soltanto mentre fai retromarcia in linea retta e ti giri per guardare indietro.
 

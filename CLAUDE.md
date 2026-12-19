@@ -7405,6 +7405,20 @@ to areas open to the public, and the two Reference rows whose only source was
       in a closing grid under the heading "After the topics" (`dp.after`),
       below the last part. "About the road test" holds How the test works
       and, in English, For American drivers.
+    - **The maneuvers are on public streets (20261106a, maintainer's
+      question: are maneuvers not also done in traffic?).** Circular 28819,
+      read from the Ministry's PDF that day: three phases in order by rule
+      ("Il candidato è ammesso a sostenere le prove della II fase e della
+      III fase solo se ha superato rispettivamente quelle della I fase e
+      della II fase"); no closed area is named, only a locality "in una
+      zona in cui sia possibile svolgere le manovre richieste"; "nel
+      traffico" is the Ministry's name for phase III. The three parts
+      stay, being the sheet's. Part 2's opening gained a paragraph in both
+      halves (public streets, other road users, every rule applies, make
+      each check even on an empty street), and the Three parts paragraph
+      says "on public streets". Whether an examiner may ask for a maneuver
+      during the drive is stated by no source, so the page does not say.
+      179 pills.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
