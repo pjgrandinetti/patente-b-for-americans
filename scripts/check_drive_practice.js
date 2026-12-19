@@ -127,6 +127,17 @@ setTimeout(()=>{
   ok(!onDrive() && tiles().every(x=>x.classList.contains('dp-tile-done')),'Finish returns to the main page, with every tile mastered');
   panel().querySelector('[data-dp=restart]').click();
   ok(cards.every(c=>!w.driveCardMastered(c.id)) && /^(Begin|Inizia)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent),'Start every topic over puts every card back');
+  // Resume after a relaunch continues from the topic last opened.
+  { const T=w.eval('DRIVE_TOPICS'), left=tp=>tp.cards.some(c=>!w.driveCardMastered(c));
+    const open=T.filter(left), mid=open[Math.min(5,open.length-1)];
+    tile(mid.id).querySelector('[data-dp=begin]').click(); scr().querySelector('#drive-exit').click();
+    w.eval('_dp = null'); w.resumeDrivePractice();
+    ok(open.length>2 && mid.id!==open[0].id && scr().querySelector('#drive-card').dataset.group===mid.id,'after a relaunch, Resume opens the topic last opened, not the first with a card left');
+    const keep=mid.cards.filter(c=>!w.driveCardMastered(c)); w.setDriveCardMastered(keep,true);
+    w.eval('_dp = null'); w.resumeDrivePractice();
+    const after=T[(T.indexOf(mid)+1+T.slice(T.indexOf(mid)+1).concat(T).findIndex(left))%T.length];
+    ok(scr().querySelector('#drive-card').dataset.group===after.id,'when that topic has nothing left, Resume opens the next topic with a card left');
+    w.setDriveCardMastered(keep,false); scr().querySelector('#drive-exit').click(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');
@@ -183,6 +194,7 @@ setTimeout(()=>{
   ok(typeof w.buildProgressBundle().settings.driveCards==='string','the record travels in the sync bundle');
   // The nav's Begin and Resume (20261104y).
   { const nb=$('nav-resume'), lab=()=>$('nav-resume-label').textContent.trim(), hid=()=>nb.classList.contains('hidden');
+    w.localStorage.removeItem('patente_drive_last');
     w.setDriveCardMastered(cards.map(c=>c.id),false); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); w.updateResumeButton();
     ok(!hid() && lab()===(IT?'Inizia':'Begin'),'with no card mastered the nav button reads Begin');
     nb.click();

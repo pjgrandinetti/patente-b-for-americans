@@ -7583,6 +7583,16 @@ to areas open to the public, and the two Reference rows whose only source was
       sicurauto, ACI's own pages listed); ACI's page itself was not read.
       Re-check the number if ACI changes it. 112 stays the number when
       someone is hurt.
+    - **Resume continues where the learner left off (20261106t,
+      maintainer).** The open topic lived only in memory (`_dp`), so after
+      a relaunch Resume opened the first topic with a card left, although
+      he had read many topics past it without checking their cards. The
+      topic last opened is now kept on the device (`DRIVE_LAST_KEY`,
+      written in `openDriveGroup`, not synced), and `resumeDrivePractice`
+      opens it while it has a card to master, else the next topic after it
+      that has one. Next already runs on from the open topic and comes
+      round to the first topic with a card left. "Start every topic over"
+      clears the key.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

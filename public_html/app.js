@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106s';
+const APP_VERSION     = '20261106t';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -12855,8 +12855,13 @@ function driveTopic(id) { return DRIVE_TOPICS.find(x => x.id === id); }
 function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id => !driveCardMastered(id, st)); }
 // Open the topic's page. It shows every card of the topic, the mastered ones
 // with their mark, as a theory card shows every statement.
+// The topic last opened is remembered on the device (20261106t, maintainer:
+// after a relaunch Resume went back to the first topic with a card left,
+// although he had read well past it). Resume continues from it.
+const DRIVE_LAST_KEY = 'patente_drive_last';
 function openDriveGroup(tp) {
   _dp = { topic: tp.id, rows: tp.cards.slice(), shown: {}, text: {} };
+  safeSetItem(DRIVE_LAST_KEY, tp.id);
   _dpVer++;
 }
 // The next topic with a card left, starting after `from` and coming round to
@@ -13171,7 +13176,10 @@ function openDriveDeck(topicId) {
 function resumeDrivePractice() {
   if (drivePassed()) return;
   if (_dp) { showDriveScreen(); return; }
-  const tp = nextDriveTopic(null);
+  // Where the learner left off: the topic last opened while it still has a
+  // card to master, else the next one after it, coming round to the first.
+  const last = driveTopic(localStorage.getItem(DRIVE_LAST_KEY));
+  const tp = last && driveTopicLeft(last, driveCardState()).length ? last : nextDriveTopic(last ? last.id : null);
   if (tp) openDriveDeck(tp.id);
 }
 function paintDrivePractice(box) {
@@ -13189,6 +13197,7 @@ function paintDrivePractice(box) {
       if (act === 'restart') {
         if (!window.confirm(t('dp.restartAsk'))) return;
         setDriveCardMastered(DRIVE_CARDS.map(c => c.id), false);
+        localStorage.removeItem(DRIVE_LAST_KEY);
         _dp = null; _dpVer++;
       }
       paintDrivePractice(box);
