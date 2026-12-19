@@ -8,7 +8,10 @@ and the situations, then the questions with the short answers the app gives,
 then four questions for the instructor. The default output is in private/,
 which is not part of the repository.
 
-    python3 scripts/build_road_test_checklist.py [OUT.pdf]
+    python3 scripts/build_road_test_checklist.py [--en] [OUT.pdf]
+
+--en writes the same document in English, for proofreading, to
+private/road-test-checklist-en.pdf.
 
 It needs node, and a Chromium binary to print the page: CHROME=/path/to/chrome,
 or the Playwright headless shell in ~/Library/Caches/ms-playwright.
@@ -16,7 +19,24 @@ or the Playwright headless shell in ~/Library/Caches/ms-playwright.
 import glob, html, json, os, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'private', 'esame-di-guida-lista.pdf')
+ARGS = [a for a in sys.argv[1:] if a != '--en']
+EN = '--en' in sys.argv[1:]
+OUT = ARGS[0] if ARGS else os.path.join(ROOT, 'private', 'road-test-checklist-en.pdf' if EN else 'esame-di-guida-lista.pdf')
+# The document's own words, Italian and English.
+W = {
+    'title': ('Esame di guida, patente B: che cosa mi aspetto', 'Road test, license B: what I expect'),
+    'lead': ('Questa è la lista di ciò che mi aspetto all’esame di guida. Manca qualcosa? C’è qualcosa di sbagliato? Le correzioni a penna vanno benissimo.',
+             'This is the list of what I expect at the road test. Is anything missing? Is anything wrong? Corrections in pen are welcome.'),
+    'key': ('«Tra virgolette»: una frase che l’esaminatore può dire. ■ Senza virgolette: una situazione che l’esaminatore osserva.',
+            '«In quotation marks»: a sentence the examiner may say. ■ Without them: a situation the examiner watches.'),
+    'answers': ('Le risposte che darei', 'The answers I would give'),
+    'ask': ('Domande', 'Questions'),
+    'q1': ('Manca qualcosa in questa lista?', 'Is anything missing from this list?'),
+    'q2': ('C’è qualcosa di sbagliato, nella lista o nelle risposte?', 'Is anything wrong, in the list or in the answers?'),
+    'q3': ('Quali frasi usano davvero gli esaminatori, al posto di queste?', 'Which sentences do examiners really use, in place of these?'),
+    'q4': ('Con quale auto e su quali strade si svolge l’esame?', 'In which car and on which roads is the test held?'),
+}
+def w(k): return html.escape(W[k][1 if EN else 0])
 
 NODE = r"""
 const fs = require('fs');
@@ -43,29 +63,30 @@ def main():
                                      check=True, capture_output=True, text=True).stdout)
     cards = {c['id']: c for c in data['cards']}
     e = html.escape
+    L = 'en' if EN else 'it'
     body = []
     said, answers = [], []
     for part in data['parts']:
         topics = [t for t in data['topics'] if t['part'] == part['id']]
         if not topics:
             continue
-        body.append(f"<h2>{e(part['it'])}</h2>")
+        body.append(f"<h2>{e(part[L])}</h2>")
         for t in topics:
             rows = []
             for cid in t['cards']:
                 c = cards[cid]
-                q = c['q'] + (f" ({c['tag'][1]})" if c.get('tag') else '')
+                q = (c['en'] if EN else c['q']) + (f" ({c['tag'][0 if EN else 1]})" if c.get('tag') else '')
                 if c.get('sit'):
                     rows.append(f"<li class='sit'>{e(q)}</li>")
                 else:
                     rows.append(f"<li class='said'>&laquo;{e(q)}&raquo;</li>")
                 if c.get('a'):
-                    answers.append((q, c['a'], bool(c.get('sit'))))
-            body.append(f"<div class='topic'><h3>{e(t['it'])}</h3><ul>{''.join(rows)}</ul></div>")
+                    answers.append((q, c.get('aEn', c['a']) if EN else c['a'], bool(c.get('sit'))))
+            body.append(f"<div class='topic'><h3>{e(t[L])}</h3><ul>{''.join(rows)}</ul></div>")
     ans = ''.join(
         f"<tr><td>{'' if sit else '&laquo;'}{e(q)}{'' if sit else '&raquo;'}</td><td>&laquo;{e(a)}&raquo;</td></tr>"
         for q, a, sit in answers)
-    page = f"""<!doctype html><html lang="it"><head><meta charset="utf-8"><style>
+    page = f"""<!doctype html><html lang="{L}"><head><meta charset="utf-8"><style>
 @page {{ size: A4; margin: 14mm 15mm; }}
 body {{ font: 10pt/1.35 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; }}
 h1 {{ font-size: 15pt; margin: 0 0 2mm; }}
@@ -84,18 +105,18 @@ tr {{ break-inside: avoid; }}
 .ask li {{ margin: 0 0 9mm; }}
 .ask {{ padding-left: 5mm; }}
 </style></head><body>
-<h1>Esame di guida, patente B: che cosa mi aspetto</h1>
-<p class="lead">Questa è la lista di ciò che mi aspetto all&rsquo;esame di guida. Manca qualcosa? C&rsquo;è qualcosa di sbagliato? Le correzioni a penna vanno benissimo.</p>
-<p class="key">&laquo;Tra virgolette&raquo;: una frase che l&rsquo;esaminatore può dire. &#9632; Senza virgolette: una situazione che l&rsquo;esaminatore osserva.</p>
+<h1>{w('title')}</h1>
+<p class="lead">{w('lead')}</p>
+<p class="key">{w('key')}</p>
 <div class="cols">{''.join(body)}</div>
-<h2 style="break-before: page">Le risposte che darei</h2>
+<h2 style="break-before: page">{w('answers')}</h2>
 <table>{ans}</table>
-<h2>Domande</h2>
+<h2>{w('ask')}</h2>
 <ol class="ask">
-<li>Manca qualcosa in questa lista?</li>
-<li>C&rsquo;è qualcosa di sbagliato, nella lista o nelle risposte?</li>
-<li>Quali frasi usano davvero gli esaminatori, al posto di queste?</li>
-<li>Con quale auto e su quali strade si svolge l&rsquo;esame?</li>
+<li>{w('q1')}</li>
+<li>{w('q2')}</li>
+<li>{w('q3')}</li>
+<li>{w('q4')}</li>
 </ol>
 </body></html>"""
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
