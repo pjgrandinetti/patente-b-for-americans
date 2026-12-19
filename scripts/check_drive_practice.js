@@ -138,6 +138,15 @@ setTimeout(()=>{
     const after=T[(T.indexOf(mid)+1+T.slice(T.indexOf(mid)+1).concat(T).findIndex(left))%T.length];
     ok(scr().querySelector('#drive-card').dataset.group===after.id,'when that topic has nothing left, Resume opens the next topic with a card left');
     w.setDriveCardMastered(keep,false); scr().querySelector('#drive-exit').click(); }
+  // The silent-switch line, on an iPhone or iPad only.
+  { tile(t0.id).querySelector('[data-dp=begin]').click();
+    ok(!scr().querySelector('.dp-silent'),'off an iPhone the practice page says nothing about the silent switch');
+    scr().querySelector('#drive-exit').click();
+    const ua=w.navigator.userAgent; Object.defineProperty(w.navigator,'userAgent',{value:'Mozilla/5.0 (iPhone; CPU iPhone OS 27_0 like Mac OS X)',configurable:true});
+    tile('t-lights').querySelector('[data-dp=begin]').click();
+    ok(/(ringer on|suoneria attiva)/.test((scr().querySelector('.dp-silent')||{}).textContent||''),'on an iPhone a page with spoken cards says the audio needs the ringer on');
+    scr().querySelector('#drive-exit').click();
+    Object.defineProperty(w.navigator,'userAgent',{value:ua,configurable:true}); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');

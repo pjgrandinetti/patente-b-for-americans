@@ -7607,6 +7607,14 @@ to areas open to the public, and the two Reference rows whose only source was
       or steps wrong or unclear; something is missing; translation;
       question; other), since the passage choices did not fit a card;
       `submit-flags.php` explains the three new values.
+    - **The silent switch (20261106v, maintainer's report: no audio on
+      his iPhone, and the cause was the switch).** Speech is outside the
+      audio session (see "Speech"), so no setting frees it, and an Audio
+      only card then gives nothing with no reason shown. On an iPhone or
+      iPad (`driveOnIOS`) a topic's practice page with a spoken card
+      carries one muted line under the heading, `dp.silent`: "No sound?
+      The audio needs the ringer on. Check the silent switch." Nothing on
+      other devices.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

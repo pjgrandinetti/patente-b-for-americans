@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106u';
+const APP_VERSION     = '20261106v';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -478,6 +478,7 @@ const T = {
   'keypoints.notes': { en: 'Open the full notes', it: 'Apri le note complete' },
   'drivetest.title': { en: 'The road test', it: 'L\u2019esame di guida' },
   // Practice for the road test (20261104r): flashcards the learner judges.
+  'dp.silent':   { en: 'No sound? The audio needs the ringer on. Check the silent switch.', it: 'Non senti nulla? L\u2019audio richiede la suoneria attiva. Controlla il tasto del silenzioso.' },
   'dp.showAll':  { en: 'Show all text and answers', it: 'Mostra tutto il testo e le risposte' },
   'dp.hideAll':  { en: 'Hide all text and answers', it: 'Nascondi tutto il testo e le risposte' },
   'dp.after':    { en: 'After the topics', it: 'Dopo gli argomenti' },
@@ -12865,6 +12866,10 @@ function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id =
 // after a relaunch Resume went back to the first topic with a card left,
 // although he had read well past it). Resume continues from it.
 const DRIVE_LAST_KEY = 'patente_drive_last';
+function driveOnIOS() {
+  const ua = navigator.userAgent || '';
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);   // iPadOS reports as Mac
+}
 function openDriveGroup(tp) {
   _dp = { topic: tp.id, rows: tp.cards.slice(), shown: {}, text: {} };
   safeSetItem(DRIVE_LAST_KEY, tp.id);
@@ -13065,6 +13070,9 @@ function renderDriveScreen() {
     const open = _dp.rows.filter(r => !driveCardMastered(r, st));
     if (open.length) h += `<p class="dp-allrow"><button type="button" class="link-btn" data-dp="all">${e(t(open.every(r => _dp.shown[r]) ? 'dp.hideAll' : 'dp.showAll'))}</button></p>`;
   }
+  // On an iPhone or iPad the silent switch mutes the spoken lines, and an
+  // Audio only card then gives nothing (20261106v, maintainer's report).
+  if (driveOnIOS() && _dp.rows.some(r => !(DRIVE_CARDS.find(c => c.id === r) || {}).sit)) h += `<p class="dp-silent">${e(t('dp.silent'))}</p>`;
   for (const id of _dp.rows) {
     const card = DRIVE_CARDS.find(c => c.id === id);
     const done = driveCardMastered(id, st), shown = !done && !!_dp.shown[id];
