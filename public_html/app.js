@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106c';
+const APP_VERSION     = '20261106d';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -13036,7 +13036,10 @@ function drivePracticeHtml() {
   const st = driveCardState();
   const e = escHtml;
   let h = `<h2 class="section-title dp-head">${e(t('dp.about'))}</h2><div class="topic-grid dp-grid dp-about-grid">`;
-  const aboutTile = a => `<div class="topic-card dp-about" data-about="${e(a.id)}"><h3 class="topic-title-it">${e(a[L] || a.en)}</h3>` +
+  // The theory tiles' own tints (20261106d, maintainer): the same hue
+  // spacing, one hue per tile by its fixed place, so a tile keeps its color.
+  const tint = i => ` style="--topic-tint: hsl(${Math.round((i * 137.5) % 360)} 38% 52%)"`;
+  const aboutTile = a => `<div class="topic-card dp-about"${tint(DRIVE_TOPICS.length + DRIVE_ABOUT.indexOf(a))} data-about="${e(a.id)}"><h3 class="topic-title-it">${e(a[L] || a.en)}</h3>` +
       `<div class="topic-actions"><button type="button" class="topic-review-btn" data-dp="notes" data-topic="${e(a.id)}">${e(t('dp.read'))}</button></div></div>`;
   for (const a of driveAboutPages()) if (!a.last) h += aboutTile(a);
   h += `</div><h2 class="section-title dp-head">${e(t('dp.title'))}</h2><p class="dp-intro">${e(t('dp.intro'))}</p>`;
@@ -13045,7 +13048,7 @@ function drivePracticeHtml() {
     for (const tp of DRIVE_TOPICS.filter(x => x.part === p.id)) {
       const n = tp.cards.length, done = n - driveTopicLeft(tp, st).length;
       const live = _dp && _dp.topic === tp.id;
-      h += `<div class="topic-card dp-tile${done === n ? ' dp-tile-done' : ''}" data-topic="${e(tp.id)}">` +
+      h += `<div class="topic-card dp-tile${done === n ? ' dp-tile-done' : ''}"${tint(DRIVE_TOPICS.indexOf(tp))} data-topic="${e(tp.id)}">` +
         `<h3 class="topic-title-it">${e(tp[L])}</h3>` +
         `<div class="topic-actions">` +
         `<button type="button" class="topic-review-btn" data-dp="notes" data-topic="${e(tp.id)}">${e(t('review.notes'))}</button>` +

@@ -7437,6 +7437,12 @@ to areas open to the public, and the two Reference rows whose only source was
       (a road test ends with the foglio rosa handed back and no sheet).
       The paragraph is in "How the test works" through `driveLead`.
       `files/` is a new folder to upload. 180 pills.
+    - **The road test tiles are tinted like the theory tiles (20261106d,
+      maintainer).** Each topic and About tile sets `--topic-tint` inline,
+      with the theory grid's own hue formula (index × 137.5°, 38% 52%), by
+      its fixed place in `DRIVE_TOPICS` and `DRIVE_ABOUT`, so a tile keeps
+      its color. `.topic-card` already mixes the tint into its background
+      and border in both themes.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

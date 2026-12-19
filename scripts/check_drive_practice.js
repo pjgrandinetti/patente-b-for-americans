@@ -60,6 +60,7 @@ setTimeout(()=>{
     ok(sit.length>=15 && sit.every(c=>!/[.]$/.test(c.q)),'the situations the examiner watches are cards of their own: '+sit.length); }
   // The main page: a grid of tiles under each part.
   const tiles=()=>[...panel().querySelectorAll('.dp-tile')], tile=id=>panel().querySelector('.dp-tile[data-topic="'+id+'"]');
+  { const hues=[...panel().querySelectorAll('.topic-card')].map(c=>c.style.getPropertyValue('--topic-tint')); ok(hues.every(h=>/^hsl\(/.test(h.trim())) && new Set(hues).size===hues.length,'every tile carries its own tint, as the theory tiles do'); }
   { const after=panel().querySelector('.dp-after-grid'), grids=[...panel().querySelectorAll('.topic-grid')]; ok(after && grids[grids.length-1]===after && after.querySelectorAll('.dp-about').length===1 && after.querySelector('[data-about=a-sum]') && !panel().querySelector('.dp-about-grid:not(.dp-after-grid) [data-about=a-sum]'),'the Summary tile comes after the topics, not among the About tiles'); }
   ok(panel().querySelectorAll('.dp-part').length===parts.length+1 && panel().querySelectorAll('h2.dp-head').length===2 && panel().querySelectorAll('.topic-grid').length===parts.length+2 && tiles().length===topics.length,'the main page shows a grid of topic tiles under each part: '+tiles().length+' tiles');
   const t0=topics[0];
