@@ -7761,6 +7761,18 @@ to areas open to the public, and the two Reference rows whose only source was
       maintainer wants each such card to say what ends the test. Part 1
       checks and the question topics carry none, the seat belt card
       apart.
+    - **"Ha commesso un errore" is a warning (20261107m, maintainer: the
+      learner must be certain of the mistake before going on, and will the
+      examiner say what it was?).** The circular says only that the
+      examiner "può anche consentire la ripetizione della manovra"; nothing
+      in it obliges the examiner to name the mistake before the repeat.
+      `corr-errore` now says so, and its steps are: keep the car still,
+      ask which mistake, ask again if the reply is not understood, say
+      what you will change and wait for agreement, only then repeat. The
+      notes "When the examiner stops you" gained one bullet in both halves
+      (195 pills). The remark cards (`corr-errore`, `corr-sinistra`,
+      `corr-testa`, `corr-freccia`, `corr-precedenza`) carry the red
+      repeated-mistake line.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

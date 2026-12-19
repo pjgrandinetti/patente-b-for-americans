@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107l';
+const APP_VERSION     = '20261107m';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -2165,6 +2165,7 @@ Stalling the engine several times can also fail the test. The circular does not 
 
 - The examiner may stop you after a mistake and tell you what it was. Listen to the whole sentence before you move the car.
 - If you did not understand, say so, and ask the examiner to repeat it. Do not try again until you know what to change.
+- The examiner may say only that you made a mistake, without saying which. The Ministry's instructions do not oblige the examiner to name it. Ask which mistake it was, say what you will change, and wait for the examiner to agree before you move the car.
 - A mistake repeated the same way counts as a second mistake. After a mistake in a maneuver the examiner may let you repeat it, and a second mistake in the same maneuver ends the test.
 - If you are stopped just after moving off, the check before starting is the first thing to correct. Look in the mirrors, then turn your head and look out the side window.
 
@@ -2629,6 +2630,7 @@ Anche far spegnere il motore più volte può far fallire l'esame. La circolare n
 
 - L'esaminatore può fermarti dopo un errore e dirti qual è stato. Ascolta tutta la frase prima di muovere l'auto.
 - Se non hai capito, dillo, e chiedi all'esaminatore di ripetere. Non riprovare finché non sai che cosa cambiare.
+- L'esaminatore può dire solo che hai commesso un errore, senza dire quale. Le istruzioni del Ministero non lo obbligano a indicarlo. Chiedi quale errore era, di' che cosa cambierai, e aspetta che l'esaminatore sia d'accordo prima di muovere l'auto.
 - Un errore ripetuto allo stesso modo conta come secondo errore. Dopo un errore in una manovra l'esaminatore può fartela ripetere, e un secondo errore nella stessa manovra conclude l'esame.
 - Se vieni fermato subito dopo la partenza, il controllo prima di partire è la prima cosa da correggere. Guarda negli specchi, poi gira la testa e guarda dal finestrino laterale.
 
@@ -12742,9 +12744,17 @@ const DRIVE_CARDS = [
     ] },
   { id: 'corr-errore', deck: 'corr', q: 'Ha commesso un errore.', en: 'You made a mistake.', sec: 'how',
     a: 'Che errore ho fatto?', aEn: 'What mistake did I make?',
+    know: [
+      ['This sentence is a warning. The next mistake of the same kind ends the test.', 'Questa frase è un avvertimento. Il prossimo errore dello stesso tipo conclude l\u2019esame.'],
+      ['The examiner may say only that you made a mistake, without saying which. The Ministry\u2019s instructions do not oblige the examiner to name it before you repeat.', 'L\u2019esaminatore può dire solo che hai commesso un errore, senza dire quale. Le istruzioni del Ministero non lo obbligano a indicarlo prima che tu ripeta.'],
+      ['Asking is not a mistake. Repeating without knowing what to change is the risk.', 'Chiedere non è un errore. Il rischio è ripetere senza sapere che cosa cambiare.'],
+    ],
     do: [
+      ['Keep the car still. Do not try again yet.', 'Tieni l\u2019auto ferma. Non riprovare ancora.'],
       ['Ask which mistake it was, unless you are certain.', 'Chiedi quale errore era, a meno che tu ne sia certo.'],
-      ['Correct that mistake when you repeat the maneuver.', 'Correggi quell\u2019errore quando ripeti la manovra.'],
+      ['If you do not understand the reply, ask again: *Può ripetere, per favore?*', 'Se non capisci la risposta, chiedi di nuovo: *Può ripetere, per favore?*'],
+      ['Say what you will change, and wait for the examiner to agree.', 'Di\u2019 che cosa cambierai, e aspetta che l\u2019esaminatore sia d\u2019accordo.'],
+      ['Only then repeat, and correct that mistake.', 'Solo allora ripeti, e correggi quell\u2019errore.'],
     ],
     fail: [
       ['Repeating the maneuver without knowing what the mistake was. A second mistake in the same maneuver ends the test.', 'Ripetere la manovra senza sapere qual era l\u2019errore. Un secondo errore nella stessa manovra conclude l\u2019esame.'],
@@ -12941,7 +12951,8 @@ const DRIVE_ENDS_CARDS = {
   'sit-giallo': ['red'], 'dir-semaforo': ['red', 'yield'], 'dir-sinistra': ['yield'],
   'sit-curva': ['wrong'], 'sit-sorpasso': ['passAt', 'passBad'], 'sit-pl': ['rail'],
   'dir-entri': ['ramps'], 'dir-esca': ['ramps'],
-  'corr-ripeta': ['second'], 'corr-riprovi': ['second'],
+  'corr-ripeta': ['second'], 'corr-riprovi': ['second'], 'corr-errore': ['second'],
+  'corr-sinistra': ['second'], 'corr-testa': ['second'], 'corr-freccia': ['second'], 'corr-precedenza': ['yield', 'second'],
 };
 // What kind of thing the examiner says on a spoken card, for the label
 // shown while its text is hidden (20261107j, maintainer): a question, a
