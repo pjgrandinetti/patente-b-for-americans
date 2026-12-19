@@ -7965,8 +7965,12 @@ linked to the bill's PDF on senato.it. Rewrite or remove it when the bill's
 status changes. **And the road test step, since 20261107f**: both routes,
 English face only, end "The bill before the Senate, A.S. 1543, would also
 allow the road test in English "where necessary", and does not say how.
-Expect the road test to stay in Italian." The reasoning above is not on
-the page, being inference.
+Expect the road test to stay in Italian." **The reasons are on the page
+since 20261107g** (maintainer: the advice was given without its logic):
+the written test needs only a translation, the road test needs an English
+speaker in the car and examiners are short, and an interpreter could help
+the candidate without the examiner knowing. The passage closes by saying
+this is the app's reading and the bill does not settle it.
 If it passes, the app's whole premise shifts (an official English bank, the
 How-to's "never in English", the landing page's "the exam in Italian
 only"), so re-check it with the other two.
