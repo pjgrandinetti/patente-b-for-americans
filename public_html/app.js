@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105q';
+const APP_VERSION     = '20261105r';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -114,7 +114,7 @@ const STATIC_IT = {
   'install.offline': 'Funziona anche del tutto offline.',
   'install.dismiss': 'Chiudi',
   'dash.mockavg': 'media quiz',
-  'app.tagline': 'Preparati all’esame di teoria della patente B, online o offline.',
+  'app.tagline': 'Preparati all’esame di teoria e all’esame di guida della patente B, online o offline.',
   'rules.summary': 'Come usare l’app',
   'lookups.title': '📒 Il tuo vocabolario',
   'nav.vocab': 'Prontuario',

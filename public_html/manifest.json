@@ -1,7 +1,7 @@
 {
   "name": "Patente B Study App for Americans",
   "short_name": "Patente B",
-  "description": "Study app for the Italian driver's license written test (Patente B), written for Americans. Every official question in English and Italian, with the rule behind each answer.",
+  "description": "Study app for the Italian driver's license written test and road test (Patente B), written for Americans. Every official question in English and Italian, with the rule behind each answer.",
   "scope": "/",
   "start_url": "/",
   "display": "standalone",

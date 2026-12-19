@@ -7448,6 +7448,28 @@ to areas open to the public, and the two Reference rows whose only source was
    private route's unsourced figures. Add, in the same release, the paragraph on
    choosing a school as an experienced driver (note 7 there).
 
+## How the app describes itself (20261105r, maintainer, 2026-12-19)
+
+The app now prepares for both tests, so every description names both: "the
+written test and the road test". He chose "road test" over "driving test"
+for the descriptions. The Italian is *esame di teoria* and *esame di guida*
+(the Code's art. 121 terms, *prova di controllo delle cognizioni* and
+*prova di verifica delle capacità e dei comportamenti*, are never used in
+speech). His text, on the landing page, in the README and for the GitHub
+About line, which he sets by hand: "Unlike apps for Italian learners, this
+app helps American drivers prepare for both Italian Patente B tests, the
+written test and the road test. It teaches the road rules, the exam
+vocabulary and grammar, and what the examiner asks and expects, in English
+and Italian. It's free, open source, ad-free, subscription-free,
+cookie-free, and requires no account." Changed with it: the landing page's
+description line, index.html's meta description (150 characters), Open
+Graph description, JSON-LD description, audience, subject and feature
+list, the dashboard tagline in both faces, both manifests, and
+`pages/how-it-works.md`, which gained "## After the written test: the road
+test" and says that part is newer and still being checked. The browser
+title is unchanged. INSIDE the app the screens still say "driving test";
+renaming them to "road test" was offered and not decided.
+
 ## Watch: pending law that would change what the app teaches (2026-11-13)
 
 Two pending acts. **Nothing changes until an act is published AND the

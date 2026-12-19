@@ -1,5 +1,5 @@
 title: How the Patente B Study App for Americans Works, Feature by Feature
-description: A free app that teaches Americans both the road rules and the Italian of the driver's license written test, with every official question and mock exams.
+description: A free app that teaches Americans the road rules and the Italian of the driver's license written test, with every official question, mock exams, and practice for the road test.
 ---
 
 # How the app works
@@ -59,6 +59,16 @@ The Statistics page predicts your chance of failing the real test from your mock
 ## The weeks before your exam
 
 Once you are ready and have a date, you enter it, and the app counts down to it. Each day it sets a review of the questions you have missed, sized to about an hour of work together with one mock exam. Time left over is best spent continuing the review, since a mock exam samples only thirty of the seven thousand statements while the review holds the questions you have actually missed. In the last week before the exam the box drops the hour and asks for as much of the review as you can manage, in two or three sittings a day, still with one mock exam a day. Once the day's set is done, you may continue with the questions still waiting if you have the time. The box shows the date, the advice for the days left, and three rows for today, the review, the questions still waiting and the mock exam. A closed line under it, What is waiting in the review, states the three-day rule and counts the waiting questions by how many correct days each still needs and gives the minimum number of correct answers before the review is empty. It also links to the Reference page's Numbers tab filtered to the figures consistently missed, the figures with two or more questions you have missed in Italian and not yet answered correctly on three different days, each with its count, so the numbers to study in the last week are one tap away. A question leaves the review only when you have answered it correctly on three different days, since what you can answer on several different days is what you are likely to remember on the day of the test.
+
+## After the written test: the road test
+
+Once you record that you passed the written test, the app turns to the road test (*esame di guida*). You enter the dates on your *foglio rosa*, the learner's permit, and later the date of the test, and the app counts down to it.
+
+The practice is divided into topics that follow the Ministry's examination sheet for the road test. The first group covers the checks before driving, such as the seat and mirrors, the tires, the fluid levels and the warning lights. The second covers the maneuvers, such as reversing, turning around and parking. The third covers driving in traffic, from moving off to roundabouts and the autostrada.
+
+Each topic has cards and a page of notes. A card is something the examiner can say in Italian, or a situation the examiner watches. A spoken card is heard first, as it is in the car. You can then show its text, and then the answer, which gives the meaning, the steps to carry out and what would fail it. Where the examiner asks a question, the card gives a short answer to say in Italian. You mark each card as mastered or to practice again.
+
+The notes give the steps for each maneuver as the Ministry's instructions to examiners describe them, with figures for turning around, for each exit of a two-lane roundabout and for reading a tire size on the registration document. This part of the app is newer than the rest and is still being checked.
 
 ## Free, private, and on all your devices
 

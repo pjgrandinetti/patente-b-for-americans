@@ -1,8 +1,9 @@
 # Patente B Study App for Americans
 
 Unlike apps for Italian learners, this app helps American drivers prepare for
-the Italian Patente B written test, teaching road rules and exam vocabulary and
-grammar in English and Italian. It's free, open source, ad-free,
+both Italian Patente B tests, the written test and the road test. It teaches the
+road rules, the exam vocabulary and grammar, and what the examiner asks and
+expects, in English and Italian. It's free, open source, ad-free,
 subscription-free, cookie-free, and requires no account.
 
 A static, offline-first **Progressive Web App** for the Italian **Category B**

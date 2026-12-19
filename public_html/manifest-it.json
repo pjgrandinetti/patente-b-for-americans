@@ -1,7 +1,7 @@
 {
   "name": "Patente B — App per la patente",
   "short_name": "Patente B",
-  "description": "App per studiare l'esame di teoria della patente B: tutti i quiz ministeriali, con la spiegazione di ogni risposta.",
+  "description": "App per studiare l'esame di teoria e l'esame di guida della patente B: tutti i quiz ministeriali, con la spiegazione di ogni risposta.",
   "scope": "/",
   "start_url": "/",
   "display": "standalone",

@@ -1,10 +1,10 @@
 title: Italian Driver's License for American Expats — About Patente B in English
-description: Unlike apps for Italian learners, this app helps American drivers prepare for the Italian Patente B written test, teaching road rules and exam vocabulary and grammar in English and Italian. Free, open source, no ads, no account.
+description: Unlike apps for Italian learners, this app helps American drivers prepare for both Italian Patente B tests, the written test and the road test, in English and Italian. Free, open source, no ads, no account.
 ---
 
 # A free Patente B study app for Americans
 
-Unlike apps for Italian learners, this app helps American drivers prepare for the Italian Patente B written test, teaching road rules and exam vocabulary and grammar in English and Italian. It's free, open source, ad-free, subscription-free, cookie-free, and requires no account. [Open the app →](app)
+Unlike apps for Italian learners, this app helps American drivers prepare for both Italian Patente B tests, the written test and the road test. It teaches the road rules, the exam vocabulary and grammar, and what the examiner asks and expects, in English and Italian. It's free, open source, ad-free, subscription-free, cookie-free, and requires no account. [Open the app →](app)
 
 **Who I am, and why I built it**
 
