@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106y';
+const APP_VERSION     = '20261106z';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -11866,12 +11866,22 @@ const DRIVE_CARDS = [
     ],
     fail: [['Moving off with a door or the trunk open.', 'Partire con una porta o il bagagliaio aperti.']] },
   { id: 'p1-anabb', deck: 'p1', q: 'Accenda gli anabbaglianti.', en: 'Switch on the low beams.', sec: 'part1', img: 'domandeb_images/4580.jpeg',
+    know: [
+      ['The two words differ by one syllable. Low beams is *a-nab-ba-GLIAN-ti*. High beams is *ab-ba-GLIAN-ti*.', 'Le due parole differiscono per una sillaba: *a-nab-ba-GLIAN-ti* e *ab-ba-GLIAN-ti*.'],
+      ['*Abbagliante* means dazzling, which is the high beam. *An-* means not, so *anabbaglianti* are the lights that do not dazzle, the low beams.', '*Abbagliante* è la luce che abbaglia. *An-* significa non: gli *anabbaglianti* sono le luci che non abbagliano.'],
+      ['If you are not sure which one you heard, ask before you touch the switch. *Può ripetere, per favore?*', 'Se non sei sicuro di quale hai sentito, chiedi prima di toccare il comando. *Può ripetere, per favore?*'],
+    ],
     do: [
       ['Turn the light switch to the low-beam position, marked with this symbol.', 'Porta il comando delle luci sulla posizione degli anabbaglianti, indicata da questo simbolo.'],
       ['A green light on the dashboard shows that they are on.', 'Una spia verde sul cruscotto indica che sono accesi.'],
     ],
     fail: [['Switching on the high beams or the fog lights in their place.', 'Accendere gli abbaglianti o i fendinebbia al loro posto.']] },
   { id: 'p1-abb', deck: 'p1', q: 'Accenda gli abbaglianti.', en: 'Switch on the high beams.', sec: 'part1', img: 'domandeb_images/4579.jpeg',
+    know: [
+      ['The two words differ by one syllable. Low beams is *a-nab-ba-GLIAN-ti*. High beams is *ab-ba-GLIAN-ti*.', 'Le due parole differiscono per una sillaba: *a-nab-ba-GLIAN-ti* e *ab-ba-GLIAN-ti*.'],
+      ['*Abbagliante* means dazzling, which is the high beam. *An-* means not, so *anabbaglianti* are the lights that do not dazzle, the low beams.', '*Abbagliante* è la luce che abbaglia. *An-* significa non: gli *anabbaglianti* sono le luci che non abbagliano.'],
+      ['If you are not sure which one you heard, ask before you touch the switch. *Può ripetere, per favore?*', 'Se non sei sicuro di quale hai sentito, chiedi prima di toccare il comando. *Può ripetere, per favore?*'],
+    ],
     do: [
       ['With the low beams on, move the stalk to the high-beam position, marked with this symbol.', 'Con gli anabbaglianti accesi, sposta la leva sulla posizione degli abbaglianti, indicata da questo simbolo.'],
       ['A blue light on the dashboard shows that they are on.', 'Una spia blu sul cruscotto indica che sono accesi.'],

@@ -7648,6 +7648,13 @@ to areas open to the public, and the two Reference rows whose only source was
       `#drive-actions`, absent on the first topic. It opens the topic just
       before in `DRIVE_TOPICS`, mastered or not, where Next skips topics
       with nothing left: a card just checked must be reachable again.
+    - **Anabbaglianti against abbaglianti (20261106z, maintainer: hard
+      to tell apart by ear).** Both cards carry the same three What to
+      know lines: the words differ by one syllable (*a-nab-ba-GLIAN-ti*,
+      *ab-ba-GLIAN-ti*), what each means (*abbagliante* dazzling, *an-*
+      not, from the vocabulary's own dictionary-checked aids), and to ask
+      for a repeat before touching the switch. The device's voice was not
+      slowed for these cards.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
