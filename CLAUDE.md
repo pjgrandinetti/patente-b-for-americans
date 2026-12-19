@@ -7810,25 +7810,26 @@ to areas open to the public, and the two Reference rows whose only source was
       headless Chromium as `build_sheet_en.py` is. The output goes to
       `private/` by default and is not part of the repository or the app.
       Corrections that come back go into `DRIVE_CARDS`.
-    - **A booklet of the road test, printed from the app (2026-12-19,
-      maintainer: the checklist was not what he asked for; he wants
-      something like a short textbook to hand to an instructor, who could
-      pass it to another student, and to ask whether it is complete).**
+    - **A printed guide to the road test, typeset from the app (2026-12-19,
+      maintainer: a short textbook to hand to an instructor, who checks
+      what is missing or wrong and could pass it to another student).**
       `scripts/build_road_test_book.py` reads `DRIVING_TEST_MD` and the
-      cards from app.js and prints a PDF: cover, contents, then the notes
-      in their own order with their figures, and after each topic's notes
-      a tinted box "All'esame" with that topic's cards (what the examiner
-      says or watches, the answer, what to know, the steps, the mistakes,
-      and the card's own cases that end the test). The three question
-      topics form their own chapter before the Riepilogo, with the part's
-      note. Nothing is written in the script but labels, so the booklet
-      follows the app; lines and paragraphs that speak of the app's
-      screens (Concepts, "this page", What to study, the English sheet)
-      are dropped or reworded there. Italian by default, 41 pages; `--en`
-      writes the English edition for proofreading, the Italian phrase
-      with its meaning, without the English-only sections. Output in
-      `private/`. A correction is made in the card or the notes, never in
-      the PDF. The earlier `build_road_test_checklist.py` (lists only)
+      cards from app.js, writes LaTeX and runs XeLaTeX (Libertinus, A4,
+      numbered sections). The first version printed an HTML page with
+      Chromium and he called its formatting unprofessional; it also had a
+      cover and a contents page, which he cut as too much for a short
+      guide. Now a title line, then the notes in their own order with
+      their figures (each SVG printed to a PDF by Chromium once), and
+      after each topic a two-column block "All'esame" with its cards:
+      what the examiner says or watches, the answer, what to know, the
+      steps, the mistakes, the cases that end the test. The three
+      question topics form their own section before the Riepilogo.
+      Nothing is written in the script but labels; sentences that speak
+      of the app's screens are dropped or reworded there. Italian by
+      default, 26 pages, `private/esame-di-guida-guida.pdf`; `--en`
+      writes the English edition for proofreading; `--tex` keeps the
+      source. A correction is made in the card or the notes, never in the
+      PDF. The earlier `build_road_test_checklist.py` (lists only)
       remains.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
