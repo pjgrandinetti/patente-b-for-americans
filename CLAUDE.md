@@ -7493,7 +7493,9 @@ to areas open to the public, and the two Reference rows whose only source was
       both halves, with topic 14's own captions: Warning lights has the
       oil can (4590), temperature (4588), battery (4589), brake fault
       (4591) and seat belt (4592), each figure BEFORE its bullet, and
-      gained a brake bullet that points to the Brakes topic; Brakes has
+      gained a brake bullet, which gives the whole explanation (20261106k,
+      maintainer: a note must not send the learner to another topic for
+      what it should say itself); Brakes has
       4591 before its warning-light bullet; Lights has high beams, low
       beams, turn signals and hazard lights (4579 to 4582) before the
       indicator-lights bullet. 182 pills.

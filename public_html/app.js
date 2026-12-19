@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106j';
+const APP_VERSION     = '20261106k';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1891,7 +1891,7 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 ![!small Brake fault: circled exclamation mark](domandeb_images/4591.jpeg)
 
-- The brake light shows a fault in the braking system. The Brakes topic says what to do.
+- The brake light is red. It shows a fault in the braking system, such as worn pads or a low level of brake fluid. Have the brakes checked without delay. If it comes on while you are on the autostrada, stop in the emergency lane or in a lay-by and call roadside assistance.
 
 ![!small Seat belt](domandeb_images/4592.jpeg)
 
@@ -2344,7 +2344,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 ![!small Avaria freni: punto esclamativo nel cerchio](domandeb_images/4591.jpeg)
 
-- La spia dei freni indica un'anomalia dell'impianto frenante. L'argomento Freni dice che cosa fare.
+- La spia dei freni è rossa. Indica un'anomalia dell'impianto frenante, come pastiglie consumate o un livello basso del liquido dei freni. Fai controllare i freni senza ritardo. Se si accende mentre sei in autostrada, fermati nella corsia di emergenza o in una piazzola e chiama il soccorso stradale.
 
 ![!small Cintura di sicurezza](domandeb_images/4592.jpeg)
 
