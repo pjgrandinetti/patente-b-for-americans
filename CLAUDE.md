@@ -7307,6 +7307,13 @@ to areas open to the public, and the two Reference rows whose only source was
       something nobody says, so its text always shows. The label on a
       hidden row is "Audio only", with no instruction to tap the 🔊
       (20261105g, maintainer: it is obvious).
+    - **Hidden text is the DEFAULT, and the reveal is in two steps
+      (20261105i, maintainer, 2026-12-19).** `driveHideText` is true
+      unless the device stored '0', so the checkbox starts on. A spoken
+      row opens with its 🔊 and two buttons, "Show the Italian"
+      (`data-dp="text"`, `_dp.text`) and "Show the answer". The first
+      reveals that row's text alone; the answer stays hidden until asked
+      for. Situation cards show their text as before.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
@@ -7332,7 +7339,7 @@ to areas open to the public, and the two Reference rows whose only source was
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 47 checks in each face.
+  `scripts/check_drive_practice.js`, 50 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

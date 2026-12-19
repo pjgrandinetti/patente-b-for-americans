@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105h';
+const APP_VERSION     = '20261105i';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -484,6 +484,7 @@ const T = {
   'dp.all':      { en: 'All mastered', it: 'Tutte imparate' },
   'dp.left':     { en: '{0} left', it: '{0} rimaste' },
   'dp.audioOnly': { en: 'Audio only', it: 'Solo audio' },
+  'dp.showText': { en: 'Show the Italian', it: 'Mostra il testo' },
   'dp.show':     { en: 'Show the answer', it: 'Mostra la risposta' },
   'dp.means':    { en: 'It means:', it: 'Significa:' },
   'dp.answer':   { en: 'Say:', it: 'Rispondi:' },
@@ -12637,7 +12638,9 @@ function mergeDriveCards(raw) {
   if (changed) { safeSetItem(DRIVE_CARDS_KEY, JSON.stringify(mine)); _dpVer++; }
   return changed;
 }
-function driveHideText() { try { return localStorage.getItem(DRIVE_HIDE_KEY) === '1'; } catch { return false; } }
+// Hidden by default (20261105i, maintainer): what the examiner says is heard
+// first, and the learner reveals the Italian text, then the answer.
+function driveHideText() { try { return localStorage.getItem(DRIVE_HIDE_KEY) !== '0'; } catch { return true; } }
 let _dpVer = 0;            // bumps on every change, so the panel knows to redraw
 let _dp = null;            // the topic open in the drill: { topic, rows, shown, kept }
 // The practice is organized by TOPIC, as the theory is (20261105d, maintainer,
@@ -12691,7 +12694,7 @@ function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id =
 // Open the topic's page. It shows every card of the topic, the mastered ones
 // with their mark, as a theory card shows every statement.
 function openDriveGroup(tp) {
-  _dp = { topic: tp.id, rows: tp.cards.slice(), shown: {}, kept: {} };
+  _dp = { topic: tp.id, rows: tp.cards.slice(), shown: {}, kept: {}, text: {} };
   _dpVer++;
 }
 // The next topic with a card left, starting after `from` and coming round to
@@ -12737,7 +12740,8 @@ function ensureDriveScreen() {
     if (act === 'notes') { openDriveNotes(b.dataset.topic); return; }
     if (act === 'stop') { leaveDriveScreen(); return; }
     if (!_dp) return;
-    if (act === 'show') _dp.shown[id] = true;
+    if (act === 'text') _dp.text[id] = true;
+    else if (act === 'show') _dp.shown[id] = true;
     else if (act === 'keep') { _dp.kept[id] = true; delete _dp.shown[id]; }
     else if (act === 'mastered') { setDriveCardMastered(id, true); delete _dp.shown[id]; delete _dp.kept[id]; }
     else if (act === 'undo') setDriveCardMastered(id, false);
@@ -12833,7 +12837,7 @@ function renderDriveScreen() {
     const done = driveCardMastered(id, st), shown = !done && !!_dp.shown[id], kept = !done && !!_dp.kept[id];
     // Audio only hides what the examiner SAYS. A situation card names
     // something nobody says, so its text always shows (20261105h).
-    const hide = driveHideText() && !shown && !done && !card.sit;
+    const hide = driveHideText() && !shown && !done && !card.sit && !(_dp.text && _dp.text[id]);
     h += `<div class="dp-item${done ? ' is-mastered' : ''}${kept ? ' is-kept' : ''}" data-card="${e(id)}">` +
       `<div class="dp-item-head">` +
       (card.img ? `<img class="dp-img" src="${e(card.img)}" alt="">` : '') +
@@ -12842,6 +12846,7 @@ function renderDriveScreen() {
       (done ? `<span class="dp-chip dp-chip-done">✓ ${e(t('dp.mastered'))}</span> <button type="button" class="link-btn" data-dp="undo" data-card="${e(id)}">${e(t('dp.undo'))}</button>`
         : shown ? ''
         : (kept ? `<span class="dp-chip">${e(t('dp.keptChip'))}</span> ` : '') +
+          (hide ? `<button type="button" class="btn-secondary dp-show dp-showtext" data-dp="text" data-card="${e(id)}">${e(t('dp.showText'))}</button>` : '') +
           `<button type="button" class="btn-secondary dp-show" data-dp="show" data-card="${e(id)}">${e(t('dp.show'))}</button>`) +
       `</div>`;
     if (shown) {

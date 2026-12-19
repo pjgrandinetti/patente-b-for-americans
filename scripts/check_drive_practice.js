@@ -30,6 +30,15 @@ setTimeout(()=>{
   const P=()=>({querySelector:s=>(onDrive()?scr():panel()).querySelector(s), querySelectorAll:s=>(onDrive()?scr():panel()).querySelectorAll(s)});
   const cards=w.eval('DRIVE_CARDS'), topics=w.eval('DRIVE_TOPICS'), parts=w.eval('DRIVE_PARTS');
   const said=[]; w.speakItalian=t=>said.push(t); w.confirm=()=>true;
+  // Hidden text is the default (20261105i): heard first, then the Italian, then the answer.
+  { ok(w.driveHideText() && panel().querySelector('input[data-dp=hide]').checked,'with nothing chosen the Italian text is hidden, and the checkbox is on');
+    const tp=w.eval('DRIVE_TOPICS')[0]; panel().querySelector('.dp-tile[data-topic="'+tp.id+'"] [data-dp=begin]').click();
+    const row=()=>scr().querySelector('.dp-item');
+    ok(!row().querySelector('.dp-q-it') && !!row().querySelector('.dp-speak-q') && !!row().querySelector('[data-dp=text]') && !!row().querySelector('[data-dp=show]'),'a spoken row opens with its 🔊, Show the Italian and Show the answer, and no text');
+    row().querySelector('[data-dp=text]').click();
+    ok(!!row().querySelector('.dp-q-it') && !row().querySelector('.dp-answer') && !row().querySelector('[data-dp=text]') && !!row().querySelector('[data-dp=show]') && !scr().querySelectorAll('.dp-item')[1].querySelector('.dp-q-it'),'Show the Italian reveals that row\'s text alone, with the answer still hidden');
+    scr().querySelector('[data-dp=stop]').click();
+    w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"0")}catch(e){}'); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   ok(box.open && !!panel() && panel().nextElementSibling===box.querySelector('.dt-about') && !box.querySelector('.dt-about').open && !!box.querySelector('.dt-about .drive-body') && !onDrive(),'the box stands open on the topics, with the page in a closed disclosure under them (20261105d)');
   // The content itself.
   const ids=new Set(cards.map(c=>c.id));
