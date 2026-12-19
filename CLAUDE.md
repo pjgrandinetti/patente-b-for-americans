@@ -7392,6 +7392,13 @@ to areas open to the public, and the two Reference rows whose only source was
       opening is the route list and does not suit the Moving off notes.
       Every mention above of the inline page, its folds or the closed
       disclosure is history.
+    - **The dashboard says "the driving test" less often (20261105q,
+      maintainer's screenshot).** The section's own heading "The driving
+      test" is gone, and its two parts are headed "About the driving test"
+      and "Practice by topic" (`h2.section-title.dp-head`). The pass box
+      no longer prints "The driving test page below describes ..."
+      (`dt.advice` deleted); the link "Read how the test works" under it
+      says the same. The day-before line says "the Summary below".
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out

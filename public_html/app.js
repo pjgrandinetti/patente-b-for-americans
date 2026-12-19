@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105p';
+const APP_VERSION     = '20261105q';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -448,8 +448,7 @@ const T = {
   'dt.inN':      { en: 'Your driving test is in {0} days, on {1}.', it: 'Il tuo esame di guida \u00e8 tra {0} giorni, {1}.' },
   'dt.tomorrow': { en: 'Your driving test is tomorrow, {0}.', it: 'Il tuo esame di guida \u00e8 domani, {0}.' },
   'dt.today':    { en: 'Your driving test is today.', it: 'Il tuo esame di guida \u00e8 oggi.' },
-  'dt.advice':   { en: 'The driving test page below describes the three parts of the test, each maneuver, and what ends the test at once.', it: 'La pagina sull\u2019esame di guida qui sotto descrive le tre parti dell\u2019esame, ogni manovra e che cosa lo fa terminare subito.' },
-  'dt.adviceLast': { en: 'Read the Summary of the driving test page once today. Sleep a full night: no caffeine after mid-afternoon, no alcohol, screens away before bed, and bed at your usual time.', it: 'Oggi rileggi una volta il Riepilogo della pagina sull\u2019esame di guida. Dormi una notte piena: niente caffeina dal pomeriggio, niente alcol, schermi spenti prima di dormire, e a letto alla solita ora.' },
+  'dt.adviceLast': { en: 'Read the Summary below once today. Sleep a full night: no caffeine after mid-afternoon, no alcohol, screens away before bed, and bed at your usual time.', it: 'Oggi rileggi una volta il Riepilogo qui sotto. Dormi una notte piena: niente caffeina dal pomeriggio, niente alcol, schermi spenti prima di dormire, e a letto alla solita ora.' },
   'dt.bring':    { en: 'Bring your foglio rosa and an identity document, and ask your school whether it wants anything else. A candidate from outside the EU must also show a valid residence permit (permesso di soggiorno), or the receipt for its application or renewal.', it: 'Porta il foglio rosa e un documento di identit\u00e0, e chiedi alla scuola se vuole altro. Un candidato non comunitario deve mostrare anche un permesso di soggiorno valido, o la ricevuta della richiesta o del rinnovo.' },
   'dt.page':     { en: 'Read how the test works', it: 'Leggi come si svolge l\u2019esame' },
   'dt.taken':    { en: 'Already taken it? Tell the app how it went.', it: 'L\u2019hai gi\u00e0 fatto? Di\u2019 all\u2019app com\u2019\u00e8 andato.' },
@@ -475,7 +474,7 @@ const T = {
   'keypoints.notes': { en: 'Open the full notes', it: 'Apri le note complete' },
   'drivetest.title': { en: 'The driving test', it: 'L\u2019esame di guida' },
   // Practice for the driving test (20261104r): flashcards the learner judges.
-  'dp.title':    { en: 'Practice', it: 'Esercizi' },
+  'dp.title':    { en: 'Practice by topic', it: 'Esercizi per argomento' },
   'dp.intro':    { en: 'Each card is something the examiner can say, or a situation the examiner watches, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è qualcosa che l\u2019esaminatore può dire, o una situazione che l\u2019esaminatore osserva. Decidi che cosa significa e che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
   'dp.count':    { en: '{0} of {1} mastered', it: '{0} di {1} imparate' },
   'dp.begin':    { en: 'Begin', it: 'Inizia' },
@@ -505,7 +504,7 @@ const T = {
   'dp.restart':  { en: 'Start every topic over', it: 'Ricomincia tutti gli argomenti' },
   'dp.restartAsk': { en: 'Mark every card as not mastered?', it: 'Segnare tutte le schede come non imparate?' },
   'dp.review':   { en: 'Review', it: 'Rivedi' },
-  'dp.about':    { en: 'About the test', it: 'Sull\u2019esame' },
+  'dp.about':    { en: 'About the driving test', it: 'Sull\u2019esame di guida' },
   'dp.read':     { en: '📖 Read', it: '📖 Leggi' },
   'dp.sit':      { en: 'The examiner says nothing here. This is a situation the examiner watches.', it: 'Qui l\u2019esaminatore non dice nulla. È una situazione che l\u2019esaminatore osserva.' },
   'dp.note':     { en: 'An examiner may say something that is not among these cards.', it: 'Un esaminatore può dire qualcosa che non è tra queste schede.' },
@@ -5552,9 +5551,6 @@ function paintDriveTestBox() {
     box = document.createElement('section');
     box.id = 'dash-drivetest-box';
     box.className = 'dash-drive';
-    const head = document.createElement('h2');
-    head.className = 'section-title dash-drive-head';
-    box.appendChild(head);
   }
   box.classList.remove('hidden');
   // The order after a pass (20261030t, maintainer): the pass box, then the
@@ -5576,7 +5572,6 @@ function paintDriveTestBox() {
       anchor.parentNode.insertBefore(el, anchor);
     });
   } else if (box.nextElementSibling !== ref) ref.parentNode.insertBefore(box, ref);
-  box.querySelector('.dash-drive-head').textContent = t('drivetest.title');
   paintDrivePractice(box);
 }
 
@@ -9066,7 +9061,7 @@ function driveHtml() {
   }
   const n = examDaysLeft(dt.d), when = examDayWords(dt.d);
   return wrap(`<strong>${escHtml(n === 0 ? t('dt.today') : n === 1 ? t('dt.tomorrow', when) : t('dt.inN', n, when))}</strong>` +
-    adv(n === 1 ? 'dt.adviceLast' : 'dt.advice') + (n <= 1 ? adv('dt.bring') : '') +
+    (n === 1 ? adv('dt.adviceLast') : '') + (n <= 1 ? adv('dt.bring') : '') +
     (n <= 1 ? `<p class="exam-date-wish" lang="it">${escHtml(t('examdate.wish'))}</p>` : '') +
     pageLink +
     (n === 0 ? `<div class="exam-date-taken"><span>${escHtml(t('dt.taken'))}</span>${btn('dtpass', 'examdate.passed', 'btn-secondary')}${btn('dtfail', 'examdate.failed', 'btn-secondary')}</div>` : '') +
@@ -12935,12 +12930,12 @@ function drivePracticeHtml() {
   const it = browserPrefersItalian(), L = it ? 'it' : 'en';
   const st = driveCardState();
   const e = escHtml;
-  let h = `<h4 class="dp-part">${e(t('dp.about'))}</h4><div class="topic-grid dp-grid dp-about-grid">`;
+  let h = `<h2 class="section-title dp-head">${e(t('dp.about'))}</h2><div class="topic-grid dp-grid dp-about-grid">`;
   for (const a of driveAboutPages()) {
     h += `<div class="topic-card dp-about" data-about="${e(a.id)}"><h3 class="topic-title-it">${e(a[L] || a.en)}</h3>` +
       `<div class="topic-actions"><button type="button" class="topic-review-btn" data-dp="notes" data-topic="${e(a.id)}">${e(t('dp.read'))}</button></div></div>`;
   }
-  h += `</div><h3 class="dp-title">${e(t('dp.title'))}</h3><p class="dp-intro">${e(t('dp.intro'))}</p>`;
+  h += `</div><h2 class="section-title dp-head">${e(t('dp.title'))}</h2><p class="dp-intro">${e(t('dp.intro'))}</p>`;
   for (const p of DRIVE_PARTS) {
     h += `<h4 class="dp-part">${e(p[L])}</h4><div class="topic-grid dp-grid">`;
     for (const tp of DRIVE_TOPICS.filter(x => x.part === p.id)) {

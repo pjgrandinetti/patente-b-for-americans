@@ -526,7 +526,8 @@ body {
 /* A plain section on the dashboard since 20261105o: the tiles are not inside a disclosure. */
 .dash-drive { margin: 0 0 1.5rem; }
 .dash-drive > .drive-practice { margin-bottom: 1rem; }
-.drive-practice .dp-title { margin: .6rem 0 .4rem; font-size: 1.05rem; }
+.drive-practice .dp-head { margin: 1.2rem 0 .6rem; }
+.drive-practice .dp-head:first-child { margin-top: 0; }
 .drive-practice .dp-intro, .drive-practice .dp-note { color: var(--muted-text, var(--muted)); font-size: .92rem; margin: .3rem 0 .6rem; }
 .drive-practice .dp-part { margin: 1rem 0 .5rem; font-size: .98rem; }
 .drive-practice .dp-grid { margin-bottom: .4rem; }
