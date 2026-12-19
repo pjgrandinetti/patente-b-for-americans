@@ -7643,6 +7643,11 @@ to areas open to the public, and the two Reference rows whose only source was
       precisione*. Left plain on purpose: autostrada and foglio rosa, which
       the app uses as its own terms, and ELENCO PNEUMATICI AMMESSI, shown
       in capitals as printed on the document.
+    - **Previous beside Next (20261106y, maintainer: there was only
+      Next).** `data-dp="prev"`, `dp.prev`, a ghost button at the left of
+      `#drive-actions`, absent on the first topic. It opens the topic just
+      before in `DRIVE_TOPICS`, mastered or not, where Next skips topics
+      with nothing left: a card just checked must be reachable again.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

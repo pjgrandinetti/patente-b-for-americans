@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106x';
+const APP_VERSION     = '20261106y';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -499,6 +499,7 @@ const T = {
   'dp.fail':     { en: 'Mistakes to avoid', it: 'Errori da evitare' },
   'dp.ends':     { en: 'Ends the test at once', it: 'Conclude subito l\u2019esame' },
   'dp.page':     { en: 'Read this part of the road test page', it: 'Leggi questa parte della pagina sull\u2019esame di guida' },
+  'dp.prev':     { en: '‹ Previous', it: '‹ Precedente' },
   'dp.next':     { en: 'Next', it: 'Avanti' },
   'dp.finish':   { en: 'Finish', it: 'Fine' },
   'dp.undo':     { en: 'Undo', it: 'Annulla' },
@@ -12956,6 +12957,10 @@ function ensureDriveScreen() {
     else if (act === 'show') _dp.shown[id] = true;
     else if (act === 'mastered') { setDriveCardMastered(id, true); delete _dp.shown[id]; }
     else if (act === 'undo') setDriveCardMastered(id, false);
+    else if (act === 'prev') {
+      const at = DRIVE_TOPICS.findIndex(x => x.id === _dp.topic);
+      if (at > 0) { openDriveGroup(DRIVE_TOPICS[at - 1]); window.scrollTo(0, 0); }
+    }
     else if (act === 'next') {
       const tp = nextDriveTopic(_dp.topic);
       if (!tp) { _dp = null; _dpVer++; leaveDriveScreen(); return; }
@@ -13151,6 +13156,11 @@ function renderDriveScreen() {
   // Finish when no card of any topic is left to master.
   const more = DRIVE_CARDS.some(c => !driveCardMastered(c.id, st));
   scr.querySelector('#drive-actions').innerHTML =
+    // Previous is the topic just before this one in the list, mastered or
+    // not (20261106y, maintainer: there was only Next). Next skips topics
+    // with nothing left; Previous does not, so a card just checked can be
+    // reached again.
+    (DRIVE_TOPICS.indexOf(tp) > 0 ? `<button type="button" class="btn-ghost" data-dp="prev">${e(t('dp.prev'))}</button>` : '') +
     `<button type="button" class="btn-primary dp-right" data-dp="next">${e(t(more ? 'dp.next' : 'dp.finish'))}</button>`;
   try { syncNavProgress(); } catch { }
 }

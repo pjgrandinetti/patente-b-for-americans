@@ -161,6 +161,17 @@ setTimeout(()=>{
     const ems=[...scr().querySelectorAll('.dp-answer em[lang=it]')].map(x=>x.textContent);
     ok(!/\*/.test(scr().querySelector('#drive-card').textContent) && (IT ? ems.length===0 : ['clacson','frecce','luci','tergicristalli'].every(x=>ems.includes(x))),'an Italian word in an English card line is drawn in italics, with no asterisk on screen');
     scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click(); }
+  // Previous: the topic just before, mastered or not; none on the first topic.
+  { const T=w.eval('DRIVE_TOPICS'), grp=()=>scr().querySelector('#drive-card').dataset.group;
+    tile(T[0].id).querySelector('[data-dp=begin]').click();
+    ok(!scr().querySelector('[data-dp=prev]') && !!scr().querySelector('[data-dp=next]'),'the first topic has no Previous');
+    scr().querySelector('#drive-exit').click(); tile(T[2].id).querySelector('[data-dp=begin]').click();
+    const pb=scr().querySelector('[data-dp=prev]');
+    ok(!!pb && pb.textContent===(IT?'‹ Precedente':'‹ Previous'),'a later topic offers Previous beside Next');
+    const was=T[1].cards.filter(c=>!w.driveCardMastered(c)); w.setDriveCardMastered(T[1].cards,true);
+    pb.click();
+    ok(grp()===T[1].id,'Previous opens the topic just before, even when every card in it is mastered');
+    w.setDriveCardMastered(was,false); scr().querySelector('#drive-exit').click(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');
