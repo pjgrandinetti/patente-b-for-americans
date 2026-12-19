@@ -7937,6 +7937,25 @@ ove necessario, quello pratico in lingua inglese", and the Senate note says
 "l'esame teorico o pratico". So the bill is meant to reach the road test
 too, "where necessary", with the detail left to the decree. Still a bill in
 committee: nothing in the app changes, and nothing in the app mentions it.
+**Why an English road test looks unlikely even if the bill passes
+(reasoned with the maintainer, 2026-12-19; inference, not in the bill).**
+The written test needs a translation made once, shown on screen, with no
+person in the room, as French and German work today. The road test needs a
+person who speaks English in the car. Examiners are Motorizzazione staff,
+short in number and working overtime (local press and a 2023 submission to
+the Chamber's transport committee; no national count was found), and the
+bill allows no public cost. An interpreter paid by the candidate could
+coach in English ("turn your head") and an examiner who does not
+understand English could not tell a prompt from a translated direction;
+the road test judges exactly those visible checks. The circular's one
+interpreter today, for deaf candidates at the written test, comes from a
+recognized body and is not chosen by the candidate. Translating directions
+with a delay in a moving car is a safety matter as well. What would work
+costs staff or equipment: an English-speaking examiner, a fixed script
+with a recording, or a second official who understands English. So expect
+English at the written test first, and keep the road test cards in
+Italian.
+
 **The How-to names it since 20261107e** (maintainer: learners are hearing
 that the exam will be in English, and should not wait for it). Both routes'
 theory exam step, English face only, after "never in English": "A bill
