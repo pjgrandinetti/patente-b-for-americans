@@ -43,6 +43,18 @@ W = {
     'ends': ('Conclude subito l’esame', 'Ends the test at once'),
 }
 
+# The guide is written for an Italian speaker (the English edition is its
+# translation). What the app adds for a learner with limited Italian, or for
+# an American driver, is left out: two cards, and the card lines that open
+# with one of these.
+SKIP_CARDS = {'corr-non-capisco', 'corr-parole'}
+SKIP_LINES = ('Concepts,', 'The two words differ', '*Abbagliante* means', 'If you are not sure which you heard',
+              'The names are', 'Neopatentato is the word', 'Italy has no all-way stop')
+# The same in the English notes, which say more than the Italian ones do.
+EN_ONLY = [(' and gives every direction in Italian', ' and gives every direction'),
+           (' The examiner may also ask questions aloud, in Italian.', ' The examiner may also ask questions aloud.'),
+           (' (PDF, in Italian)', ' (PDF)')]
+
 NODE = r"""
 const fs = require('fs');
 const src = fs.readFileSync(process.argv[1], 'utf8');
@@ -192,9 +204,9 @@ def w(k):
 
 
 def card_tex(c, data, figs):
-    pair = lambda r: inline(r[0 if EN else 1])
-    # A line that points at the app's own screen has no place on paper.
-    rows = lambda rs: [r for r in rs if not r[0].startswith('Concepts,')]
+    pair = lambda r: inline(r[0].replace(', the Italian auto club,', '') if EN else r[1])
+    # Lines about the app's own screen, or written for a learner of Italian, are left out.
+    rows = lambda rs: [r for r in rs if not r[0].startswith(SKIP_LINES)]
     lst = lambda rs, env: f'\\begin{{{env}}}\n' + ''.join(f'\\item {pair(r)}\n' for r in rows(rs)) + f'\\end{{{env}}}\n'
     pic = f'\\,\\raisebox{{-0.25\\height}}{{\\includegraphics[height=1.5em]{{{figs.path(c["img"])}}}}}' if c.get('img') else ''
     if c.get('sit'):
@@ -219,7 +231,7 @@ def card_tex(c, data, figs):
 
 def topic_box(t, data, cards, figs):
     return ('\\begin{attest}{' + w('box') + '}\n' +
-            ''.join(card_tex(cards[i], data, figs) for i in t['cards']) + '\\end{attest}\n\n')
+            ''.join(card_tex(cards[i], data, figs) for i in t['cards'] if i not in SKIP_CARDS) + '\\end{attest}\n\n')
 
 
 PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
@@ -274,6 +286,12 @@ def main():
     md = re.sub(r' Questions of this kind, with answers in Italian, are at the end of this page\.', '', md)
     md = re.sub(r", or \[this app's English translation of it\]\([^)]*\) \(PDF\)", '', md)
     md = md.replace('This page follows', 'This guide follows', 1).replace('Questa pagina segue', 'Questa guida segue', 1)
+    for a, b in EN_ONLY:
+        if EN:
+            assert a in md, a
+            md = md.replace(a, b)
+    if EN:
+        md = re.sub(r', naming each in Italian[^.]*\.', '.', md)
     secs = sections(md)
     tmp = tempfile.mkdtemp()
     figs = Figures(tmp)
