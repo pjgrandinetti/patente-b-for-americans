@@ -7737,6 +7737,15 @@ to areas open to the public, and the two Reference rows whose only source was
       standstill is covered, which closes the gap noted at 20261106w for
       the moving-off card. The other Part 3 cards were left without it,
       since a label on every card says nothing.
+    - **"Audio command", "Audio question", "Audio remark" (20261107j,
+      maintainer: could Audio only say Audio command?).** The label on a
+      spoken card whose text is hidden names what the examiner is doing.
+      `driveSaidKind(card)` reads the Italian: a line ending in a question
+      mark is a question (29), one opening *Non*, *Ha*, *Deve* or
+      *L'esame* is a remark on what the candidate did (6), and the rest are
+      commands (46). "Audio only" and `dp.audioOnly` are gone. A new
+      spoken card that fits none of the three openings but is a remark
+      needs the pattern widened; the check counts the three kinds.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

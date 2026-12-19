@@ -212,6 +212,12 @@ setTimeout(()=>{
     ok(scr().querySelector('#drive-card').dataset.group===T[2].id,'and Resume opens that topic');
     scr().querySelector('#drive-exit').click();
     w.setDriveCardMastered(was,true); w.localStorage.removeItem('patente_drive_last'); w.localStorage.removeItem('patente_drive_seen'); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
+  // The label on a hidden spoken card says what kind of thing is said.
+  { const kinds=cards.filter(c=>!c.sit).map(c=>w.driveSaidKind(c)), n=k=>kinds.filter(x=>x===k).length;
+    ok(n('dp.audioAsk')===29 && n('dp.audioSay')===6 && n('dp.audioCmd')===46 && w.driveSaidKind(cards.find(c=>c.id==='corr-non-superato'))==='dp.audioSay','the spoken cards sort into 29 questions, 6 remarks and 46 commands');
+    tile('t-lights').querySelector('[data-dp=begin]').click();
+    ok(item('p1-anabb').querySelector('.dp-audio-only').textContent===(IT?'Comando a voce':'Audio command') && item('p1-spia-abb').querySelector('.dp-audio-only').textContent===(IT?'Domanda a voce':'Audio question'),'a hidden command reads Audio command, and a hidden question Audio question');
+    scr().querySelector('#drive-exit').click(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');

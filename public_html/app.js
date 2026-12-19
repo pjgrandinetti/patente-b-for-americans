@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107i';
+const APP_VERSION     = '20261107j';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -490,7 +490,9 @@ const T = {
   'dp.resume':   { en: 'Resume', it: 'Riprendi' },
   'dp.all':      { en: 'All mastered', it: 'Tutte imparate' },
   'dp.left':     { en: '{0} left', it: '{0} rimaste' },
-  'dp.audioOnly': { en: 'Audio only', it: 'Solo audio' },
+  'dp.audioCmd': { en: 'Audio command', it: 'Comando a voce' },
+  'dp.audioAsk': { en: 'Audio question', it: 'Domanda a voce' },
+  'dp.audioSay': { en: 'Audio remark', it: 'Osservazione a voce' },
   'dp.showText': { en: 'Show Text', it: 'Mostra il testo' },
   'dp.show':     { en: 'Show the answer', it: 'Mostra la risposta' },
   'dp.means':    { en: 'It means:', it: 'Significa:' },
@@ -12938,6 +12940,13 @@ const DRIVE_ENDS_CARDS = {
   'dir-entri': ['ramps'], 'dir-esca': ['ramps'],
   'corr-ripeta': ['second'], 'corr-riprovi': ['second'],
 };
+// What kind of thing the examiner says on a spoken card, for the label
+// shown while its text is hidden (20261107j, maintainer): a question, a
+// remark on what the candidate did, or a command.
+function driveSaidKind(card) {
+  const q = card.q || '';
+  return /\?$/.test(q) ? 'dp.audioAsk' : /^(Non |Ha |Deve |L\u2019esame )/.test(q) ? 'dp.audioSay' : 'dp.audioCmd';
+}
 const DRIVE_LAST_KEY = 'patente_drive_last';
 function driveOnIOS() {
   const ua = navigator.userAgent || '';
@@ -13190,7 +13199,7 @@ function renderDriveScreen() {
       // warning light the examiner points at (imgQ), shows from the start.
       (card.img && (!hide || card.imgQ) ? `<img class="dp-img" src="${e(card.img)}" alt="">` : '') +
       `<p class="dp-q">${speak(card.q, 'dp-speak-q')} ` +
-      (hide ? `<span class="dp-audio-only">${e(t('dp.audioOnly'))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>` +
+      (hide ? `<span class="dp-audio-only">${e(t(driveSaidKind(card)))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>` +
       (done || shown ? ''
         : (hide ? `<button type="button" class="btn-secondary dp-show dp-showtext" data-dp="text" data-card="${e(id)}">${e(t('dp.showText'))}</button>` : '') +
           `<button type="button" class="btn-secondary dp-show" data-dp="show" data-card="${e(id)}">${e(t('dp.show'))}</button>`) +
