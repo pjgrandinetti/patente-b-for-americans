@@ -31,7 +31,7 @@ PUB = os.path.join(ROOT, 'public_html')
 # The guide's own words. Everything else comes from the app.
 W = {
     'title': ('L’esame di guida per la patente B', 'The road test for license B'),
-    'sub': ('Che cosa aspettarsi e come prepararsi', 'What to expect and how to prepare'),
+    'sub': ('Tutte le istruzioni, come per un principiante', 'All the instructions, as for a beginner'),
     'draft': ('Bozza', 'Draft'),
     'box': ('All’esame', 'At the test'),
     'key': ('Sotto «All’esame», una frase tra virgolette è ciò che l’esaminatore può dire. Una riga senza virgolette è una situazione che l’esaminatore osserva.',
