@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the four roundabout figures of the driving test page (20261103s).
+"""Draw the four roundabout figures of the road test page (20261103s).
 
 review_media/roundabout-first-{en,it}.svg, roundabout-straight-{en,it}.svg and
 roundabout-left-{en,it}.svg and roundabout-uturn-{en,it}.svg: a two-lane roundabout with four arms, seen from

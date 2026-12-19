@@ -1,4 +1,4 @@
-// Practice for the driving test (20261104r; by topic since 20261105d): a grid of topic tiles on the main page, each topic a
+// Practice for the road test (20261104r; by topic since 20261105d): a grid of topic tiles on the main page, each topic a
 // page of cards on the drill screen. The front is the
 // examiner's Italian alone; "Show the answer" reveals the meaning, the steps and what fails it; the learner marks the card
 // mastered or keeps it in the drill. Run: node scripts/check_drive_practice.js (UILANG=it-IT; JSDOM= path to jsdom).
@@ -86,7 +86,7 @@ setTimeout(()=>{
   item(second).querySelector('[data-dp=undo]').click();
   ok(!w.driveCardMastered(second) && !!item(second).querySelector('[data-dp=show]'),'Undo puts it back');
   item(second).querySelector('[data-dp=show]').click(); item(second).querySelector('[data-dp=mastered]').click();
-  // Concepts (20261105e): each topic has a notes page of its own, cut from the driving test page.
+  // Concepts (20261105e): each topic has a notes page of its own, cut from the road test page.
   { const rows=topics.map(x=>{ const key=w.driveNotesKey(x.id), e=w.driveNotesEntry(key); if(!e) return {id:x.id,bad:'no entry'};
       const en=w.reviewBlocks(key,'en').length, it=w.reviewBlocks(key,'it').length, pairs=Object.keys(e.pairs).length;
       const head=l=>(e[l].split('\n')[0]||'').replace(/^#+ /,'');
@@ -183,6 +183,6 @@ setTimeout(()=>{
   ok(!!form && !!P().querySelector('.dp-item'),'the ⚑ opens the comment form and the card stays');
   form.querySelector('.dev-flag-note').value='wrong step'; form.querySelector('.dev-flag-save').click();
   const rec=w.eval('loadFlags()').find(f=>f.number==='card: '+cid), cc=cards.find(c=>c.id===cid);
-  ok(!!rec && rec.note==='wrong step' && rec.topic==='Driving test practice' && rec.italian.startsWith(cc.q) && rec.english.startsWith(cc.en),'the saved comment carries the card\'s Italian and English');
+  ok(!!rec && rec.note==='wrong step' && rec.topic==='Road test practice' && rec.italian.startsWith(cc.q) && rec.english.startsWith(cc.en),'the saved comment carries the card\'s Italian and English');
   console.log(fails?fails+' FAILED':'all passed'); process.exit(fails?1:0);
 },2500);

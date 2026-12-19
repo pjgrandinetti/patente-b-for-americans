@@ -55901,7 +55901,7 @@
         "italian_text": "Il titolare della patente di categoria B1 che intende conseguire la patente di categoria B dovrà sostenere solo un esame teorico integrativo",
         "answer": "FALSO",
         "english_translation": "Category B1 license holder who intends to obtain category B license must sit only an additional theoretical test.",
-        "explanation": "False. B1 covers only non-light quadricycles, four-wheelers with power up to 15 kW, and no car at all. B is the car license, and it is earned by passing the B driving test on a car. There is no theory-only supplement that turns B1 into B: a B1 holder who wants B takes the practical driving test for B. The word \"only\" is what makes the statement false.",
+        "explanation": "False. B1 covers only non-light quadricycles, four-wheelers with power up to 15 kW, and no car at all. B is the car license, and it is earned by passing the B road test on a car. There is no theory-only supplement that turns B1 into B: a B1 holder who wants B takes the practical road test for B. The word \"only\" is what makes the statement false.",
         "explanation_it": "Falso. La B1 copre solo i quadricicli non leggeri, quattro ruote con potenza fino a 15 kW, e nessuna automobile. La B è la patente per l'automobile, e si consegue superando la prova di guida della B su un'autovettura. Non esiste un esame teorico integrativo che trasformi la B1 in B: chi ha la B1 e vuole la B sostiene la prova pratica di guida della B. La parola «solo» è ciò che rende falsa l'affermazione."
       }
     ]
@@ -56096,7 +56096,7 @@
         "number": "24558",
         "italian_text": "La patente di categoria B con codice armonizzato 96, può essere conseguita anche successivamente al conseguimento della patente di categoria B, superando una prova di guida su specifico veicolo",
         "answer": "VERO",
-        "english_translation": "Category B license with harmonised code 96 may be obtained also after obtaining category B license, by passing a driving test on a specific vehicle.",
+        "english_translation": "Category B license with harmonised code 96 may be obtained also after obtaining category B license, by passing a road test on a specific vehicle.",
         "explanation": "True. Code 96 is not a separate license but an annotation on the B license, so a holder can add it later by passing only a practical test with a suitable vehicle and trailer combination. It raises the allowed combination mass with a heavy trailer to 4,250 kg.",
         "explanation_it": "Vero. Il codice 96 non è una patente distinta ma un'annotazione sulla patente B, quindi chi la possiede può aggiungerlo in seguito superando solo una prova pratica con un complesso veicolo e rimorchio adatto. Porta la massa ammessa del complesso con rimorchio pesante a 4.250 kg."
       },
@@ -56104,8 +56104,8 @@
         "number": "24559",
         "italian_text": "La patente di categoria B con codice armonizzato 96 può essere conseguita anche contestualmente alla patente di categoria B, sostenendo una prova di guida su specifico veicolo",
         "answer": "VERO",
-        "english_translation": "Category B license with harmonised code 96 may be obtained also concurrently with category B license, by passing a driving test on a specific vehicle.",
-        "explanation": "True. The two routes are equivalent: code 96 can be earned together with the B license or added afterward, in both cases through a driving test on a specific vehicle. No prior A license and no extra theory exam are involved.",
+        "english_translation": "Category B license with harmonised code 96 may be obtained also concurrently with category B license, by passing a road test on a specific vehicle.",
+        "explanation": "True. The two routes are equivalent: code 96 can be earned together with the B license or added afterward, in both cases through a road test on a specific vehicle. No prior A license and no extra theory exam are involved.",
         "explanation_it": "Vero. Le due strade sono equivalenti: il codice 96 si può conseguire insieme alla patente B oppure aggiungere in seguito, in entrambi i casi con una prova di guida su un veicolo specifico. Non servono né una patente A pregressa né un ulteriore esame di teoria."
       },
       {
@@ -56145,7 +56145,7 @@
         "italian_text": "La patente di categoria B con codice armonizzato 96, può essere conseguita solo se si è già in possesso della patente A",
         "answer": "FALSO",
         "english_translation": "Category B license with harmonised code 96 may be obtained only if already holding category A license.",
-        "explanation": "False. Category B license with harmonised code 96 can be obtained concurrently with or after category B license by passing a driving test on a specific vehicle, without requiring category A license. Read the whole sentence: strike «solo se si è già in possesso della patente A» and what is left is true; the added words are what make the statement false.",
+        "explanation": "False. Category B license with harmonised code 96 can be obtained concurrently with or after category B license by passing a road test on a specific vehicle, without requiring category A license. Read the whole sentence: strike «solo se si è già in possesso della patente A» and what is left is true; the added words are what make the statement false.",
         "explanation_it": "Falso. La patente di categoria B con codice armonizzato 96 può essere conseguita contestualmente o dopo la patente B superando una prova di guida su un veicolo specifico, senza richiedere la patente A. Leggi tutta la frase: togli «solo se si è già in possesso della patente A» e ciò che resta è vero; sono le parole aggiunte a rendere falsa l'affermazione.",
         "clause": {
           "text": "solo se si è già in possesso della patente A",
@@ -56255,7 +56255,7 @@
         "number": "24576",
         "italian_text": "La patente di categoria BE si può conseguire anche contestualmente alla patente di categoria B, sostenendo la prova di guida su specifico veicolo, ma bisogna aver compiuto almeno 21 anni",
         "answer": "FALSO",
-        "english_translation": "Category BE license may be obtained also concurrently with category B license, by passing a driving test on a specific vehicle, but the applicant must be at least 21 years old.",
+        "english_translation": "Category BE license may be obtained also concurrently with category B license, by passing a road test on a specific vehicle, but the applicant must be at least 21 years old.",
         "explanation": "False, and the false word is 'contestualmente' (at the same time). BE is the one trailer category that cannot be taken alongside B: you must already hold B, then pass a separate BE test. B96 is the one that may be taken with B or later. The age is 18, not 21.",
         "explanation_it": "Falso, e la parola falsa è «contestualmente». La BE è l'unica categoria per rimorchi che non si può conseguire insieme alla B: bisogna già avere la B e poi superare una prova BE separata. È la B96 che si può sostenere contestualmente alla B o dopo. L'età è 18 anni, non 21."
       }
@@ -56374,7 +56374,7 @@
         "italian_text": "La revisione della patente di guida può essere disposta quando sorgono dubbi che il conducente sia ancora in possesso dei requisiti fisici e psichici prescritti",
         "answer": "VERO",
         "english_translation": "Competency retest of the driving license may be ordered when doubts arise that the driver still possesses the required physical and psychological abilities.",
-        "explanation": "True. Revision is the system's fitness check: when doubts arise about the physical or mental requirements, the Motorizzazione or the Prefect can order a medical exam and/or a driving test to resolve them. The four measures on a license, in the order in which one can lead to the next, are withdrawal, *ritiro* (the police take the license on the spot), suspension, *sospensione* (the Prefect bars you from driving for a set time), revision, *revisione* (you must prove again that you are fit and able to drive) and revocation, *revoca* (the license is cancelled, the gravest of the four).",
+        "explanation": "True. Revision is the system's fitness check: when doubts arise about the physical or mental requirements, the Motorizzazione or the Prefect can order a medical exam and/or a road test to resolve them. The four measures on a license, in the order in which one can lead to the next, are withdrawal, *ritiro* (the police take the license on the spot), suspension, *sospensione* (the Prefect bars you from driving for a set time), revision, *revisione* (you must prove again that you are fit and able to drive) and revocation, *revoca* (the license is cancelled, the gravest of the four).",
         "explanation_it": "Vero. La revisione è lo strumento di verifica dell'idoneità: quando sorgono dubbi sui requisiti fisici o psichici, la Motorizzazione o il Prefetto possono disporre una visita medica e/o un esame di guida per risolverli. I quattro provvedimenti sulla patente, nell'ordine in cui uno può portare al successivo, sono il ritiro (la polizia prende la patente sul posto), la sospensione (il Prefetto vieta di guidare per un periodo stabilito), la revisione (bisogna dimostrare di nuovo l'idoneità alla guida) e la revoca (la patente viene annullata, il più grave dei quattro)."
       },
       {
@@ -56398,7 +56398,7 @@
         "italian_text": "La revisione della patente di guida può essere disposta qualora sorgano dubbi che il conducente sia ancora in possesso dell'idoneità tecnica alla guida",
         "answer": "VERO",
         "english_translation": "Competency retest of the driving license may be ordered where doubts arise that the driver still possesses the technical fitness to drive.",
-        "explanation": "True. Doubts about technical fitness, the actual ability to drive, are grounds for revision just like doubts about the physical or mental requirements; this is why the revision can include a driving test. The four measures on a license, in the order in which one can lead to the next, are withdrawal, *ritiro* (the police take the license on the spot), suspension, *sospensione* (the Prefect bars you from driving for a set time), revision, *revisione* (you must prove again that you are fit and able to drive) and revocation, *revoca* (the license is cancelled, the gravest of the four).",
+        "explanation": "True. Doubts about technical fitness, the actual ability to drive, are grounds for revision just like doubts about the physical or mental requirements; this is why the revision can include a road test. The four measures on a license, in the order in which one can lead to the next, are withdrawal, *ritiro* (the police take the license on the spot), suspension, *sospensione* (the Prefect bars you from driving for a set time), revision, *revisione* (you must prove again that you are fit and able to drive) and revocation, *revoca* (the license is cancelled, the gravest of the four).",
         "explanation_it": "Vero. I dubbi sull'idoneità tecnica, cioè sulla capacità effettiva di guidare, sono motivo di revisione come i dubbi sui requisiti fisici o psichici; per questo la revisione può includere un esame di guida. I quattro provvedimenti sulla patente, nell'ordine in cui uno può portare al successivo, sono il ritiro (la polizia prende la patente sul posto), la sospensione (il Prefetto vieta di guidare per un periodo stabilito), la revisione (bisogna dimostrare di nuovo l'idoneità alla guida) e la revoca (la patente viene annullata, il più grave dei quattro)."
       },
       {
@@ -56406,7 +56406,7 @@
         "italian_text": "La revisione della patente di guida può essere disposta con l'obbligo di sottoporsi a visita medica e/o ad esame di idoneità tecnica",
         "answer": "VERO",
         "english_translation": "Competency retest of the driving license may be ordered with the obligation to undergo medical examination and/or technical fitness test.",
-        "explanation": "True. The two tools match the two kinds of doubt: a medical exam for the physical and mental requirements, a driving test for technical fitness, and the order can require either or both. The four measures on a license, in the order in which one can lead to the next, are withdrawal, *ritiro* (the police take the license on the spot), suspension, *sospensione* (the Prefect bars you from driving for a set time), revision, *revisione* (you must prove again that you are fit and able to drive) and revocation, *revoca* (the license is cancelled, the gravest of the four).",
+        "explanation": "True. The two tools match the two kinds of doubt: a medical exam for the physical and mental requirements, a road test for technical fitness, and the order can require either or both. The four measures on a license, in the order in which one can lead to the next, are withdrawal, *ritiro* (the police take the license on the spot), suspension, *sospensione* (the Prefect bars you from driving for a set time), revision, *revisione* (you must prove again that you are fit and able to drive) and revocation, *revoca* (the license is cancelled, the gravest of the four).",
         "explanation_it": "Vero. I due strumenti corrispondono ai due tipi di dubbio: la visita medica per i requisiti fisici e psichici, l'esame di guida per l'idoneità tecnica, e il provvedimento può richiedere l'uno, l'altro o entrambi. I quattro provvedimenti sulla patente, nell'ordine in cui uno può portare al successivo, sono il ritiro (la polizia prende la patente sul posto), la sospensione (il Prefetto vieta di guidare per un periodo stabilito), la revisione (bisogna dimostrare di nuovo l'idoneità alla guida) e la revoca (la patente viene annullata, il più grave dei quattro)."
       },
       {
@@ -57093,7 +57093,7 @@
         "italian_text": "La patente di guida è confermata se il titolare della stessa è ancora in possesso dei requisiti fisici e psichici prescritti",
         "answer": "VERO",
         "english_translation": "The driving license is confirmed if the holder still meets the required physical and psychological requirements.",
-        "explanation": "True. Renewal is exactly a confirmation of fitness: the license is confirmed only when a medical check by an authorized doctor finds the physical and mental requirements still met; no periodic driving test is involved.",
+        "explanation": "True. Renewal is exactly a confirmation of fitness: the license is confirmed only when a medical check by an authorized doctor finds the physical and mental requirements still met; no periodic road test is involved.",
         "explanation_it": "Vero. Il rinnovo è esattamente una conferma dell'idoneità: la patente è confermata solo quando l'accertamento di un medico autorizzato verifica che i requisiti fisici e psichici sono ancora presenti; non è previsto alcun esame di guida periodico."
       },
       {
@@ -57101,7 +57101,7 @@
         "italian_text": "La patente di guida è confermata a seguito di esito favorevole dell'apposito accertamento sanitario eseguito da medico autorizzato",
         "answer": "VERO",
         "english_translation": "The driving license is confirmed following a favorable outcome of the specific medical examination performed by an authorized doctor.",
-        "explanation": "True. The medical check by an authorized doctor is the whole renewal procedure: with a favorable outcome the Ministry confirms the license, and no periodic driving test exists.",
+        "explanation": "True. The medical check by an authorized doctor is the whole renewal procedure: with a favorable outcome the Ministry confirms the license, and no periodic road test exists.",
         "explanation_it": "Vero. L'accertamento sanitario del medico autorizzato è l'intera procedura di rinnovo: con esito favorevole il Ministero conferma la patente, e non esiste alcun esame di guida periodico."
       },
       {
@@ -57188,8 +57188,8 @@
         "number": "24689",
         "italian_text": "La patente di guida è confermata a seguito di esito favorevole della prova tecnica di guida (esame di guida) periodica",
         "answer": "FALSO",
-        "english_translation": "The driving license is confirmed following a favorable outcome of the periodic driving test (driving examination).",
-        "explanation": "False. The license is confirmed by a medical check, not by a driving test. At each renewal an authorized doctor verifies that the holder still has the physical and mental requirements, and with a favorable outcome the Ministry confirms the license. Driving ability is tested once, when the license is first issued, and it is tested again only when a revision is ordered because fitness is in doubt. There is no periodic driving test.",
+        "english_translation": "The driving license is confirmed following a favorable outcome of the periodic road test (driving examination).",
+        "explanation": "False. The license is confirmed by a medical check, not by a road test. At each renewal an authorized doctor verifies that the holder still has the physical and mental requirements, and with a favorable outcome the Ministry confirms the license. Driving ability is tested once, when the license is first issued, and it is tested again only when a revision is ordered because fitness is in doubt. There is no periodic road test.",
         "explanation_it": "Falso. La patente si conferma con un accertamento medico, non con un esame di guida. A ogni rinnovo un medico autorizzato verifica che il titolare abbia ancora i requisiti fisici e psichici, e con esito favorevole il Ministero conferma la patente. La capacità di guida si verifica una volta, all'esame che ha rilasciato la patente, e si verifica di nuovo solo quando viene disposta una revisione perché l'idoneità è in dubbio. Non esiste alcun esame di guida periodico."
       },
       {

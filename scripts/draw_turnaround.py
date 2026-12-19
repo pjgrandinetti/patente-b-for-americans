@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the three turning-around figures of the driving test page (20261103u).
+"""Draw the three turning-around figures of the road test page (20261103u).
 
 review_media/turnaround-{1,2,3}-{en,it}.svg: the inversione di marcia of
 circular 28819 para. b, one figure per move, seen from above on a two-way

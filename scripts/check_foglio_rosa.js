@@ -1,5 +1,5 @@
 // The foglio rosa in the pass box (20261030v, maintainer, 2026-10-30): the two dates printed on it, the
-// driving test possible from a month after the issue, the days left, and the mandatory lessons described.
+// road test possible from a month after the issue, the days left, and the mandatory lessons described.
 // Run: node scripts/check_foglio_rosa.js (UILANG=it-IT; SRC= another public_html).
 const {JSDOM}=require(process.env.JSDOM||'/tmp/node_modules/jsdom'); const fs=require('fs');
 const root=process.env.SRC||require('path').resolve(__dirname,'../public_html');
@@ -34,7 +34,7 @@ setTimeout(()=>{
   ok(st && st.iss===key(0) && st.exp===key(363),'the two dates are stored');
   ok(/(Your foglio rosa|Il tuo foglio rosa)/.test(box.textContent) && !box.querySelector('input[data-fr]'),'the box shows the foglio rosa, not the form');
   ok(/(363 days left|mancano 363 giorni)/.test(box.querySelector('[data-row=valid] dd').textContent),'valid until, with the days left: '+box.querySelector('[data-row=valid] dd').textContent);
-  ok(!/(now|adesso)/.test(box.querySelector('[data-row=test] dd').textContent) && /\d/.test(box.querySelector('[data-row=test] dd').textContent),'the driving test is a month after the issue: '+box.querySelector('[data-row=test] dd').textContent);
+  ok(!/(now|adesso)/.test(box.querySelector('[data-row=test] dd').textContent) && /\d/.test(box.querySelector('[data-row=test] dd').textContent),'the road test is a month after the issue: '+box.querySelector('[data-row=test] dd').textContent);
   ok(!box.querySelector('select[data-fr-hrs]') && !box.querySelector('input[type=checkbox]') && !box.querySelector('[data-row=lessons]'),'the lessons are described, with nothing to tick or choose');
   ok(/(certified all 6 hours|certificato tutte le 6 ore)/.test(box.textContent) && /(maneuvers in town|manovre in citt)/.test(box.textContent),'the 6 hours, the three kinds and the school\'s counting are said');
   const b=w.buildProgressBundle(); ok(b.settings && typeof b.settings.foglioRosa==='string','the foglio rosa travels with sync');

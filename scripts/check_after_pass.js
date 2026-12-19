@@ -34,18 +34,18 @@ setTimeout(()=>{
   w.updateResumeButton(); w.updateSettingsGroups();
   const box=$('exam-date-box'), txt=box.textContent;
   ok(/(🎉 Congratulations, you passed the theory exam!|🎉 Complimenti, hai superato l’esame di teoria!)/.test(txt),'the box opens with a celebration');
-  ok(/(You prepared for about 3 months, and it paid off\. Passing earns you the foglio rosa, and the mandatory driving lessons come next, before you can take the official driving test\.|Hai studiato per circa 3 mesi, e ne è valsa la pena\. Superare l’esame ti dà il foglio rosa, e ora tocca alle guide obbligatorie, prima di poter sostenere l’esame di guida ufficiale\.)/.test(txt) && !/(mock exams|simulazioni)\b.*\d/.test((box.querySelector('.exam-date-journey')||{}).textContent||''),'the journey in the maintainer\'s wording (20261030z), 100 days reading about 3 months, with no counts: '+(box.querySelector('.exam-date-journey')||{}).textContent);
-  ok(!box.querySelector('[data-ed=keypoints]') && /(foglio rosa)/.test(txt) && !!$('dash-drivetest-box') && !$('dash-drivetest-box').classList.contains('hidden'),'no key points in the pass box, and the driving test box on the dashboard (20261030l, s)');
+  ok(/(You prepared for about 3 months, and it paid off\. Passing earns you the foglio rosa, and the mandatory driving lessons come next, before you can take the official road test\.|Hai studiato per circa 3 mesi, e ne è valsa la pena\. Superare l’esame ti dà il foglio rosa, e ora tocca alle guide obbligatorie, prima di poter sostenere l’esame di guida ufficiale\.)/.test(txt) && !/(mock exams|simulazioni)\b.*\d/.test((box.querySelector('.exam-date-journey')||{}).textContent||''),'the journey in the maintainer\'s wording (20261030z), 100 days reading about 3 months, with no counts: '+(box.querySelector('.exam-date-journey')||{}).textContent);
+  ok(!box.querySelector('[data-ed=keypoints]') && /(foglio rosa)/.test(txt) && !!$('dash-drivetest-box') && !$('dash-drivetest-box').classList.contains('hidden'),'no key points in the pass box, and the road test box on the dashboard (20261030l, s)');
   ok(w.document.querySelectorAll('.confetti-layer .confetti').length>50,'confetti the first time');
   w.document.querySelectorAll('.confetti-layer').forEach(e=>e.remove()); w.renderDashboard();
   ok(!w.document.querySelector('.confetti-layer'),'and only the first time on this device');
-  ok(vis($('nav-resume')) && /^(Begin|Inizia)$/.test($('nav-resume-label').textContent.trim()) && /driving test|esame di guida/.test($('nav-resume').title),'after a pass Begin starts the driving test practice, not theory work (20261104y)');
+  ok(vis($('nav-resume')) && /^(Begin|Inizia)$/.test($('nav-resume-label').textContent.trim()) && /road test|esame di guida/.test($('nav-resume').title),'after a pass Begin starts the road test practice, not theory work (20261104y)');
   ok(!vis($('daily-loop')),'no daily block (Today, streak, pace, ready date) after a pass (20261030o)');
   { const all=[...w.document.querySelectorAll('#screen-dashboard *')];
     const at=el=>all.indexOf(el);
     const proc=w.document.querySelector('[data-i18n="next.summary"]').closest('details'), howto=w.document.querySelector('[data-i18n="rules.summary"]').closest('details');
     const seq=[$('exam-date-box'),$('dash-drivetest-box'),proc,$('dash-topics-box'),howto].map(at);
-    ok(seq.every((x,i)=>x>=0&&(i===0||x>seq[i-1])),'the order after a pass: pass box, driving test, the process, theory, How to use this app (20261030t): '+seq.join(','));
+    ok(seq.every((x,i)=>x>=0&&(i===0||x>seq[i-1])),'the order after a pass: pass box, road test, the process, theory, How to use this app (20261030t): '+seq.join(','));
     ok(!!$('exam-date-box').querySelector('.exam-date-text .exam-date-undo [data-ed=undo]'),'Change my answer sits at the foot of the message');
     ok(/(How to get an Italian license, step by step|Come si prende la patente in Italia, passo per passo)/.test(proc.querySelector('summary').textContent) && !/—/.test(proc.querySelector('summary').textContent),'the process box carries no em dash: '+proc.querySelector('summary').textContent); }
   { const tb=$('dash-topics-box'), g=$('topic-progress-grid');
@@ -61,7 +61,7 @@ setTimeout(()=>{
   ok(!w.document.querySelector('.confetti-layer'),'no confetti when reduced motion is asked for');
   box.querySelector('[data-ed=undo]').click(); w.renderDashboard();
   ok(vis($('daily-loop')),'Change my answer brings the daily block back');
-  ok($('dash-drivetest-box').classList.contains('hidden'),'Change my answer hides the driving test box');
+  ok($('dash-drivetest-box').classList.contains('hidden'),'Change my answer hides the road test box');
   { const all=[...w.document.querySelectorAll('#screen-dashboard *')];
     const howto=w.document.querySelector('[data-i18n="rules.summary"]').closest('details'), proc=w.document.querySelector('[data-i18n="next.summary"]').closest('details');
     ok(all.indexOf(howto)<all.indexOf($('topic-progress-grid')) && all.indexOf(proc)>all.indexOf($('topic-progress-grid')),'and How to use this app and the process go back where they were'); }

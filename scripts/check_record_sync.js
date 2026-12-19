@@ -1,6 +1,6 @@
 // The learner's own records (exam date, exam outcome, foglio rosa, driving
 // test) travel between devices on their own clocks, not on the Settings
-// dialog's one clock (maintainer, 2026-11-26: the driving test date did not
+// dialog's one clock (maintainer, 2026-11-26: the road test date did not
 // sync). Two jsdom windows as two devices; sync is modelled by handing one's
 // bundle to the other's mergeDeviceState.
 // Run: node scripts/check_record_sync.js (SRC=app.js to test another build).
@@ -33,7 +33,7 @@ const FR = { iss: '2026-10-30', exp: '2027-10-29' };
   A.saveFoglioRosa(FR); await wait(5);
   A.saveDriveTest({ d: '2026-12-18', a: [] }); await wait(5);
   sync(A, B);
-  ck(B.driveTest().d === '2026-12-18', 'a driving test date set on A arrives on B');
+  ck(B.driveTest().d === '2026-12-18', 'a road test date set on A arrives on B');
   ck(B.foglioRosa() && B.foglioRosa().exp === FR.exp, 'the foglio rosa dates arrive on B');
   // 2. The reported case: B changes an unrelated setting AFTER A records a new
   //    date and BEFORE B has pulled it. B's Settings clock is then the newer one.

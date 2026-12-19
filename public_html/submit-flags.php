@@ -141,8 +141,8 @@ $INSTRUCTIONS = 'When addressing this review batch: fix each flagged item, then 
   . 'A flag whose number starts with "howto:" is about the licensing How-to '
   . '(index.html, next.body, and its Italian in STATIC_IT in app.js; also '
   . 'rebuild about/license-process.html); one starting with "drive:" is about '
-  . 'the driving test page (DRIVING_TEST_MD in app.js); one starting with '
-  . '"card:" is about a practice card of the driving test, named by its id '
+  . 'the road test page (DRIVING_TEST_MD in app.js); one starting with '
+  . '"card:" is about a practice card of the road test, named by its id '
   . '(DRIVE_CARDS in app.js). Fix both language halves.';
 
 $record = [

@@ -1,4 +1,4 @@
-// Reviewers can comment on the licensing How-to and the driving test page
+// Reviewers can comment on the licensing How-to and the road test page
 // (20261030u, maintainer's bug report, 2026-10-30).
 // Run: node scripts/check_prose_flags.js (UILANG=it-IT for the Italian face,
 // SRC= another app.js to see it fail).
@@ -26,7 +26,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   ck(box.querySelectorAll('.entry-flag').length === 0, 'no ⚑ in the How-to outside reviewer mode');
   w.eval('openDrivingTest()');
-  ck($$('#review-body .entry-flag').length === 0, 'no ⚑ on the driving test page outside reviewer mode');
+  ck($$('#review-body .entry-flag').length === 0, 'no ⚑ on the road test page outside reviewer mode');
 
   w.localStorage.setItem('patente_dev', '1');
   w.applyI18n();
@@ -53,14 +53,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   w.eval('openDrivingTest()');
   const blocks = $$('#review-body p, #review-body li').filter(el => !el.closest('li') || el.closest('li') === el);
-  ck(blocks.length > 10 && blocks.every(el => el.querySelector(':scope > .entry-flag')), 'every paragraph and bullet of the driving test page carries a ⚑');
+  ck(blocks.length > 10 && blocks.every(el => el.querySelector(':scope > .entry-flag')), 'every paragraph and bullet of the road test page carries a ⚑');
   const b = blocks[2];
   b.querySelector('.entry-flag').click();
   b.querySelector('.dev-flag-note').value = 'check this';
   b.querySelector('.dev-flag-save').click();
   f = w.eval('loadFlags()').find(x => /^drive: /.test(x.number));
-  ck(!!f && f.topic === 'Driving test page' && (f.english || f.italian).length > 20 && !/\bIT\b|\bEN\b/.test((f.english || f.italian).slice(-3)),
-     'a driving test passage is flagged by its section, with its text and no pill label');
+  ck(!!f && f.topic === 'Road test page' && (f.english || f.italian).length > 20 && !/\bIT\b|\bEN\b/.test((f.english || f.italian).slice(-3)),
+     'a road test passage is flagged by its section, with its text and no pill label');
 
   console.log(fail ? `${fail} FAILED, ${pass} passed` : `✓ ${pass} checks passed`);
   process.exit(fail ? 1 : 0);

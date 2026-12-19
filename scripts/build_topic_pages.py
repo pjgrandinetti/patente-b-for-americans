@@ -379,7 +379,7 @@ PROCESS_SLUG  = "license-process"
 # Written for an American living in Italy, whose US license stops counting
 # after a year and cannot be converted. Since 20261102v the <title> is the
 # phrase below (maintainer, 2026-11-01), 38 characters, and the h1 has room
-# for the fuller wording. "Driving test" here means the whole process, not
+# for the fuller wording. "Road test" here means the whole process, not
 # the road test alone. The index and the licensing page carry DIFFERENT
 # titles on purpose (2026-09-24).
 PROCESS_TITLE = "The Italian Driving Test for Americans"
@@ -394,7 +394,7 @@ PROCESS_DESC  = ("No US license exchange, a theory exam in Italian only, and "
 PROCESS_FIRST = [
     ("No exchange.", "The United States and Italy have no license exchange agreement. "
      "A US license lets you drive for your first 12 months of residency, and after "
-     "that it cannot be converted. You take the full theory exam and driving test "
+     "that it cannot be converted. You take the full theory exam and road test "
      "like any new driver, whatever your experience."),
     ("The theory exam is in Italian.", "Thirty true-or-false statements in 20 "
      "minutes, with at most 3 errors allowed. Since 2011 it is given in Italian "

@@ -1,4 +1,4 @@
-// The driving test date in the pass box (20261104h): asked once the foglio rosa dates are in, counted
+// The road test date in the pass box (20261104h): asked once the foglio rosa dates are in, counted
 // down, with day-before and day-of advice, then the outcome of each attempt (pass, fail, postponed).
 // Run: node scripts/check_drive_test.js (UILANG=it-IT; SRC= another public_html).
 const {JSDOM}=require(process.env.JSDOM||'/tmp/node_modules/jsdom'); const fs=require('fs');
@@ -24,27 +24,27 @@ setTimeout(()=>{
   const B=()=>$('exam-date-box'), D=()=>B().querySelector('.drive-test');
   const store=()=>JSON.parse(w.localStorage.getItem('patente_drive_test')||'null');
   const put=o=>{w.localStorage.setItem('patente_drive_test',JSON.stringify(o)); w.renderDashboard();};
-  ok(!!D() && !!D().querySelector('input[data-dt=d]'),'with the foglio rosa dates in, the box asks for the driving test date');
+  ok(!!D() && !!D().querySelector('input[data-dt=d]'),'with the foglio rosa dates in, the box asks for the road test date');
   ok(!!B().querySelector('[data-row=valid]'),'the foglio rosa rows stay above it');
   const F=()=>B().querySelector('.foglio');
   ok(!!F().querySelector('[data-row=test]') && F().querySelectorAll('p.exam-date-advice').length===2,'before a date is entered the box says when the test is possible and how it is booked');
   const congr=()=>/(Congratulations, you passed the theory exam|Complimenti, hai superato l’esame di teoria)/.test(B().textContent), undoT=()=>!!B().querySelector('[data-ed=undo]');
-  ok(congr() && undoT(),'before a driving test date the box still congratulates on the theory exam');
+  ok(congr() && undoT(),'before a road test date the box still congratulates on the theory exam');
   D().querySelector('input[data-dt=d]').value=key(-3); D().querySelector('[data-ed=dtset]').click();
   ok(!store(),'a date in the past is refused');
   D().querySelector('input[data-dt=d]').value=key(301); D().querySelector('[data-ed=dtset]').click();
   ok(!store(),'a date after the foglio rosa expires is refused');
   D().querySelector('input[data-dt=d]').value=key(24); D().querySelector('[data-ed=dtset]').click();
   ok(store() && store().d===key(24),'a date in the window is stored');
-  ok(!congr() && !undoT() && /^(Your driving test|Il tuo esame di guida)/.test(B().textContent.trim()),'with a date entered the theory congratulation and its Change my answer give way to a plain heading (20261105c)');
+  ok(!congr() && !undoT() && /^(Your road test|Il tuo esame di guida)/.test(B().textContent.trim()),'with a date entered the theory congratulation and its Change my answer give way to a plain heading (20261105c)');
   ok(!!F().querySelector('[data-row=valid]') && !F().querySelector('[data-row=test]') && !F().querySelector('p.exam-date-advice'),'with a date entered, the earliest day and the booking conditions are gone, and Valid until stays');
   ok(!!F().querySelector('[data-ed=frchange]'),'the foglio rosa dates can still be changed');
-  ok(/foglio rosa/.test(F().querySelector('[data-ed=frchange]').textContent) && /(driving test|esame di guida)/.test(D().querySelector('[data-ed=dtchange]').textContent),'each of the two change links names what it changes');
+  ok(/foglio rosa/.test(F().querySelector('[data-ed=frchange]').textContent) && /(road test|esame di guida)/.test(D().querySelector('[data-ed=dtchange]').textContent),'each of the two change links names what it changes');
   ok(/(in 24 days|tra 24 giorni)/.test(D().textContent) && !D().querySelector('input'),'the countdown: '+D().querySelector('strong').textContent);
   ok(!D().querySelector('.exam-date-wish') && !D().querySelector('[data-ed=dtpass]'),'far from the test: no wish and no outcome buttons');
   D().querySelector('[data-ed=dtpage]').click();
   ok(!$('review-overlay').classList.contains('hidden') && /^(How the test works|Come si svolge l.esame)$/.test($('review-title').textContent),'the link opens How the test works'); $('review-close-float').click();
-  ok(typeof w.buildProgressBundle().settings.driveTest==='string','the driving test travels with sync');
+  ok(typeof w.buildProgressBundle().settings.driveTest==='string','the road test travels with sync');
   put({d:null,a:[]});
   ok(!!F().querySelector('[data-row=test]') && F().querySelectorAll('p.exam-date-advice').length===2,'removing the date brings them back');
   put({d:null,a:[{d:key(-2),r:'fail'}]});
@@ -55,13 +55,13 @@ setTimeout(()=>{
   put({d:key(0),a:[]});
   ok(/(is today|oggi)/.test(D().querySelector('strong').textContent) && !!D().querySelector('[data-ed=dtpass]') && !!D().querySelector('[data-ed=dtfail]'),'the day itself offers the outcome');
   put({d:key(-1),a:[]});
-  ok(/(How did your driving test|Com.+andato l.esame di guida)/.test(D().textContent) && !!D().querySelector('[data-ed=dtpost]'),'the day after asks how it went');
+  ok(/(How did your road test|Com.+andato l.esame di guida)/.test(D().textContent) && !!D().querySelector('[data-ed=dtpost]'),'the day after asks how it went');
   D().querySelector('[data-ed=dtpost]').click();
   ok(!store() && !!D().querySelector('input[data-dt=d]'),'postponed: the date is cleared and asked again');
   put({d:key(-1),a:[]}); D().querySelector('[data-ed=dtfail]').click();
   let st=store();
   ok(st && !st.d && st.a.length===1 && st.a[0].r==='fail','a fail is recorded and the date cleared');
-  ok(!congr() && !undoT(),'after a failed driving test there is no congratulation on the theory exam');
+  ok(!congr() && !undoT(),'after a failed road test there is no congratulation on the theory exam');
   ok(/(attempt 1 of 3|tentativo 1 di 3)/.test(D().textContent) && !!D().querySelector('input[data-dt=d]'),'after a fail: the attempt count, the next possible day and the date field');
   const mn=D().querySelector('input[data-dt=d]').min; const [y,m,d]=key(-1).split('-').map(Number); const nd=new Date(y,m,d);
   ok(mn===nd.getFullYear()+'-'+String(nd.getMonth()+1).padStart(2,'0')+'-'+String(nd.getDate()).padStart(2,'0'),'the next attempt is a month after the failed one: '+mn);
@@ -70,12 +70,12 @@ setTimeout(()=>{
   put({d:null,a:[{d:key(-100),r:'fail'},{d:key(-60),r:'fail'},{d:key(-5),r:'fail'}]});
   ok(/(No further attempt|non .+ possibile un altro tentativo)/.test(D().textContent) && !D().querySelector('input'),'three fails: no date field, ask the school');
   put({d:key(-1),a:[]}); D().querySelector('[data-ed=dtpass]').click();
-  ok(/(passed the driving test|superato l.esame di guida)/.test(D().textContent) && /neopatentato/.test(D().textContent),'a pass congratulates and names the new-driver limits');
+  ok(/(passed the road test|superato l.esame di guida)/.test(D().textContent) && /neopatentato/.test(D().textContent),'a pass congratulates and names the new-driver limits');
   ok(!B().querySelector('[data-row=valid]') && !B().querySelector('input'),'after the pass the foglio rosa rows and the date field are gone');
   ok(w.localStorage.getItem('patente_drive_celebrated')===key(-1),'the pass is celebrated once');
   D().querySelector('[data-ed=dtundo]').click();
   ok(store().d===key(-1) && !!B().querySelector('[data-row=valid]'),'undoing the pass brings the foglio rosa back');
   w.localStorage.removeItem('patente_foglio_rosa'); w.localStorage.removeItem('patente_drive_test'); w.renderDashboard();
-  ok(!D(),'without the foglio rosa dates the driving test is not asked');
+  ok(!D(),'without the foglio rosa dates the road test is not asked');
   console.log(fails?fails+' FAILED':'all passed'); process.exit(fails?1:0);
 },1500);

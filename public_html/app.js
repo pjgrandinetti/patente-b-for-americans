@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105r';
+const APP_VERSION     = '20261105s';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -419,7 +419,7 @@ const T = {
   // more festive, since the app knows how long they studied).
   // The maintainer's own words (20261030h), in place of the counts of
   // 20261030g, which read as clinical.
-  'examdate.passJourney': { en: 'You prepared for {0}, and it paid off. Passing earns you the foglio rosa, and the mandatory driving lessons come next, before you can take the official driving test.', it: 'Hai studiato per {0}, e ne \u00e8 valsa la pena. Superare l\u2019esame ti d\u00e0 il foglio rosa, e ora tocca alle guide obbligatorie, prima di poter sostenere l\u2019esame di guida ufficiale.' },
+  'examdate.passJourney': { en: 'You prepared for {0}, and it paid off. Passing earns you the foglio rosa, and the mandatory driving lessons come next, before you can take the official road test.', it: 'Hai studiato per {0}, e ne \u00e8 valsa la pena. Superare l\u2019esame ti d\u00e0 il foglio rosa, e ora tocca alle guide obbligatorie, prima di poter sostenere l\u2019esame di guida ufficiale.' },
   'examdate.spanDays': { en: '{0} days', it: '{0} giorni' },
   'examdate.spanWeeks': { en: 'about {0} weeks', it: 'circa {0} settimane' },
   'examdate.spanMonth': { en: 'about a month', it: 'circa un mese' },
@@ -432,33 +432,33 @@ const T = {
   // Its own label, not examdate.change: the two links stand one above the
   // other in the pass box, and "Change the dates" over "Change the date"
   // did not say which was which (20261104l, maintainer, 2026-11-26).
-  'drive.change': { en: 'Change the driving test date', it: 'Cambia la data dell\u2019esame di guida' },
+  'drive.change': { en: 'Change the road test date', it: 'Cambia la data dell\u2019esame di guida' },
   'fr.head':     { en: 'Your foglio rosa', it: 'Il tuo foglio rosa' },
   'fr.rowValid': { en: 'Valid until', it: 'Valido fino al' },
-  'fr.rowTest':  { en: 'Driving test possible from', it: 'Esame di guida possibile dal' },
+  'fr.rowTest':  { en: 'Road test possible from', it: 'Esame di guida possibile dal' },
   'fr.rowLessons': { en: 'Mandatory lessons', it: 'Guide obbligatorie' },
   'fr.daysLeft': { en: '{0} ({1} days left)', it: '{0} (mancano {1} giorni)' },
   'fr.expired':  { en: '{0} (expired)', it: '{0} (scaduto)' },
   'fr.now':      { en: '{0} (now)', it: '{0} (adesso)' },
-  'fr.lessonsNote': { en: 'The driving test can be booked once a driving school has certified all 6 hours, and you have up to 3 attempts before the foglio rosa expires.', it: 'L\u2019esame di guida si può prenotare quando un\u2019autoscuola ha certificato tutte le 6 ore, e hai al massimo 3 tentativi prima che il foglio rosa scada.' },
+  'fr.lessonsNote': { en: 'The road test can be booked once a driving school has certified all 6 hours, and you have up to 3 attempts before the foglio rosa expires.', it: 'L\u2019esame di guida si può prenotare quando un\u2019autoscuola ha certificato tutte le 6 ore, e hai al massimo 3 tentativi prima che il foglio rosa scada.' },
   'fr.kinds':    { en: 'The rules set 2 hours each for the autostrada or a main extra-urban road, a secondary extra-urban road or an urban arterial road, and driving at night. A school may also count other lessons, such as maneuvers in town, so ask the school how many of your hours count.', it: 'Le regole prevedono 2 ore ciascuno per l\u2019autostrada o una strada extraurbana principale, una strada extraurbana secondaria o urbana di scorrimento, e la guida di notte. Una scuola può contare anche altre guide, come le manovre in città, quindi chiedi alla scuola quante delle tue ore valgono.' },
-  'dt.ask':      { en: 'Has your driving test been booked? Enter its date.', it: 'Hai la data dell\u2019esame di guida? Inseriscila qui.' },
-  'dt.label':    { en: 'Driving test date', it: 'Data dell\u2019esame di guida' },
+  'dt.ask':      { en: 'Has your road test been booked? Enter its date.', it: 'Hai la data dell\u2019esame di guida? Inseriscila qui.' },
+  'dt.label':    { en: 'Road test date', it: 'Data dell\u2019esame di guida' },
   'dt.range':    { en: 'The date must fall between {0} and {1}, the dates your foglio rosa allows.', it: 'La data deve cadere tra il {0} e il {1}, le date consentite dal tuo foglio rosa.' },
-  'dt.inN':      { en: 'Your driving test is in {0} days, on {1}.', it: 'Il tuo esame di guida \u00e8 tra {0} giorni, {1}.' },
-  'dt.tomorrow': { en: 'Your driving test is tomorrow, {0}.', it: 'Il tuo esame di guida \u00e8 domani, {0}.' },
-  'dt.today':    { en: 'Your driving test is today.', it: 'Il tuo esame di guida \u00e8 oggi.' },
+  'dt.inN':      { en: 'Your road test is in {0} days, on {1}.', it: 'Il tuo esame di guida \u00e8 tra {0} giorni, {1}.' },
+  'dt.tomorrow': { en: 'Your road test is tomorrow, {0}.', it: 'Il tuo esame di guida \u00e8 domani, {0}.' },
+  'dt.today':    { en: 'Your road test is today.', it: 'Il tuo esame di guida \u00e8 oggi.' },
   'dt.adviceLast': { en: 'Read the Summary below once today. Sleep a full night: no caffeine after mid-afternoon, no alcohol, screens away before bed, and bed at your usual time.', it: 'Oggi rileggi una volta il Riepilogo qui sotto. Dormi una notte piena: niente caffeina dal pomeriggio, niente alcol, schermi spenti prima di dormire, e a letto alla solita ora.' },
   'dt.bring':    { en: 'Bring your foglio rosa and an identity document, and ask your school whether it wants anything else. A candidate from outside the EU must also show a valid residence permit (permesso di soggiorno), or the receipt for its application or renewal.', it: 'Porta il foglio rosa e un documento di identit\u00e0, e chiedi alla scuola se vuole altro. Un candidato non comunitario deve mostrare anche un permesso di soggiorno valido, o la ricevuta della richiesta o del rinnovo.' },
   'dt.page':     { en: 'Read how the test works', it: 'Leggi come si svolge l\u2019esame' },
   'dt.taken':    { en: 'Already taken it? Tell the app how it went.', it: 'L\u2019hai gi\u00e0 fatto? Di\u2019 all\u2019app com\u2019\u00e8 andato.' },
-  'dt.howWent':  { en: 'How did your driving test on {0} go?', it: 'Com\u2019\u00e8 andato l\u2019esame di guida di {0}?' },
-  'dt.head': { en: 'Your driving test', it: 'Il tuo esame di guida' },
-  'dt.passHead': { en: '\ud83c\udf89 Congratulations, you passed the driving test!', it: '\ud83c\udf89 Complimenti, hai superato l\u2019esame di guida!' },
+  'dt.howWent':  { en: 'How did your road test on {0} go?', it: 'Com\u2019\u00e8 andato l\u2019esame di guida di {0}?' },
+  'dt.head': { en: 'Your road test', it: 'Il tuo esame di guida' },
+  'dt.passHead': { en: '\ud83c\udf89 Congratulations, you passed the road test!', it: '\ud83c\udf89 Complimenti, hai superato l\u2019esame di guida!' },
   'dt.passNext': { en: 'You are now a new driver (neopatentato). For the first three years you have additional restrictions, such as a cap on vehicle power, a stricter alcohol limit, and lower speed limits on the autostrada and on main extra-urban roads.', it: 'Ora sei un neopatentato. Per i primi tre anni hai limiti aggiuntivi, come un tetto alla potenza del veicolo, un limite di alcol pi\u00f9 severo e limiti di velocit\u00e0 pi\u00f9 bassi in autostrada e sulle strade extraurbane principali.' },
-  'dt.failNext': { en: 'You did not pass the driving test on {0}. You may take it again from {1}. That was attempt {2} of 3, and your foglio rosa is valid until {3}.', it: 'Non hai superato l\u2019esame di guida del {0}. Puoi ripeterlo dal {1}. Era il tentativo {2} di 3, e il tuo foglio rosa \u00e8 valido fino al {3}.' },
-  'dt.failOut':  { en: 'You did not pass the driving test on {0}. No further attempt is possible with this foglio rosa. Ask your school what comes next.', it: 'Non hai superato l\u2019esame di guida del {0}. Con questo foglio rosa non \u00e8 possibile un altro tentativo. Chiedi alla scuola come procedere.' },
-  'examdate.passNext': { en: 'Your foglio rosa lets you practice driving for 12 months. You may take the driving test from one month after it was issued, with up to 3 attempts.', it: 'Il foglio rosa ti permette di esercitarti alla guida per 12 mesi. Puoi sostenere l\u2019esame di guida da un mese dopo il rilascio, con al massimo 3 tentativi.' },
+  'dt.failNext': { en: 'You did not pass the road test on {0}. You may take it again from {1}. That was attempt {2} of 3, and your foglio rosa is valid until {3}.', it: 'Non hai superato l\u2019esame di guida del {0}. Puoi ripeterlo dal {1}. Era il tentativo {2} di 3, e il tuo foglio rosa \u00e8 valido fino al {3}.' },
+  'dt.failOut':  { en: 'You did not pass the road test on {0}. No further attempt is possible with this foglio rosa. Ask your school what comes next.', it: 'Non hai superato l\u2019esame di guida del {0}. Con questo foglio rosa non \u00e8 possibile un altro tentativo. Chiedi alla scuola come procedere.' },
+  'examdate.passNext': { en: 'Your foglio rosa lets you practice driving for 12 months. You may take the road test from one month after it was issued, with up to 3 attempts.', it: 'Il foglio rosa ti permette di esercitarti alla guida per 12 mesi. Puoi sostenere l\u2019esame di guida da un mese dopo il rilascio, con al massimo 3 tentativi.' },
   'examdate.failHead': { en: 'You can take the exam again from {0}.', it: 'Puoi ripetere l\u2019esame dal {0}.' },
   'examdate.failNext': { en: 'At least a month must pass after a failed attempt, and the second attempt must fall within 6 months of filing your application. You receive a copy of your exam sheet, which shows your answer to each question and the correction. Search for each one you missed in the Questions tab and add it to the weak spots. When you have the new date, enter it below.', it: 'Dopo un tentativo non superato deve passare almeno un mese, e il secondo tentativo deve cadere entro 6 mesi dalla presentazione della domanda. Ricevi una copia della scheda d\u2019esame, con la tua risposta a ogni domanda e la correzione. Cerca nella sezione Domande ciascuna che hai sbagliato e aggiungila ai punti deboli. Quando hai la nuova data, inseriscila qui sotto.' },
   // After a first fail the review runs on a provisional date, the first day
@@ -472,8 +472,8 @@ const T = {
   'keypoints.title': { en: 'Key points of every topic', it: 'Punti chiave di ogni argomento' },
   'keypoints.link': { en: 'Key points of every topic, about {0} minutes to read', it: 'Punti chiave di ogni argomento, circa {0} minuti di lettura' },
   'keypoints.notes': { en: 'Open the full notes', it: 'Apri le note complete' },
-  'drivetest.title': { en: 'The driving test', it: 'L\u2019esame di guida' },
-  // Practice for the driving test (20261104r): flashcards the learner judges.
+  'drivetest.title': { en: 'The road test', it: 'L\u2019esame di guida' },
+  // Practice for the road test (20261104r): flashcards the learner judges.
   'dp.title':    { en: 'Practice by topic', it: 'Esercizi per argomento' },
   'dp.intro':    { en: 'Each card is something the examiner can say, or a situation the examiner watches, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è qualcosa che l\u2019esaminatore può dire, o una situazione che l\u2019esaminatore osserva. Decidi che cosa significa e che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
   'dp.count':    { en: '{0} of {1} mastered', it: '{0} di {1} imparate' },
@@ -489,7 +489,7 @@ const T = {
   'dp.do':       { en: 'What to do, in order', it: 'Che cosa fare, in ordine' },
   'dp.know':     { en: 'What to know', it: 'Da sapere' },
   'dp.fail':     { en: 'What would fail it', it: 'Che cosa è un errore' },
-  'dp.page':     { en: 'Read this part of the driving test page', it: 'Leggi questa parte della pagina sull\u2019esame di guida' },
+  'dp.page':     { en: 'Read this part of the road test page', it: 'Leggi questa parte della pagina sull\u2019esame di guida' },
   'dp.next':     { en: 'Next', it: 'Avanti' },
   'dp.finish':   { en: 'Finish', it: 'Fine' },
   'dp.undo':     { en: 'Undo', it: 'Annulla' },
@@ -504,7 +504,7 @@ const T = {
   'dp.restart':  { en: 'Start every topic over', it: 'Ricomincia tutti gli argomenti' },
   'dp.restartAsk': { en: 'Mark every card as not mastered?', it: 'Segnare tutte le schede come non imparate?' },
   'dp.review':   { en: 'Review', it: 'Rivedi' },
-  'dp.about':    { en: 'About the driving test', it: 'Sull\u2019esame di guida' },
+  'dp.about':    { en: 'About the road test', it: 'Sull\u2019esame di guida' },
   'dp.read':     { en: '📖 Read', it: '📖 Leggi' },
   'dp.sit':      { en: 'The examiner says nothing here. This is a situation the examiner watches.', it: 'Qui l\u2019esaminatore non dice nulla. È una situazione che l\u2019esaminatore osserva.' },
   'dp.note':     { en: 'An examiner may say something that is not among these cards.', it: 'Un esaminatore può dire qualcosa che non è tra queste schede.' },
@@ -724,8 +724,8 @@ const T = {
   'nav.beginTip':  { en: 'Begin {0}, the first topic at this level', it: 'Inizia {0}, il primo argomento di questo livello' },
   'nav.beginReviewTip': { en: 'Begin today\u2019s review', it: 'Inizia il ripasso di oggi' },
   'nav.resumeReviewTip': { en: 'Go back to today\u2019s review', it: 'Torna al ripasso di oggi' },
-  'nav.beginDriveTip': { en: 'Begin the practice for the driving test', it: 'Inizia gli esercizi per l\u2019esame di guida' },
-  'nav.resumeDriveTip': { en: 'Resume the practice for the driving test', it: 'Riprendi gli esercizi per l\u2019esame di guida' },
+  'nav.beginDriveTip': { en: 'Begin the practice for the road test', it: 'Inizia gli esercizi per l\u2019esame di guida' },
+  'nav.resumeDriveTip': { en: 'Resume the practice for the road test', it: 'Riprendi gli esercizi per l\u2019esame di guida' },
   'nav.beginDrillTip': { en: 'Every question is cleared; begin a round of the weak-spot drill', it: 'Tutte le domande sono superate; inizia un giro di ripasso dei punti deboli' },
   'nav.resumeDrillTip': { en: 'Go back to the weak-spot drill, at the question you had reached on any device', it: 'Torna al ripasso dei punti deboli, alla domanda a cui eri arrivato su qualsiasi dispositivo' },
   'study.imageToReview': { en: 'Open the Concepts notes at this sign', it: 'Apri i Concetti su questo segnale' },
@@ -1586,7 +1586,7 @@ function bindUpdateCheck() {
 // into this file and into sw.js, so a data file is downloaded only when it
 // has changed rather than on every release (see the note above dataUrl in
 // sw.js).
-const DATA_HASH = { 'questions.json': '71cee9187193', 'vocabulary.json': '543bc915da5d', 'topic_reviews.json': '32d8f300e08c' };
+const DATA_HASH = { 'questions.json': '76ccace2152b', 'vocabulary.json': 'd2a6b5d34131', 'topic_reviews.json': '5c9650c4bcfb' };
 const dataUrl = name => `${name}?v=${DATA_HASH[name]}`;
 
 // Fetch one of the three big JSON files, and REPAIR the cache if what comes
@@ -1766,21 +1766,21 @@ function openKeyPoints() {
   keyPointsEntry();
   openReview(KEY_POINTS);
 }
-// How the driving test works (20261030j, maintainer, 2026-10-29), opened from
-// the pass box: the three parts of the B driving test, the routine for each
+// How the road test works (20261030j, maintainer, 2026-10-29), opened from
+// the pass box: the three parts of the B road test, the routine for each
 // maneuver, what the examiner judges and what ends the test at once, all from
 // the Motorizzazione's circular to examiners, prot. 28819 of 19 September
 // 2019. Its foglio rosa figures (six months, one retry) are out of date and
 // are not used. A synthetic review like KEY_POINTS, so the notes overlay, the
 // language toggle and the pills work unchanged. The two halves are written
 // block for block, so they pair by position; the English closes with
-// "For American drivers", four points for the driving test itself (no theory
+// "For American drivers", four points for the road test itself (no theory
 // rules, maintainer, 20261030m), which has no Italian and so no pill. The draft and its reasoning are in
 // docs/driving-test-draft.md; this text is the one that ships.
 const DRIVING_TEST = '__drivingtest__';
 const DRIVING_TEST_MD = {
   en: `This page follows the instructions the Motorizzazione gives its examiners for
-the B driving test ([circular 28819 of 19 September 2019](https://mit.gov.it/normativa/circolare-protocollo-28819-del-19092019)).
+the B road test ([circular 28819 of 19 September 2019](https://mit.gov.it/normativa/circolare-protocollo-28819-del-19092019)).
 
 ## How the test works
 
@@ -1960,7 +1960,7 @@ far as the roads near the exam site allow.
 - Turning left and right, and changing lanes.
 - Joining the autostrada, or a main extra-urban road, by its acceleration lane, and leaving it by its deceleration lane. Where such a road is near enough, the route is meant to include it. On it you may use only the two lanes nearest the right edge, and you must keep to the limits for new drivers, 100 km/h on the autostrada and 90 on a main extra-urban road.
 
-  Many learners dread driving on the autostrada. The fear is common, and you should not be ashamed about discussing it with your driving instructor. The lessons are the place to deal with it, with an instructor beside you who has dual controls and has sat beside many frightened learners before. Tell your instructor about it at the first lesson, before you are on the road. A good instructor will start with a short, quiet stretch and build up from there, and will add lessons if you need them. The fear fades with practice. Avoiding the road keeps it alive. Remember that you only need to master the autostrada enough to pass the driving test. After that, you are free to avoid it as you prefer.
+  Many learners dread driving on the autostrada. The fear is common, and you should not be ashamed about discussing it with your driving instructor. The lessons are the place to deal with it, with an instructor beside you who has dual controls and has sat beside many frightened learners before. Tell your instructor about it at the first lesson, before you are on the road. A good instructor will start with a short, quiet stretch and build up from there, and will add lessons if you need them. The fear fades with practice. Avoiding the road keeps it alive. Remember that you only need to master the autostrada enough to pass the road test. After that, you are free to avoid it as you prefer.
 
 - Passing other vehicles and obstacles, and being passed.
 - Roundabouts, level crossings, bus and tram stops, pedestrian crossings, long hills and tunnels.
@@ -3280,7 +3280,7 @@ function renderReviewBody() {
   const titleEl = document.getElementById('review-title');
   if (titleEl && (reviewTopic === KEY_POINTS || isDrivePage(reviewTopic))) {
     // A topic's notes page is titled with the topic (20261105f, maintainer:
-    // "The driving test" is not the content of the overlay).
+    // "The road test" is not the content of the overlay).
     const dtp = reviewTopic !== KEY_POINTS && reviewTopic !== DRIVING_TEST ? driveNotesTopic(reviewTopic.slice(DRIVE_NOTES_PREFIX.length)) : null;
     titleEl.textContent = dtp ? (dtp[reviewLang === 'it' ? 'it' : 'en'] || dtp.en) : t(reviewTopic === KEY_POINTS ? 'keypoints.title' : 'drivetest.title');
     titleEl.title = '';
@@ -3354,7 +3354,7 @@ function openReview(topic, opts = {}) {
   // An anchor may send the reader to ANOTHER topic's review: the statement's
   // subject can live there even though the card is filed here.
   if (opts.topic && reviewFor(opts.topic)) topic = opts.topic;
-  // An English-only driving test page has no Italian half, and at Italiano
+  // An English-only road test page has no Italian half, and at Italiano
   // the content language is Italian, so it is asked for in English.
   const md = reviewFor(topic) || (isDrivePage(topic) ? reviewFor(topic, 'en') : null);
   if (!md) { if (opts.onStart) opts.onStart(); return; }  // no review → just proceed
@@ -5479,7 +5479,7 @@ function renderDashboard() {
   try { renderDailyLoop(); } catch (e) { console.error('daily loop:', e); }
   try { renderTopicProgress('topic-progress-grid'); } catch (e) { console.error('topic grid:', e); }
   try { paintTopicHeading(); }      catch (e) { console.error('topic heading:', e); }
-  try { paintDriveTestBox(); }      catch (e) { console.error('driving test box:', e); }
+  try { paintDriveTestBox(); }      catch (e) { console.error('road test box:', e); }
   try { renderReviewerFlags(); }    catch (e) { console.error('reviewer flags:', e); }
 }
 
@@ -5525,7 +5525,7 @@ function paintTopicHeading() {
   // dashboard line of 20261029m is gone.
 }
 
-// After the theory exam is passed, the driving test is a closed disclosure
+// After the theory exam is passed, the road test is a closed disclosure
 // above the theory one (20261030s, maintainer), so it leads the dashboard.
 // Its tiles are the page's own sections, each opening the page at that
 // section, the way a theory tile opens its topic. The page's text is
@@ -5554,7 +5554,7 @@ function paintDriveTestBox() {
   }
   box.classList.remove('hidden');
   // The order after a pass (20261030t, maintainer): the pass box, then the
-  // driving test, the licensing process, the theory concepts and, last, How
+  // road test, the licensing process, the theory concepts and, last, How
   // to use this app, which explains studying for the theory exam. The chain
   // is placed before #cards-progress, past the elements other renders keep
   // re-placing (the pass box before #dash-next, #dash-next before the level
@@ -7534,9 +7534,9 @@ function updateResumeButton() {
   const btn = document.getElementById('nav-resume');
   if (!btn || !questions.length) return;
   // Once the theory exam is passed nothing asks for theory work (20261030g).
-  // The button then belongs to the driving test practice (20261104y,
+  // The button then belongs to the road test practice (20261104y,
   // maintainer): Begin before the first card is mastered, Resume after, and
-  // hidden once every card is mastered or the driving test is passed.
+  // hidden once every card is mastered or the road test is passed.
   if (theoryPassed()) {
     const st = driveCardState();
     const left = DRIVE_CARDS.filter(c => !driveCardMastered(c.id, st)).length;
@@ -8465,7 +8465,7 @@ function syncNavProgress() {
   const wrap = document.getElementById('nav-progress-bar');
   if (!wrap) return;
   const onStudy = document.getElementById('screen-study')?.classList.contains('active');
-  // The driving test practice has a screen of its own and reports its deck.
+  // The road test practice has a screen of its own and reports its deck.
   const onDrive = document.getElementById('screen-drive')?.classList.contains('active');
   const { total, cleared } = onStudy ? studyCardCounts() : onDrive ? driveDeckCounts() : { total: 0, cleared: 0 };
   wrap.classList.remove('score-warn', 'score-danger');   // a stale class from before 20261004g
@@ -8997,7 +8997,7 @@ function saveFoglioRosa(o) {
   stampRecord('foglioRosa');
 }
 let _foglioEdit = false;
-// The driving test (20261104h, maintainer, 2026-11-24, the day his school
+// The road test (20261104h, maintainer, 2026-11-24, the day his school
 // booked his): its date, asked once the foglio rosa dates are in, and the
 // outcome of each attempt, {d, r}. One record, synced like the foglio rosa.
 // No study pace is given: the box counts the days, points at the driving
@@ -9018,7 +9018,7 @@ function saveDriveTest(o) {
 }
 function drivePassed() { return driveTest().a.some(x => x.r === 'pass'); }
 let _driveEdit = false;
-// The earliest and latest day a driving test may be entered: a month after
+// The earliest and latest day a road test may be entered: a month after
 // the foglio rosa's issue, or after the last failed attempt, and never
 // before today or after the foglio rosa expires.
 function driveWindow() {
@@ -9087,7 +9087,7 @@ function foglioHtml() {
   const row = (k, lab, val) => `<div class="exam-date-row" data-row="${k}"><dt>${escHtml(t(lab))}</dt><dd>${escHtml(val)}</dd></div>`;
   const left = examDaysLeft(fr.exp);
   const testKey = examRetakeKey(fr.iss);
-  // Once a driving test date is entered the test is booked, so the earliest
+  // Once a road test date is entered the test is booked, so the earliest
   // possible day and the conditions for booking have nothing left to say
   // (20261104k, maintainer, 2026-11-26). They come back if the date is
   // removed, and after a failed attempt, when a new date has to be booked.
@@ -9344,24 +9344,24 @@ function renderExamDate(atBar) {
   }
   if (after === 'pass') {
     celebratePass();
-    // Once a driving test date is entered or an attempt is recorded, the
-    // box is about the driving test, so the theory congratulation, its
+    // Once a road test date is entered or an attempt is recorded, the
+    // box is about the road test, so the theory congratulation, its
     // journey line and its Change my answer give way to a plain heading
     // (20261105c, maintainer, 2026-12-19: it still congratulated him after
-    // a failed driving test). Removing the date brings them back.
+    // a failed road test). Removing the date brings them back.
     const dt0 = driveTest(), driving = !!dt0.d || dt0.a.length > 0;
     const j = driving ? '' : passJourney();
     box.innerHTML = `<div class="exam-date-text exam-date-pass${driving ? ' is-driving' : ''}">` +
       (driving ? (drivePassed() ? '' : `<strong>${escHtml(t('dt.head'))}</strong>`) : `<strong>${escHtml(t('examdate.passHead'))}</strong>`) +
       (j ? `<p class="exam-date-journey">${escHtml(j)}</p>` : '') +
-      // The driving test has its own box on the dashboard (20261030s); the
+      // The road test has its own box on the dashboard (20261030s); the
       // key points are not linked here either (20261030l). Change my answer
       // is a small line under the message it undoes (20261030t; above the
       // foglio rosa since 20261030w, maintainer).
       (driving ? '' : `<p class="exam-date-undo"><button type="button" class="link-btn" data-ed="undo">${escHtml(t('examdate.undo'))}</button></p>`) +
       (foglioRosa() && !_foglioEdit ? '' : `<p class="exam-date-advice">${escHtml(t('examdate.passNext'))}</p>`) +
-      // Once the driving test is passed the foglio rosa has done its work,
-      // so only the result is shown; before that, the driving test date
+      // Once the road test is passed the foglio rosa has done its work,
+      // so only the result is shown; before that, the road test date
       // follows the foglio rosa's own dates.
       (drivePassed() && !_foglioEdit ? '' : foglioHtml()) + (_foglioEdit ? '' : driveHtml()) + `</div>`;
     if (drivePassed()) celebratePass(DRIVE_CELEBRATED_KEY, driveTest().a.find(x => x.r === 'pass'));
@@ -11481,11 +11481,11 @@ function entryFlagHtml(number, set, idx) {
 function entryFlagFields(btn, rowEl) {
   const number = btn.dataset.fnum;
   if (number.startsWith('card: ')) {
-    // A practice card of the driving test: the record carries the whole card.
+    // A practice card of the road test: the record carries the whole card.
     const c = DRIVE_CARDS.find(x => 'card: ' + x.id === number) || {};
     const side = i => [i ? c.q : c.en, i ? c.a : c.aEn].concat((c.do || []).map(r => r[i]), (c.know || []).map(r => r[i]),
       (c.fail || []).map(r => r[i])).filter(Boolean).join(' | ');
-    return () => ({ topic: 'Driving test practice', italian: side(1), english: side(0) });
+    return () => ({ topic: 'Road test practice', italian: side(1), english: side(0) });
   }
   if (btn.dataset.ftopic) {
     const text = proseFlagText(rowEl);
@@ -11533,10 +11533,10 @@ function bindEntryFlags(box) {
   });
 }
 
-// Reviewer comments on the licensing How-to and on the driving test page
+// Reviewer comments on the licensing How-to and on the road test page
 // (20261030u, maintainer's bug report, 2026-10-30). The same ⚑ as the
 // Reference rows, on each step and paragraph of the How-to and each paragraph
-// and bullet of the driving test page. The flag's `number` names the page and
+// and bullet of the road test page. The flag's `number` names the page and
 // the passage ("howto: school step 4, Pass the medical", "drive: Part 2:
 // Reversing ..."), and the record carries the passage's text in the language
 // shown, so a comment can be acted on even after the wording changes.
@@ -11599,8 +11599,8 @@ function addDriveTestSpeak(body) {
     });
   }
 }
-// ── Practice for the driving test (20261104r, maintainer, 2026-12-18) ──────
-// The driving test page describes the test; this drills it. One card per
+// ── Practice for the road test (20261104r, maintainer, 2026-12-18) ──────
+// The road test page describes the test; this drills it. One card per
 // thing the examiner can say, in Italian. The front is the question or the
 // command alone, with a 🔊. "Show the answer" reveals what it means, the
 // answer to give or the steps to carry out, and what would fail it. The
@@ -12627,7 +12627,7 @@ let _dp = null;            // the topic open in the drill: { topic, rows, shown,
 // 2026-12-19). The topics follow the Ministry's examination sheet: the checks
 // of Phase 1, the maneuvers of Phase 2, the items of driving in traffic of
 // Phase 3, and one more part for understanding the examiner. A topic holds
-// its cards, in order, and names the section of the driving test page that
+// its cards, in order, and names the section of the road test page that
 // is its notes. The examiner's spoken directions are filed under the topic
 // they belong to. Every card sits in exactly one topic.
 const DRIVE_PARTS = [
@@ -12744,7 +12744,7 @@ function driveDeckCounts() {
   const st = driveCardState(), ids = driveTopic(_dp.topic).cards;
   return { total: ids.length, cleared: ids.filter(id => driveCardMastered(id, st)).length };
 }
-// A topic's notes: the driving test page in the notes overlay, opened at the
+// A topic's notes: the road test page in the notes overlay, opened at the
 // topic's section. The overlay sits over the drill, which stays as it was.
 function openDriveNotes(topicId) {
   if (!driveNotesEntry(driveNotesKey(topicId))) { openDrivingTest(); return; }
@@ -12752,7 +12752,7 @@ function openDriveNotes(topicId) {
 }
 // Each topic has a notes page of its own (20261105e, maintainer: with the
 // cards divided by topic, the concepts are divided too). A page is the
-// topic's section of the driving test page, cut out of DRIVING_TEST_MD in
+// topic's section of the road test page, cut out of DRIVING_TEST_MD in
 // both languages, so the text has ONE source and the inline page and the
 // topic pages cannot drift apart. The halves pair block for block by
 // position, as the whole page does. An English-only section may follow (the
@@ -12889,7 +12889,7 @@ function renderDriveScreen() {
       h += `</div>`;
     }
     // Reviewer comments (20261104u, maintainer): one ⚑ for each card.
-    if (fset) h += `<div class="dp-flagrow flag-host">${entryFlagHtml('card: ' + id, fset).replace('<button ', '<button data-ftopic="Driving test practice" ')}</div>`;
+    if (fset) h += `<div class="dp-flagrow flag-host">${entryFlagHtml('card: ' + id, fset).replace('<button ', '<button data-ftopic="Road test practice" ')}</div>`;
     h += `</div>`;
   }
   const box = scr.querySelector('#drive-card');
@@ -12914,7 +12914,7 @@ function showDriveScreen() {
   updateResumeButton();
   window.scrollTo(0, 0);
 }
-// Back to the dashboard with the driving test box open, where the topics are.
+// Back to the dashboard with the road test box open, where the topics are.
 function leaveDriveScreen() {
   showScreen('dashboard');
   setNavActive('dashboard');
@@ -12998,7 +12998,7 @@ function paintDrivePractice(box) {
   // A bar's segments need the tile's width, which a closed box does not have.
   requestAnimationFrame(redrawTopicBars);
 }
-// Each maneuver of the driving test page folds into its own closed disclosure
+// Each maneuver of the road test page folds into its own closed disclosure
 // (20261103c, maintainer). The headings of parts 2 and 3 are the circular's
 // own list of maneuvers, roundabouts included, so the fold is by position: the
 // ### headings under the third and fourth ## headings, in either language.
@@ -13012,7 +13012,7 @@ function addDriveTestFlags(body, lang = reviewLang) {
     if (el.tagName === 'H3' || el.tagName === 'H4') { section = el.textContent.trim(); return; }
     if (el.closest('li') !== el && el.closest('li')) return;   // a paragraph inside a bullet
     addProseFlag(el, `drive: ${section ? section + ': ' : ''}${proseFlagLabel(el)}`,
-      'Driving test page', lang, set);
+      'Road test page', lang, set);
   });
   bindEntryFlags(body);
 }
@@ -13129,7 +13129,7 @@ function mergeCardRecord(a, b) {
 function stampSettings() { try { localStorage.setItem(SETTINGS_TS_KEY, String(Date.now())); markSyncDirty(); } catch {} }
 
 // The learner's own RECORDS each keep a clock of their own (20261104j,
-// maintainer, 2026-11-26: the driving test date did not reach his other
+// maintainer, 2026-11-26: the road test date did not reach his other
 // device). They rode in the Settings block, which is last-write-wins on ONE
 // clock for the whole block. So a setting touched on device B after a date
 // was entered on device A, and before B had pulled it, made B's block the
@@ -13308,7 +13308,7 @@ function mergeSyncSettings(s) {
   if (s.reviewNote !== undefined) set(REVIEW_NOTE_KEY, s.reviewNote);
   if (s.dashFull   !== undefined) set(DASH_FULL_KEY, s.dashFull);
   if (s.mockEarly  !== undefined) set(MOCK_EARLY_KEY, s.mockEarly);
-  // The exam date, its outcome, the foglio rosa and the driving test are NOT
+  // The exam date, its outcome, the foglio rosa and the road test are NOT
   // set here: mergeSyncRecords has already decided each on its own clock.
   if (s.missMin    !== undefined) set(MISS_MIN_KEY, s.missMin);
   if (s.missFilter !== undefined) set(MISS_FILTER_KEY, s.missFilter);

@@ -7467,8 +7467,20 @@ Graph description, JSON-LD description, audience, subject and feature
 list, the dashboard tagline in both faces, both manifests, and
 `pages/how-it-works.md`, which gained "## After the written test: the road
 test" and says that part is newer and still being checked. The browser
-title is unchanged. INSIDE the app the screens still say "driving test";
-renaming them to "road test" was offered and not decided.
+title is unchanged.
+
+**"Road test" everywhere in the English face since 20261105s** (maintainer:
+"rename driving test to road test throughout"). 135 replacements, case
+kept: the app's strings, the page text and the cards in app.js, the How-to
+in index.html, fifteen places in the English fields of questions.json, topic
+22's English notes, one Reference row, one Glossario `en`, two vocabulary
+glosses, `submit-flags.php`, the guide's sources and the checks. The
+Italian is untouched (*esame di guida*). NOT renamed: the licensing page's
+title and h1 in `build_topic_pages.py` ("The Italian Driving Test for
+Americans"), which name the whole process and were chosen for how
+Americans search, and the identifiers, file names and CLAUDE.md's own
+history, where "driving test" above means what the screen now calls the
+road test. Write "road test" in every new English string.
 
 ## Watch: pending law that would change what the app teaches (2026-11-13)
 

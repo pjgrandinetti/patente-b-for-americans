@@ -71,16 +71,16 @@ Which limit belongs to which category is worth fixing in mind, because the law c
 - **B1, from 16 years old.** It exists for the heavier quadricycle and covers only that, namely **non-light quadricycles** (*quadricicli non leggeri*) with an engine up to **15 kW**, the handlebar-steered quad included. A non-light quadricycle is never driven without a license, and never at 14. <!-- q: 18570 18574 24527 24530 24531 -->
 - B1 covers nothing on two wheels, so it does not reach A1's 125s, and it covers no motor tricycle at any age. <!-- q: 24532 24533 24535 -->
 - B1 covers no car at all, not even a one-seater or a three-seater driven with nobody aboard. <!-- q: 24534 -->
-- A B1 holder who later wants B must pass the **B driving test** on a car; there is no theory-only supplement that turns B1 into B. <!-- q: 24536 -->
+- A B1 holder who later wants B must pass the **B road test** on a car; there is no theory-only supplement that turns B1 into B. <!-- q: 24536 -->
 - **B, from 18 years old.** This is the car license and the broadest category below the professional ones. It covers motor vehicles (*autoveicoli*, meaning cars, trucks and motorhomes) with a maximum authorized mass up to **3.5 t** built to carry no more than **eight people besides the driver**, which is nine seats in all. <!-- q: 24537 24539 24548 24549 24552 24556 -->
 - B also covers **every type of motor quadricycle**, **agricultural machines including those classed as exceptional**, and **operating machines that are not exceptional**. <!-- q: 24540 24551 -->
 - B does not cover a bus, nor a goods vehicle or a motorhome over 3.5 t.
 - **B and a trailer.** Towing behind a car is decided by the mass of the **whole combination**, not by the trailer alone. B by itself covers a **light trailer** up to **750 kg**, and a heavier trailer as well provided the **combination stays within 3.5 t**. <!-- q: 24538 24541 24553 24554 -->
 - **B96 is category B with harmonized code 96 added**, not a separate license. It covers a car towing a trailer over 750 kg where the combination is above 3.5 t but no more than **4,250 kg**. <!-- q: 24557 24560 24561 24565 -->
-- B96 is earned by a driving test on such a combination, and no theory exam is needed. Unlike BE, it may be taken **at the same time as B** or at any point afterwards. It presupposes no other category. <!-- q: 24558 24559 24564 -->
+- B96 is earned by a road test on such a combination, and no theory exam is needed. Unlike BE, it may be taken **at the same time as B** or at any point afterwards. It presupposes no other category. <!-- q: 24558 24559 24564 -->
 - Code 96 is valid throughout the EU and not in Italy alone. It adds a trailer and nothing else: no motorcycle and no articulated vehicle. <!-- q: 24562 24563 24566 -->
 - **BE, the trailer E on category B.** It covers a vehicle of up to **3.5 t** towing a trailer of up to **3,500 kg**, so the combination may reach **7 t**, well above the 4,250 kg of B96. The towing vehicle itself never exceeds 3.5 t on BE, and the trailer never exceeds 3,500 kg. <!-- q: 24567 24568 24569 24571 24572 24575 -->
-- BE is earned by a driving test on such a combination, and no theory exam is needed for someone who already holds B.
+- BE is earned by a road test on such a combination, and no theory exam is needed for someone who already holds B.
 - BE cannot be earned together with B, so you must already hold B and then pass the separate BE test. Its minimum age is that of B, 18. <!-- q: 24576 -->
 - By containment BE covers what AM, B1, B and B96 cover, but not A, and it does not cover a **minibus** towing a trailer, which is D1E or DE ground. A minibus here is a small bus, with more than nine seats including the driver. A van with up to nine seats is an *autovettura*, and BE does cover it. <!-- q: 24570 24573 24574 -->
 - BE's validity runs on the **same schedule as B**.
@@ -187,7 +187,7 @@ Point-losing offenses include the following.
 - Since the 2024 reform, **using a handheld phone while driving** also brings a short **license suspension of 15 days to 2 months** even on a first offense.
 - **Revision (re-test)** (*revisione della patente*) can be ordered by the **Motorizzazione or the Prefect** when fitness is in doubt, such as after a serious crash with injuries, after drink or drug driving, or at **zero points**. <!-- q: 24589 24590 24591 24592 24595 24600 24601 24602 24603 24630 -->
 - Revision is also ordered for a repeat offender: after a violation costing at least **5 points**, **two more** such violations within **12 months**, three in all, not two. <!-- q: 24598 -->
-- A revision can require a **medical exam and/or a driving test**. <!-- q: 24593 -->
+- A revision can require a **medical exam and/or a road test**. <!-- q: 24593 -->
 - Failing a revision means revocation. There is no special permit to keep driving after a fail. <!-- q: 24596 24604 -->
 - **Revocation** (*revoca*) ends the license. It applies to driving while suspended, **wrong-way driving on an autostrada**, **permanent** loss of the physical or mental requirements, loss of the moral requirements, failing a revision, or swapping the license for one issued by a **foreign state**. <!-- q: 24599 24605 24606 24607 24608 24609 24610 24612 24616 24628 24629 -->
 - A **temporary** loss of the requirements does not revoke. <!-- q: 24613 -->
@@ -207,7 +207,7 @@ A category B license is normally valid for set periods.
 
 A license is renewed only after a **medical fitness check**. <!-- q: 24677 -->
 
-- The check is made by an **authorized doctor**, and the confirmation comes from the **Ministry**, not from a Prefect's "moral" check. There is no periodic driving test. <!-- q: 24678 24679 24687 24689 -->
+- The check is made by an **authorized doctor**, and the confirmation comes from the **Ministry**, not from a Prefect's "moral" check. There is no periodic road test. <!-- q: 24678 24679 24687 24689 -->
 - One visit covers **A and B together**. <!-- q: 24690 -->
 - Renewal continues **past 80**, for 2 years at a time. <!-- q: 24693 -->
 - An expired license means **no driving at all**, with no grace days. <!-- q: 24688 -->

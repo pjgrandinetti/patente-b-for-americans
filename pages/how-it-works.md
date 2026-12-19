@@ -74,6 +74,6 @@ The notes give the steps for each maneuver as the Ministry's instructions to exa
 
 The app is free, with no ads, no account and no cookies. It works offline, and on an iPhone you can add it to the home screen like any other app. If you study on more than one device, a sync code keeps them in step, and your progress is encrypted before it leaves the device. A 🔊 button reads any statement aloud in Italian.
 
-The app also covers the paperwork. Its How-to describes every step from the doctor's visits to the driving test, for the driving-school route and for a private candidate, and the same steps are on [their own page](process).
+The app also covers the paperwork. Its How-to describes every step from the doctor's visits to the road test, for the driving-school route and for a private candidate, and the same steps are on [their own page](process).
 
 [Open the app →](app)

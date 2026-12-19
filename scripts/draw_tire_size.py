@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the tire-size figure of the driving test page (20261105n).
+"""Draw the tire-size figure of the road test page (20261105n).
 
 review_media/tire-size-{en,it}.svg: where the tire size is read, twice. Above,
 the marking on the tire's sidewall with each part named. Below, a schematic of
