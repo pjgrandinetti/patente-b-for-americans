@@ -15,7 +15,7 @@
  *     not just for images already viewed.
  */
 
-const CACHE_VERSION = 'patente-netfirst-20261105j';
+const CACHE_VERSION = 'patente-netfirst-20261105k';
 const BASE          = '';
 
 // Small app shell — versioned cache, network-first so code/UI updates apply at once.

@@ -7314,21 +7314,16 @@ to areas open to the public, and the two Reference rows whose only source was
       (`data-dp="text"`, `_dp.text`) and "Show the answer". The first
       reveals that row's text alone; the answer stays hidden until asked
       for. Situation cards show their text as before.
-    - **The examiner speaks in a man's voice (20261105j, maintainer,
-      2026-12-19: nearly all examiners are men).** `speakItalian(text,
-      {male: true})` uses `_itMaleVoice` when the device has one, and the
-      ordinary Italian voice otherwise. The speech API does not report a
-      voice's gender, so `IT_MALE_VOICES` lists Italian male voices by
-      name, in order of preference: Apple's Luca, Rocko, Reed, Eddy and
-      Grandpa, then Microsoft's Cosimo, Diego, Giuseppe and six more. The
-      names are from memory of each platform's voice lists and were not
-      checked on a device; Android's Google voice is not in the list, its
-      voices carrying no usable name. The male voice is asked for on the
-      🔊 of what the examiner says in the drill and on every line of the
-      page's "Directions the examiner gives". The learner's own answer
-      ("Say:") and the theory's 🔊 keep the ordinary voice. With an Italian
-      voice but no male one, the practice panel says so and names Luca and
-      where to add it (`dp.noMale`).
+    - **A male voice for the examiner was built and REMOVED the same day
+      (20261105j, reverted in 20261105k).** The maintainer asked for it
+      because nearly all examiners are men, then set the condition: it must
+      not depend on the platform, or it is skipped. It did depend on it.
+      Speech comes from the device's own voices, the browser does not
+      report a voice's gender, and the build picked male voices by name
+      (Luca, Rocko and others on Apple, Cosimo and others on Microsoft,
+      nothing on Android). The only platform-independent route is recorded
+      audio shipped with the app, which was not asked for. Do not bring the
+      name list back.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
@@ -7354,7 +7349,7 @@ to areas open to the public, and the two Reference rows whose only source was
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 54 checks in each face.
+  `scripts/check_drive_practice.js`, 50 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

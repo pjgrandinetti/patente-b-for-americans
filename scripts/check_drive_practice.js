@@ -138,21 +138,6 @@ setTimeout(()=>{
     P().querySelector('[data-dp=show]').click();
     ok(!!scr().querySelector('.dp-answer .dp-sit'),'a situation card says that the examiner says nothing there');
     P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
-  // The examiner's voice (20261105j): a man's voice where the device has an Italian one.
-  { const V=(name,lang,local=true)=>({name,lang,localService:local});
-    const set=vs=>{ w.speechSynthesis.getVoices=()=>vs; w.pickItalianVoice(); w.eval('_dpVer++'); w.renderDashboard(); };
-    set([V('Samantha','en-US'),V('Alice','it-IT'),V('Luca','it-IT'),V('Reed (Italiano (Italia))','it-IT')]);
-    ok(w.eval('_itMaleVoice.name')==='Luca' && w.eval('_itVoice.name')==='Alice' && !panel().querySelector('.dp-voice'),'with Luca installed the examiner speaks with Luca, and the ordinary voice is unchanged');
-    set([V('Alice','it-IT'),V('Microsoft Cosimo - Italian (Italy)','it-IT'),V('Lucas','en-US')]);
-    ok(w.eval('_itMaleVoice.name').startsWith('Microsoft Cosimo'),'a Microsoft male voice is found by name, and an English voice with a similar name is not taken');
-    set([V('Alice','it-IT'),V('Federica','it-IT')]);
-    ok(w.eval('_itMaleVoice')===null && !!panel().querySelector('.dp-voice'),'with no male Italian voice the lines use the ordinary voice, and the panel says how to add one');
-    const calls=[]; const real=w.speakItalian; w.eval('speakItalian=function(t,o){ window.__sp=[t,o]; }');
-    tile(t0.id).querySelector('[data-dp=begin]').click();
-    scr().querySelector('.dp-speak-q').click();
-    ok(w.__sp && w.__sp[1] && w.__sp[1].male===true,'the 🔊 on what the examiner says asks for the male voice');
-    w.speakItalian=real; P().querySelector('[data-dp=stop]').click();
-    set([]); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   // Sync: card by card, the later choice wins, and both devices' cards are kept.
   const a=cards[0].id, b=cards[1].id, c=cards[2].id;
   w.localStorage.setItem('patente_drive_cards',JSON.stringify({[a]:{m:1,t:100},[b]:{m:1,t:300}}));
