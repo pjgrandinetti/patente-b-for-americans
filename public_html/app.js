@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105g';
+const APP_VERSION     = '20261105h';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -12831,7 +12831,9 @@ function renderDriveScreen() {
   for (const id of _dp.rows) {
     const card = DRIVE_CARDS.find(c => c.id === id);
     const done = driveCardMastered(id, st), shown = !done && !!_dp.shown[id], kept = !done && !!_dp.kept[id];
-    const hide = driveHideText() && !shown && !done;
+    // Audio only hides what the examiner SAYS. A situation card names
+    // something nobody says, so its text always shows (20261105h).
+    const hide = driveHideText() && !shown && !done && !card.sit;
     h += `<div class="dp-item${done ? ' is-mastered' : ''}${kept ? ' is-kept' : ''}" data-card="${e(id)}">` +
       `<div class="dp-item-head">` +
       (card.img ? `<img class="dp-img" src="${e(card.img)}" alt="">` : '') +

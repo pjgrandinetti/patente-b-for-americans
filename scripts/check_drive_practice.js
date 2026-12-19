@@ -119,6 +119,12 @@ setTimeout(()=>{
   P().querySelector('[data-dp=stop]').click();
   w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"0")}catch(e){}'); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
   // A situation card says that nothing is spoken.
+  { w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"1")}catch(e){}'); w.eval('_dpVer++');
+    const tj=topics.find(x=>x.id==='t-off'); tile(tj.id).querySelector('[data-dp=begin]').click();
+    const sitId=tj.cards.find(id=>cards.find(c=>c.id===id).sit), saidId=tj.cards.find(id=>!cards.find(c=>c.id===id).sit);
+    const it2=id=>scr().querySelector('.dp-item[data-card="'+id+'"]');
+    ok(!!it2(sitId).querySelector('.dp-q-it') && !it2(sitId).querySelector('.dp-audio-only') && !it2(saidId).querySelector('.dp-q-it') && !!it2(saidId).querySelector('.dp-audio-only'),'with audio only, a situation card keeps its text and a spoken card hides it (20261105h)');
+    P().querySelector('[data-dp=stop]').click(); w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"0")}catch(e){}'); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   { const ts=topics.find(x=>x.id==='t-curve'); tile(ts.id).querySelector('[data-dp=begin]').click();
     P().querySelector('[data-dp=show]').click();
     ok(!!scr().querySelector('.dp-answer .dp-sit'),'a situation card says that the examiner says nothing there');

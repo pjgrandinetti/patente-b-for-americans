@@ -7301,6 +7301,12 @@ to areas open to the public, and the two Reference rows whose only source was
       stays in the markup, since the reviewer flags name a passage by its
       section. Where the two differ (Stops and the hill start over
       "Stopping at a given point"), both show.
+    - **Audio only hides the spoken cards alone (20261105h, maintainer's
+      yes).** The option is kept for an Italian browser too, since the
+      directions arrive by ear in the car. A situation card (`sit`) names
+      something nobody says, so its text always shows. The label on a
+      hidden row is "Audio only", with no instruction to tap the 🔊
+      (20261105g, maintainer: it is obvious).
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
@@ -7326,7 +7332,7 @@ to areas open to the public, and the two Reference rows whose only source was
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 46 checks in each face.
+  `scripts/check_drive_practice.js`, 47 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 
