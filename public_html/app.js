@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106o';
+const APP_VERSION     = '20261106p';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -12258,7 +12258,7 @@ const DRIVE_CARDS = [
     aEn: 'License, registration document and insurance.',
     know: [['At the test itself you carry the foglio rosa in place of the license.', 'All\u2019esame porti il foglio rosa al posto della patente.']],
     fail: [] },
-  { id: 'p1-spia-freni', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['brakes', 'freni'], sec: 'part1', img: 'domandeb_images/4591.jpeg',
+  { id: 'p1-spia-freni', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['brakes', 'freni'], sec: 'part1', img: 'domandeb_images/4591.jpeg', imgQ: true,
     a: 'È la spia dei freni. C\u2019è un guasto ai freni.', aEn: 'It is the brake light. There is a fault in the brakes.',
     know: [
       ['It is red.', 'È rossa.'],
@@ -12266,14 +12266,14 @@ const DRIVE_CARDS = [
       ['Have the brakes checked without delay.', 'Fai controllare i freni senza ritardo.'],
     ],
     fail: [['Saying that you would go on driving as usual.', 'Dire che continueresti a guidare come sempre.']] },
-  { id: 'p1-spia-olio', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['oil', 'olio'], sec: 'part1', img: 'domandeb_images/4590.jpeg',
+  { id: 'p1-spia-olio', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['oil', 'olio'], sec: 'part1', img: 'domandeb_images/4590.jpeg', imgQ: true,
     a: 'È la spia dell\u2019olio. La pressione è bassa.', aEn: 'It is the oil light. The pressure is low.',
     know: [
       ['It is red.', 'È rossa.'],
       ['Stop the engine at once, to avoid serious damage.', 'Spegni subito il motore, per evitare gravi danni.'],
     ],
     fail: [['Saying that you would drive on to a garage.', 'Dire che proseguiresti fino a un\u2019officina.']] },
-  { id: 'p1-spia-temp', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['temperature', 'temperatura'], sec: 'part1', img: 'domandeb_images/4588.jpeg',
+  { id: 'p1-spia-temp', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['temperature', 'temperatura'], sec: 'part1', img: 'domandeb_images/4588.jpeg', imgQ: true,
     a: 'È la spia della temperatura. Il motore è troppo caldo.', aEn: 'It is the temperature light. The engine is too hot.',
     know: [
       ['It is red.', 'È rossa.'],
@@ -12281,7 +12281,7 @@ const DRIVE_CARDS = [
       ['Stop as soon as you safely can and let the engine cool. Do not open the coolant tank while it is hot.', 'Fermati appena puoi farlo in sicurezza e lascia raffreddare il motore. Non aprire la vaschetta finché è caldo.'],
     ],
     fail: [] },
-  { id: 'p1-spia-batt', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['battery', 'batteria'], sec: 'part1', img: 'domandeb_images/4589.jpeg',
+  { id: 'p1-spia-batt', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['battery', 'batteria'], sec: 'part1', img: 'domandeb_images/4589.jpeg', imgQ: true,
     a: 'È la spia della batteria. La batteria non si carica.', aEn: 'It is the battery light. The battery is not charging.',
     know: [
       ['The alternator is the part that charges the battery.', 'È l\u2019alternatore a ricaricare la batteria.'],
@@ -12289,7 +12289,7 @@ const DRIVE_CARDS = [
       ['The battery will run down, so have the car checked soon.', 'La batteria si scaricherà, quindi fai controllare presto l\u2019auto.'],
     ],
     fail: [] },
-  { id: 'p1-spia-cinture', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['seat belts', 'cinture'], sec: 'part1', img: 'domandeb_images/4592.jpeg',
+  { id: 'p1-spia-cinture', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['seat belts', 'cinture'], sec: 'part1', img: 'domandeb_images/4592.jpeg', imgQ: true,
     a: 'È la spia delle cinture. Qualcuno non ha la cintura.', aEn: 'It is the seat belt light. Someone has no belt on.',
     know: [
       ['It is red, and a sound usually goes with it.', 'È rossa, e di solito è accompagnata da un segnale acustico.'],
@@ -13064,7 +13064,10 @@ function renderDriveScreen() {
     const hide = !shown && !done && !card.sit && !(_dp.text && _dp.text[id]);
     h += `<div class="dp-item${done ? ' is-mastered' : ''}${kept ? ' is-kept' : ''}" data-card="${e(id)}">` +
       `<div class="dp-item-head">` +
-      (card.img ? `<img class="dp-img" src="${e(card.img)}" alt="">` : '') +
+      // A picture that would give the answer away waits for the text or
+      // the answer (20261106p, maintainer); one the question is ABOUT, a
+      // warning light the examiner points at (imgQ), shows from the start.
+      (card.img && (!hide || card.imgQ) ? `<img class="dp-img" src="${e(card.img)}" alt="">` : '') +
       `<p class="dp-q">${speak(card.q, 'dp-speak-q')} ` +
       (hide ? `<span class="dp-audio-only">${e(t('dp.audioOnly'))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>` +
       (done ? `<span class="dp-chip dp-chip-done">✓ ${e(t('dp.mastered'))}</span> <button type="button" class="link-btn" data-dp="undo" data-card="${e(id)}">${e(t('dp.undo'))}</button>`

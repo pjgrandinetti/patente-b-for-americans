@@ -135,6 +135,15 @@ setTimeout(()=>{
     allBtn().click();
     ok(!scr().querySelector('.dp-answer') && items().filter(i=>!isSit(i)).every(i=>i.querySelector('.dp-audio-only')),'a second tap closes them, and the spoken rows are audio only again');
     scr().querySelector('#drive-exit').click(); }
+  // A picture that gives the answer away waits; one the question is about shows.
+  { tile('t-lights').querySelector('[data-dp=begin]').click();
+    const lit=item('p1-anabb');
+    ok(lit && !lit.querySelector('.dp-img') && cards.filter(c=>c.img && !c.sit && !c.imgQ).length===5,'a command card hides its picture while it is audio only');
+    lit.querySelector('[data-dp=text]').click();
+    ok(!!item('p1-anabb').querySelector('.dp-img') && !item('p1-abb').querySelector('.dp-img'),'Show Text brings that card\'s picture back, and only that card\'s');
+    scr().querySelector('#drive-exit').click(); tile('t-warn').querySelector('[data-dp=begin]').click();
+    ok(cards.filter(c=>c.imgQ).length===5 && cards.filter(c=>c.imgQ).every(c=>/questa spia/.test(c.q)) && items().filter(i=>cards.find(c=>c.id===i.dataset.card).imgQ).every(i=>i.querySelector('.dp-img') && i.querySelector('.dp-audio-only')),'a warning light the question points at shows its picture from the start');
+    scr().querySelector('#drive-exit').click(); }
   // An open answer shows its row's Italian.
   tile(t0.id).querySelector('[data-dp=begin]').click();
   P().querySelector('[data-dp=show]').click();

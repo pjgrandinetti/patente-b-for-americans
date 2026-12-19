@@ -7544,6 +7544,15 @@ to areas open to the public, and the two Reference rows whose only source was
       which closes them and puts the spoken rows back to audio only. It
       reads nothing aloud and records nothing; Mastered and Keep practicing
       work on each open row as before.
+    - **A spoken card's picture waits for its text (20261106p,
+      maintainer).** With the text hidden, the symbol beside "Audio only"
+      gave the answer away (the low beams, high beams and their indicator
+      are near-identical drawings). The picture now shows only once the
+      row's text or answer is shown. The exception is `imgQ: true`, on the
+      five cards that ask "Che cosa indica questa spia?", where the picture
+      is what the examiner points at and so is the question itself. A new
+      card with a picture takes `imgQ` only when its question cannot be
+      understood without the picture.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
