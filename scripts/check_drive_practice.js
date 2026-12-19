@@ -87,7 +87,7 @@ setTimeout(()=>{
     scr().querySelector('.dp-notes').click();
     const ov=$('review-overlay'), rb=$('review-body');
     const h=rb.querySelector('h3, h4');
-    ok(ov && !ov.classList.contains('hidden') && h && h.textContent.trim().startsWith(secs[t0.sec][IT?'it':'en']) && rb.querySelectorAll('h3, h4').length===1 && rb.querySelectorAll('li').length===5 && (IT ? !rb.querySelector('.rb-it') : rb.querySelectorAll('.rb-it').length===5) && onDrive(),'Concepts opens the topic\'s own page over the drill: its one section, with '+(IT?'no pills':'an IT pill on each line'));
+    ok(ov && !ov.classList.contains('hidden') && $('review-title').textContent===t0[IT?'it':'en'] && h && h.classList.contains('hidden') && rb.querySelectorAll('h3, h4').length===1 && rb.querySelectorAll('li').length===5 && (IT ? !rb.querySelector('.rb-it') : rb.querySelectorAll('.rb-it').length===5) && onDrive(),'Concepts opens the topic\'s own page over the drill, titled with the topic (20261105f) and without a repeated heading: its one section, with '+(IT?'no pills':'an IT pill on each line'));
     $('review-close-float').click(); }
   // Next: the next topic with a card left; a mastered topic is skipped; the round returns.
   w.setDriveCardMastered(topics[1].cards,true);

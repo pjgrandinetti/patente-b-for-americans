@@ -7293,6 +7293,14 @@ to areas open to the public, and the two Reference rows whose only source was
       sections restate theory rules as what the examiner watches, which
       the sheet lists; the ban on theory rules stands for the American
       section alone, and the check now tests that section only.
+    - **A topic's notes are titled with the topic (20261105f, maintainer's
+      screenshot: the overlay read "The driving test" over the seat and
+      mirror checks).** `renderReviewBody` takes the title from the topic,
+      in the language shown, and hides the section's own heading when it
+      says the same thing, so the name is not printed twice. The heading
+      stays in the markup, since the reviewer flags name a passage by its
+      section. Where the two differ (Stops and the hill start over
+      "Stopping at a given point"), both show.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out

@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105e';
+const APP_VERSION     = '20261105f';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -3273,7 +3273,10 @@ function renderReviewBody() {
   // The title follows the toggle too, not just the body.
   const titleEl = document.getElementById('review-title');
   if (titleEl && (reviewTopic === KEY_POINTS || isDrivePage(reviewTopic))) {
-    titleEl.textContent = t(reviewTopic === KEY_POINTS ? 'keypoints.title' : 'drivetest.title');
+    // A topic's notes page is titled with the topic (20261105f, maintainer:
+    // "The driving test" is not the content of the overlay).
+    const dtp = reviewTopic !== KEY_POINTS && reviewTopic !== DRIVING_TEST ? driveTopic(reviewTopic.slice(DRIVE_NOTES_PREFIX.length)) : null;
+    titleEl.textContent = dtp ? dtp[reviewLang === 'it' ? 'it' : 'en'] : t(reviewTopic === KEY_POINTS ? 'keypoints.title' : 'drivetest.title');
     titleEl.title = '';
   } else if (titleEl) {
     const s = TOPIC_SHORT[reviewTopic];
@@ -3311,6 +3314,14 @@ function renderReviewBody() {
     });
   }
   if (isDrivePage(reviewTopic)) { addDriveTestSpeak(reviewBody); addDriveTestFlags(reviewBody); }
+  // The section's own heading would repeat the title just above it, so it
+  // is hidden when it says the same thing. It stays in the markup, since
+  // the reviewer flags name a passage by its section.
+  if (reviewTopic !== DRIVING_TEST && isDrivePage(reviewTopic)) {
+    const h = reviewBody.querySelector('h3, h4'), tt = (titleEl ? titleEl.textContent : '').trim().toLowerCase();
+    const norm = x => x.trim().toLowerCase().replace(/^(the|il|lo|la|le|i|gli|l')\s*/, '');
+    if (h && tt && norm(h.textContent).startsWith(norm(tt))) h.classList.add('hidden');
+  }
   // The standing line (shown only when opened from a card) follows the toggle.
   const noteTxt = document.querySelector('#review-note .review-note-text');
   if (noteTxt) noteTxt.textContent = t(reviewLang === 'it' ? 'review.noteIt' : 'review.noteEn');
