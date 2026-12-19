@@ -7665,6 +7665,18 @@ to areas open to the public, and the two Reference rows whose only source was
       Il motore è troppo caldo.* (twelve words), with a line saying it is
       neither the level nor the oil. The notes bullet and the page's
       spoken answer follow in both halves.
+    - **Part 1 is not an extension of the theory exam (20261107b,
+      maintainer's question: can the examiner fail you on theory already
+      passed?).** Circular 28819, I fase, read in the text: "Si sottolinea
+      che detta fase non rappresenta né un'integrazione, né un'estensione
+      dell'esame di teoria." The Three parts paragraph of "How the test
+      works" now says so in both halves, and that an examiner may still
+      ask questions aloud, so the question cards stay. The same section of
+      the circular says the outcome must be adequately reasoned (L.
+      241/1990 art. 3), above all when the candidate is not passed, and
+      para. 8 gives the appeals (a ricorso gerarchico within thirty days,
+      no lawyer needed). Neither is on the page; not re-checked against
+      later amendments.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
