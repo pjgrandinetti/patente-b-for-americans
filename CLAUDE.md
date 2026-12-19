@@ -7443,20 +7443,21 @@ to areas open to the public, and the two Reference rows whose only source was
       its fixed place in `DRIVE_TOPICS` and `DRIVE_ABOUT`, so a tile keeps
       its color. `.topic-card` already mixes the tint into its background
       and border in both themes.
-    - **The examiner's sheet, line by line (20261106e, maintainer).** A
-      translated PDF was considered and refused: the topics already are the
-      translation, a form in English would look official, and page 2 is the
-      trailer license. Instead an English-only section closes
-      `DRIVING_TEST_MD.en`, "## The examiner's sheet, line by line"
-      (`DRIVE_SHEET_HEAD`), the third part of "For American drivers" after
-      the points and the directions: the 53 lines of the sheet's first
-      page, each in the Ministry's Italian and then in this app's English,
-      under the three parts, with no audio. Each group names its practice
-      topic as a link, `[Tires](drive:t-tires)`, a new link form of the
-      notes renderer (`a.dt-topic`): a tap closes the notes and opens that
-      topic's practice (`openDriveDeck`). The link text must be the topic's
-      own English name; the check fails otherwise. A change to a topic's
-      name or to the sheet's wording is an edit there too.
+    - **The sheet in English is a PDF (20261106f, maintainer: "I don't
+      like the translation addition. I think a simple pdf with English is
+      better").** A line-by-line section inside "For American drivers",
+      Italian then English with links to the practice topics, shipped as
+      20261106e and was reverted whole, with its `drive:` link form. In its
+      place `public_html/files/road-test-sheet-english.pdf`, two pages,
+      written by `scripts/build_sheet_en.py` (edit the text there and
+      rerun; it prints an HTML page with a Chromium binary, `CHROME=` or
+      the Playwright headless shell). It translates the whole sheet, the
+      trailer part included and marked as not used in an ordinary B test,
+      with YES and NO boxes, and opens with a boxed note: unofficial
+      translation, made by this app, not a Ministry document, and no sheet
+      is handed to the candidate. The English half of Part 1's opening
+      links it beside the Italian original; the Italian half does not. Do
+      not bring the line-by-line section back.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
