@@ -45,6 +45,8 @@ setTimeout(()=>{
   ok(ids.size===cards.length,'every card has its own id: '+cards.length+' cards');
   ok(cards.every(c=>c.q && c.en && ((c.do&&c.do.length)||(c.know&&c.know.length)||c.a) && Array.isArray(c.fail) && [...(c.do||[]),...(c.know||[]),...c.fail].every(r=>r.length===2 && r[0] && r[1]) && (!c.a || c.aEn)),'every card has its Italian, its meaning, its steps or its answer, and both languages on every line');
   ok(cards.every(c=>!/\bone candidate\b|\bun candidato\b/i.test(JSON.stringify(c))),'no card tells an anecdote');
+  { const long=cards.filter(c=>c.a && c.a.split(/\s+/).length>12).map(c=>c.id);
+    ok(!long.length,'every answer the learner says is short, twelve words at most (20261105m)'+(long.length?': '+long.join(', '):'')); }
   const secs=w.eval('DP_SEC'); const body=box.querySelector('.drive-body');
   const heads=[...body.querySelectorAll('h3, h4')].map(h=>h.textContent.trim());
   { const imgs=cards.filter(c=>c.img);

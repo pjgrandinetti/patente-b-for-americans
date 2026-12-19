@@ -7330,6 +7330,17 @@ to areas open to the public, and the two Reference rows whose only source was
       `dp.hide` are gone, so every mention of them above is history. The
       first button reads "Show Text" (his wording; it read "Show the
       Italian"), Italian "Mostra il testo".
+    - **The learner's Italian answers are SHORT and SIMPLE (20261105m,
+      maintainer: important for the American learners above all, and for
+      the native ones too).** Every `a` on a card is at most twelve words
+      by whitespace, in plain words a B1 speaker can say under pressure:
+      "Il soccorso stradale.", "È la spia dell'olio. La pressione è bassa.",
+      "Premo il pedale. Deve essere duro subito." Twenty-four answers were
+      shortened, and a fact an answer lost moved into the card's "What to
+      know" (the dipstick's steps, the SOS column, the alternator). The
+      page's "Questions asked aloud" carries the same short answers. The
+      check fails on an answer over twelve words. Write a new answer as the
+      shortest correct thing to say, and put the rest under What to know.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
@@ -7355,7 +7366,7 @@ to areas open to the public, and the two Reference rows whose only source was
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 49 checks in each face.
+  `scripts/check_drive_practice.js`, 50 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 
