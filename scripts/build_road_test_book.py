@@ -185,9 +185,8 @@ def figure_line(line, figs):
     pics = IMG.findall(line)
     if len(pics) == 1 and pics[0][0] != 'small':
         _, cap, src = pics[0]
-        return ('\\begin{center}\\begin{minipage}{0.56\\linewidth}\\centering\n'
-                f'\\includegraphics[width=\\linewidth]{{{figs.path(src)}}}\\par\\vspace{{3pt}}\n'
-                f'{{\\footnotesize\\itshape {inline(cap)}\\par}}\n\\end{{minipage}}\\end{{center}}\n')
+        return ('BIGFIG', f'\\includegraphics[width=\\linewidth]{{{figs.path(src)}}}\\par\\vspace{{3pt}}\n'
+                          f'{{\\footnotesize\\itshape {inline(cap)}\\par}}\n')
     cells = ' \\quad '.join(
         f'\\mbox{{\\raisebox{{-0.3\\height}}{{\\includegraphics[height=1.9em]{{{figs.path(src)}}}}}\\,{{\\footnotesize {inline(cap)}}}}}'
         for _, cap, src in pics)
@@ -198,6 +197,10 @@ def render(md, figs):
     """The notes' Markdown subset: paragraphs, bullets, numbered points,
     a continuation paragraph inside a bullet, and figure lines."""
     out, para, lst, kind = [], [], [], None
+    held = []    # a figure waiting for the list it illustrates
+
+    def alone(fig):
+        return '\\begin{center}\\begin{minipage}{0.5\\linewidth}\\centering\n' + fig + '\\end{minipage}\\end{center}\n'
 
     def flush_para():
         if para:
@@ -208,7 +211,12 @@ def render(md, figs):
         nonlocal kind
         if lst:
             env = 'itemize' if kind == 'ul' else 'enumerate'
-            out.append(f'\\begin{{{env}}}\n' + ''.join(f'\\item {x}\n' for x in lst) + f'\\end{{{env}}}\n\n')
+            body = f'\\begin{{{env}}}\n' + ''.join(f'\\item {x}\n' for x in lst) + f'\\end{{{env}}}\n'
+            if held:   # the figure on the left, its list on the right
+                out.append('\\par\\medskip\\noindent\\begin{minipage}[c]{0.43\\linewidth}\\centering\n' + held.pop() +
+                           '\\end{minipage}\\hfill\\begin{minipage}[c]{0.54\\linewidth}\\raggedright\n' + body + '\\end{minipage}\\par\\medskip\n\n')
+            else:
+                out.append(body + '\n')
             lst.clear()
         kind = None
 
@@ -219,7 +227,13 @@ def render(md, figs):
             continue
         if line.startswith('!['):
             flush_para(); flush_list()
-            out.append(figure_line(line, figs))
+            f = figure_line(line, figs)
+            if isinstance(f, tuple):
+                if held:
+                    out.append(alone(held.pop()))
+                held.append(f[1])
+            else:
+                out.append(f)
             continue
         m = re.match(r'^(-|\d+\.) (.*)$', line)
         if m:
@@ -234,8 +248,12 @@ def render(md, figs):
             lst[-1] += '\\par ' + inline(line.strip())
             continue
         flush_list()
+        if held:
+            out.append(alone(held.pop()))
         para.append(line.strip())
     flush_para(); flush_list()
+    if held:
+        out.append(alone(held.pop()))
     return ''.join(out)
 
 
