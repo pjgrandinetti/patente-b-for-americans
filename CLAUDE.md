@@ -7499,6 +7499,19 @@ to areas open to the public, and the two Reference rows whose only source was
       4591 before its warning-light bullet; Lights has high beams, low
       beams, turn signals and hazard lights (4579 to 4582) before the
       indicator-lights bullet. 182 pills.
+    - **Pedestrians (20261106l, from an instructor's advice: be
+      constantly aware of pedestrians, approach every crossing carefully,
+      and stop when one looks likely to cross).** Read against Code
+      art. 191 in `sources/285_1992.pdf` that day: c. 1, yield, "rallentando
+      gradualmente e fermandosi", to pedestrians on a crossing "o si trovano
+      nelle loro immediate prossimità", and the same when turning into a
+      road with a crossing at its entrance; c. 2, with no crossing, let a
+      pedestrian who has started reach the other side. The one bullet in
+      the crossings notes became six in both halves, and the card
+      `sit-pedoni` gained a step and two facts. "Stop also for a pedestrian
+      who looks about to cross. Do not wait until you are sure" is the
+      instructor's practice, which the Code's "immediate vicinity"
+      supports.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

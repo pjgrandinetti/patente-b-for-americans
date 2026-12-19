@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106k';
+const APP_VERSION     = '20261106l';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -2085,7 +2085,12 @@ candidates most often go wrong.
 
 ### Crossings, stops, hills and tunnels
 
-- At a pedestrian crossing, slow down and yield to pedestrians who are crossing or are about to cross. Never pass a vehicle that has stopped for them.
+- Watch for pedestrians all the time, and approach every pedestrian crossing slowly enough to stop. Look at both sidewalks for anyone near it.
+- Yield to a pedestrian who is on the crossing or close to it (Code art. 191). Slow down gradually and stop before the crossing.
+- Stop also for a pedestrian who looks about to cross. Do not wait until you are sure.
+- When you turn into another road, yield to the pedestrians on the crossing at its entrance.
+- Never pass a vehicle that has stopped for pedestrians.
+- Where there is no crossing, let a pedestrian who has started to cross reach the other side.
 - At a railroad crossing, stop when the red lights flash or the barriers start to come down. Start to cross only when you can clear the tracks.
 - At a bus stop, watch for people crossing and for a bus pulling out.
 - When a tram is stopped in the middle of the road with no safety island, stop and let the passengers get on and off.
@@ -2535,7 +2540,12 @@ che i candidati sbagliano più spesso.
 
 ### Attraversamenti, fermate, pendenze e gallerie
 
-- A un attraversamento pedonale, rallenta e dai la precedenza ai pedoni che attraversano o che stanno per attraversare. Non sorpassare mai un veicolo che si è fermato per loro.
+- Fai sempre attenzione ai pedoni, e avvicinati a ogni attraversamento pedonale a una velocità che ti permetta di fermarti. Guarda entrambi i marciapiedi per vedere se c'è qualcuno vicino.
+- Dai la precedenza al pedone che è sull'attraversamento o nelle sue immediate vicinanze (Codice, art. 191). Rallenta gradualmente e fermati prima dell'attraversamento.
+- Fermati anche per un pedone che sembra sul punto di attraversare. Non aspettare di esserne sicuro.
+- Quando svolti in un'altra strada, dai la precedenza ai pedoni sull'attraversamento al suo ingresso.
+- Non sorpassare mai un veicolo che si è fermato per i pedoni.
+- Dove non c'è un attraversamento, lascia che il pedone che ha già iniziato ad attraversare raggiunga l'altro lato.
 - A un passaggio a livello, fermati quando le luci rosse lampeggiano o le barriere cominciano ad abbassarsi. Impegnalo solo se puoi liberare i binari.
 - A una fermata dell'autobus, fai attenzione a chi attraversa e a un autobus che riparte.
 - Quando un tram è fermo al centro della strada senza salvagente, fermati e lascia salire e scendere i passeggeri.
@@ -12177,9 +12187,14 @@ const DRIVE_CARDS = [
     ] },
   { id: 'sit-pedoni', deck: '3', sit: true, q: 'Attraversamento pedonale', en: 'A pedestrian crossing', sec: 'part3',
     do: [
-      ['Slow down as you approach, and look at both sidewalks.', 'Rallenta avvicinandoti, e guarda entrambi i marciapiedi.'],
-      ['Yield to pedestrians who are crossing or are about to cross.', 'Dai la precedenza ai pedoni che attraversano o che stanno per attraversare.'],
-      ['Stop before the crossing, not on it.', 'Fermati prima dell\u2019attraversamento, non sopra.'],
+      ['Approach slowly enough to stop, and look at both sidewalks.', 'Avvicinati a una velocità che ti permetta di fermarti, e guarda entrambi i marciapiedi.'],
+      ['Yield to a pedestrian who is on the crossing or close to it.', 'Dai la precedenza al pedone che è sull\u2019attraversamento o lì vicino.'],
+      ['Stop also for a pedestrian who looks about to cross. Do not wait until you are sure.', 'Fermati anche per un pedone che sembra sul punto di attraversare. Non aspettare di esserne sicuro.'],
+      ['Slow down gradually and stop before the crossing, not on it.', 'Rallenta gradualmente e fermati prima dell\u2019attraversamento, non sopra.'],
+    ],
+    know: [
+      ['When you turn into another road, yield to the pedestrians on the crossing at its entrance.', 'Quando svolti in un\u2019altra strada, dai la precedenza ai pedoni sull\u2019attraversamento al suo ingresso.'],
+      ['Where there is no crossing, let a pedestrian who has started to cross reach the other side.', 'Dove non c\u2019è un attraversamento, lascia che il pedone che ha già iniziato ad attraversare raggiunga l\u2019altro lato.'],
     ],
     fail: [
       ['Failing to yield to a pedestrian. It ends the test at once.', 'Non dare la precedenza a un pedone. Conclude subito l\u2019esame.'],
