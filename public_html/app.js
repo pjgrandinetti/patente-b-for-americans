@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105s';
+const APP_VERSION     = '20261105t';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1958,7 +1958,7 @@ far as the roads near the exam site allow.
 - Bends.
 - Junctions of every kind.
 - Turning left and right, and changing lanes.
-- Joining the autostrada, or a main extra-urban road, by its acceleration lane, and leaving it by its deceleration lane. Where such a road is near enough, the route is meant to include it. On it you may use only the two lanes nearest the right edge, and you must keep to the limits for new drivers, 100 km/h on the autostrada and 90 on a main extra-urban road.
+- Joining the autostrada, or a main extra-urban road, by its acceleration lane, and leaving it by its deceleration lane. The route includes such a road only where one is near the exam site. Where none is, the whole test is driven on town streets. On such a road you may use only the two lanes nearest the right edge, and you must keep to the limits for new drivers, 100 km/h on the autostrada and 90 on a main extra-urban road.
 
   Many learners dread driving on the autostrada. The fear is common, and you should not be ashamed about discussing it with your driving instructor. The lessons are the place to deal with it, with an instructor beside you who has dual controls and has sat beside many frightened learners before. Tell your instructor about it at the first lesson, before you are on the road. A good instructor will start with a short, quiet stretch and build up from there, and will add lessons if you need them. The fear fades with practice. Avoiding the road keeps it alive. Remember that you only need to master the autostrada enough to pass the road test. After that, you are free to avoid it as you prefer.
 
@@ -2007,6 +2007,7 @@ The Ministry's examination sheet lists moving off first among the items of drivi
 
 ### The autostrada
 
+- The route includes the autostrada, or a main extra-urban road, only where one is near the exam site. Ask your instructor whether the routes used at your exam site include one.
 - To join, use the acceleration lane to bring your speed up to that of the traffic.
 - Signal left, look in the left mirror, turn your head, and yield to the vehicles already on the carriageway.
 - Keep to the right. As a new driver your limit is 100 km/h.
@@ -2379,7 +2380,7 @@ seguenti, per quanto lo permettono le strade vicine alla sede d'esame.
 - Le curve.
 - Le intersezioni di ogni tipo.
 - Le svolte a sinistra e a destra, e i cambi di corsia.
-- L'ingresso in autostrada, o su una strada extraurbana principale, dalla corsia di accelerazione, e l'uscita dalla corsia di decelerazione. Dove una strada del genere è abbastanza vicina, il percorso deve comprenderla. Su di essa puoi usare solo le due corsie più vicine al margine destro, e devi rispettare i limiti per i neopatentati, 100 km/h in autostrada e 90 su strada extraurbana principale.
+- L'ingresso in autostrada, o su una strada extraurbana principale, dalla corsia di accelerazione, e l'uscita dalla corsia di decelerazione. Il percorso comprende una strada del genere solo dove ce n'è una vicina alla sede d'esame. Dove non c'è, tutto l'esame si svolge su strade urbane. Su una strada del genere puoi usare solo le due corsie più vicine al margine destro, e devi rispettare i limiti per i neopatentati, 100 km/h in autostrada e 90 su strada extraurbana principale.
 
   Molti allievi hanno paura di guidare in autostrada. È una paura comune, e non devi vergognarti di parlarne con il tuo istruttore. Le guide sono il posto giusto per affrontarla, con accanto un istruttore che ha i doppi comandi e ha già avuto accanto molti allievi spaventati. Parlane con l'istruttore alla prima guida, prima di essere in strada. Un buon istruttore comincia da un tratto breve e tranquillo e aumenta a poco a poco, e aggiunge guide se ti servono. La paura passa con la pratica. Evitare la strada la tiene viva. Ricorda che devi padroneggiare l'autostrada solo quanto basta per superare l'esame di guida. Dopo, sei libero di evitarla come preferisci.
 
@@ -2428,6 +2429,7 @@ La scheda d'esame del Ministero mette la partenza da fermo al primo posto tra le
 
 ### Autostrada
 
+- Il percorso comprende l'autostrada, o una strada extraurbana principale, solo dove ce n'è una vicina alla sede d'esame. Chiedi al tuo istruttore se i percorsi usati nella tua sede d'esame ne comprendono una.
 - Per entrare, usa la corsia di accelerazione per portarti alla velocità del traffico.
 - Metti la freccia a sinistra, guarda nello specchio sinistro, gira la testa, e dai la precedenza ai veicoli già sulla carreggiata.
 - Tieniti a destra. Da neopatentato il tuo limite è 100 km/h.

@@ -7399,6 +7399,15 @@ to areas open to the public, and the two Reference rows whose only source was
       no longer prints "The driving test page below describes ..."
       (`dt.advice` deleted); the link "Read how the test works" under it
       says the same. The day-before line says "the Summary below".
+    - **The autostrada is on the route only where one is near (20261105t,
+      one candidate's account: a road test driven on town streets alone).**
+      Part 3's list said "Where such a road is near enough, the route is
+      meant to include it", which read as an expectation. Circular 28819
+      para. 7.5 says "if possible". Both halves now say the route includes
+      such a road only where one is near the exam site, and that otherwise
+      the whole test is on town streets. The autostrada section opens with
+      the same fact and tells the learner to ask the instructor about the
+      routes at their exam site. 178 pills.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
