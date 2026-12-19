@@ -15,6 +15,8 @@ build/
 # Source PDFs — large binary files, not needed to run the app
 # (questions.json and domandeb_images/ contain all extracted content)
 *.pdf
+# The Ministry's blank road test sheet, a state act the app links (20261106c).
+!public_html/files/*.pdf
 
 # The whole sources/ tree, not just the PDFs in it. README has always said
 # "sources/ (gitignored)", but only *.pdf was, so anything else dropped in there

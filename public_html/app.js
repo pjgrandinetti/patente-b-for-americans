@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106b';
+const APP_VERSION     = '20261106c';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1809,6 +1809,8 @@ The examiner watches you prepare the car the way a careful driver does. The exam
 
 The topics of this part follow the Ministry's examination sheet for category B, attached to circular 18501 of 7 September 2017. The first topic is checked in every test. Of the next six, the examiner picks at least two at random. The last three are questions the examiner may ask aloud.
 
+You can read [the Ministry's examination sheet](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf) (PDF, in Italian). It lists what is checked in each of the three parts. Its use by examiners was suspended, so you will not be given one.
+
 **Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. If the examiner stops you after a start, this check is the first thing to correct.
 
 ### Seat, mirrors, belt and doors
@@ -2235,6 +2237,8 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L'esaminatore può anche fare domande a voce. Preparati a riconoscere ogni spia del cruscotto e a dire che cosa fai quando si accende. Preparati a descrivere ogni controllo dell'elenco qui sotto. Preparati a dire i limiti che valgono per i neopatentati, e che cosa fai se l'auto ha un guasto.
 
 Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la categoria B, allegata alla circolare 18501 del 7 settembre 2017. Il primo argomento si controlla in ogni esame. Dei sei successivi, l'esaminatore ne sceglie almeno due a caso. Gli ultimi tre sono domande che l'esaminatore può fare a voce.
+
+Puoi leggere [la scheda d'esame del Ministero](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf) (PDF). Elenca che cosa si controlla in ognuna delle tre fasi. Il suo uso da parte degli esaminatori è stato sospeso, quindi non te ne verrà consegnata una.
 
 **Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Se l'esaminatore ti ferma dopo una partenza, questo controllo è la prima cosa da correggere.
 

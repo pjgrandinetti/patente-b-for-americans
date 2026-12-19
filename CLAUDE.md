@@ -7427,6 +7427,16 @@ to areas open to the public, and the two Reference rows whose only source was
       anyone was there, and to make every check, the turn of the head
       included, even in an empty parking lot. The Three parts paragraph
       lost "on public streets".
+    - **The Ministry's sheet can be read (20261106c, maintainer).**
+      `public_html/files/scheda-esame-pratico-guida-b.pdf` is the blank
+      *Scheda esame pratico di guida* attached to circular 18501, two
+      pages, a state act outside copyright (L. 633/1941 art. 5), carrying
+      nobody's data. Part 1's opening links it in both halves, by its full
+      https address since the notes render absolute links only, and says
+      its use by examiners was suspended, so the candidate is given none
+      (a road test ends with the foglio rosa handed back and no sheet).
+      The paragraph is in "How the test works" through `driveLead`.
+      `files/` is a new folder to upload. 180 pills.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
