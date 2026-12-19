@@ -7937,6 +7937,13 @@ ove necessario, quello pratico in lingua inglese", and the Senate note says
 "l'esame teorico o pratico". So the bill is meant to reach the road test
 too, "where necessary", with the detail left to the decree. Still a bill in
 committee: nothing in the app changes, and nothing in the app mentions it.
+**The How-to names it since 20261107e** (maintainer: learners are hearing
+that the exam will be in English, and should not wait for it). Both routes'
+theory exam step, English face only, after "never in English": "A bill
+before the Senate, A.S. 1543, would allow the exams in English. It is not
+law. It has been in committee since August 2025, so do not wait for it.",
+linked to the bill's PDF on senato.it. Rewrite or remove it when the bill's
+status changes.
 If it passes, the app's whole premise shifts (an official English bank, the
 How-to's "never in English", the landing page's "the exam in Italian
 only"), so re-check it with the other two.
