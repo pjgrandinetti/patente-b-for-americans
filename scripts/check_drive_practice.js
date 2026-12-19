@@ -39,7 +39,7 @@ setTimeout(()=>{
     ok(!!row().querySelector('.dp-q-it') && !row().querySelector('.dp-answer') && !row().querySelector('[data-dp=text]') && !!row().querySelector('[data-dp=show]') && !scr().querySelectorAll('.dp-item')[1].querySelector('.dp-q-it'),'Show Text reveals that row\'s text alone, with the answer still hidden');
     scr().querySelector('[data-dp=stop]').click();
     w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
-  ok(box.open && !!panel() && panel().nextElementSibling===box.querySelector('.dt-about') && !box.querySelector('.dt-about').open && !!box.querySelector('.dt-about .drive-body') && !onDrive(),'the box stands open on the topics, with the page in a closed disclosure under them (20261105d)');
+  ok(box.tagName==='SECTION' && !panel().closest('details') && !!panel() && panel().nextElementSibling===box.querySelector('.dt-about') && !box.querySelector('.dt-about').open && !!box.querySelector('.dt-about .drive-body') && !onDrive(),'the topics stand on the dashboard outside any disclosure, with the page in a closed one under them (20261105o)');
   // The content itself.
   const ids=new Set(cards.map(c=>c.id));
   ok(ids.size===cards.length,'every card has its own id: '+cards.length+' cards');
@@ -109,7 +109,7 @@ setTimeout(()=>{
   ok(scr().querySelector('#drive-card').dataset.group===t0.id && items().length===t0.cards.length && item(second).classList.contains('is-mastered'),'the round comes back to the first topic, which still shows its mastered card with its mark');
   w.setDriveCardMastered(topics.slice(1).flatMap(x=>x.cards),false);
   P().querySelector('[data-dp=stop]').click();
-  ok(!onDrive() && !$('screen-dashboard').classList.contains('hidden') && box.open && /^1 /.test(tile(t0.id).querySelector('.topic-count').textContent) && /^(Resume|Riprendi)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent) && tile(t0.id).querySelector('.topic-bar').dataset.cardCleared==='1','Exit returns to the main page with the box open: the tile reads 1 mastered and Resume');
+  ok(!onDrive() && !$('screen-dashboard').classList.contains('hidden') && /^1 /.test(tile(t0.id).querySelector('.topic-count').textContent) && /^(Resume|Riprendi)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent) && tile(t0.id).querySelector('.topic-bar').dataset.cardCleared==='1','Exit returns to the main page with the box open: the tile reads 1 mastered and Resume');
   // Mastering everything.
   w.setDriveCardMastered(cards.map(c=>c.id).filter(id=>id!==first.id),true); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
   ok(/^(Review|Rivedi)$/.test(tile(topics[1].id).querySelector('.topic-study-btn').textContent) && tile(topics[1].id).classList.contains('dp-tile-done'),'a mastered topic reads Review');

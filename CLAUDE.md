@@ -7360,6 +7360,15 @@ to areas open to the public, and the two Reference rows whose only source was
       `p1-gomme-misura` names the line under What to know and points to
       the notes; the figure is not on the card's front, where it would
       give the answer. 177 pills.
+    - **The topic tiles are NOT inside a disclosure (20261105o,
+      maintainer: the theory's tiles were not, while the theory was being
+      studied).** `#dash-drivetest-box` is a plain `section.dash-drive`
+      with an `h2.section-title` ("The driving test"), the practice panel
+      and, under it, the page in its own closed disclosure
+      (`details.rules-note.dt-about`, "The test, explained", open state in
+      `_driveAboutOpen`). `_driveOpen` is gone. `openDriveTestBox`, the
+      link from the pass box, opens that disclosure. Read "the driving
+      test box stands open" above as this section.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out

@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105n';
+const APP_VERSION     = '20261105o';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -5530,7 +5530,7 @@ function paintTopicHeading() {
 // DRIVING_TEST_MD; the tiles follow its "## " headings, in the reader's
 // language, the English pairing with the Italian by position (the English
 // closes with a section the Italian does not have).
-let _driveOpen = true;    // open on the topic grid (20261105d)
+let _driveAboutOpen = false;   // "The test, explained", closed at first, kept for the session
 function paintDriveTestBox() {
   const ref = document.getElementById('dash-topics-box');
   let box = document.getElementById('dash-drivetest-box');
@@ -5544,20 +5544,25 @@ function paintDriveTestBox() {
     return;
   }
   if (!box) {
-    box = document.createElement('details');
+    // A plain section, not a disclosure (20261105o, maintainer): the practice
+    // tiles stand on the dashboard as the theory tiles did while the theory
+    // was being studied. Only the page itself folds.
+    box = document.createElement('section');
     box.id = 'dash-drivetest-box';
-    box.className = 'rules-note dash-topics-box';
-    box.appendChild(document.createElement('summary'));
+    box.className = 'dash-drive';
+    const head = document.createElement('h2');
+    head.className = 'section-title dash-drive-head';
+    box.appendChild(head);
     const body = document.createElement('div');
     body.className = 'rules-body review-body drive-body';
     // The page sits in a closed disclosure of its own under the topic grid
     // (20261105d), so the box can stand open on the topics.
     const about = document.createElement('details');
-    about.className = 'dt-about';
+    about.className = 'rules-note dt-about';
     about.appendChild(document.createElement('summary'));
     about.appendChild(body);
     box.appendChild(about);
-    box.addEventListener('toggle', () => { _driveOpen = box.open; });
+    about.addEventListener('toggle', () => { _driveAboutOpen = about.open; });
     // The page's own controls, as the overlay binds them on #review-body.
     body.addEventListener('click', e => {
       const sp = e.target.closest('.dt-speak');
@@ -5586,9 +5591,9 @@ function paintDriveTestBox() {
       anchor.parentNode.insertBefore(el, anchor);
     });
   } else if (box.nextElementSibling !== ref) ref.parentNode.insertBefore(box, ref);
-  box.querySelector('summary').textContent = t('drivetest.title');
+  box.querySelector('.dash-drive-head').textContent = t('drivetest.title');
   box.querySelector('.dt-about > summary').textContent = t('dp.about');
-  box.open = _driveOpen;
+  box.querySelector('.dt-about').open = _driveAboutOpen;
   paintDrivePractice(box);
   // The page itself, inline, as the How-to and "How to use this app" are
   // (20261102t, maintainer: the other dashboard boxes show their text, and
@@ -9109,9 +9114,9 @@ function driveHtml() {
     `<p>${btn('dtchange', 'drive.change', 'link-btn')}</p>`);
 }
 function openDriveTestBox() {
-  const d = document.getElementById('dash-drivetest-box');
+  const d = document.querySelector('#dash-drivetest-box .dt-about');
   if (!d) return;
-  d.open = true;
+  d.open = true; _driveAboutOpen = true;
   requestAnimationFrame(() => { try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { } });
 }
 function dayWordsYear(v) {
@@ -12918,7 +12923,7 @@ function leaveDriveScreen() {
   setNavActive('dashboard');
   renderDashboard();
   const box = document.getElementById('dash-drivetest-box');
-  if (box) { box.open = true; _driveOpen = true; paintDrivePractice(box); }
+  if (box) paintDrivePractice(box);
   updateResumeButton();
   requestAnimationFrame(() => { try { box && box.scrollIntoView({ block: 'start' }); redrawTopicBars(); } catch { } });
 }

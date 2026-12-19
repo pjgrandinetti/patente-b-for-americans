@@ -43,7 +43,7 @@ setTimeout(()=>{
   ok(/(in 24 days|tra 24 giorni)/.test(D().textContent) && !D().querySelector('input'),'the countdown: '+D().querySelector('strong').textContent);
   ok(!D().querySelector('.exam-date-wish') && !D().querySelector('[data-ed=dtpass]'),'far from the test: no wish and no outcome buttons');
   D().querySelector('[data-ed=dtpage]').click();
-  ok($('dash-drivetest-box') && $('dash-drivetest-box').open,'the link opens the driving test page on the dashboard');
+  ok($('dash-drivetest-box') && $('dash-drivetest-box').querySelector('.dt-about').open,'the link opens the driving test page on the dashboard');
   ok(typeof w.buildProgressBundle().settings.driveTest==='string','the driving test travels with sync');
   put({d:null,a:[]});
   ok(!!F().querySelector('[data-row=test]') && F().querySelectorAll('p.exam-date-advice').length===2,'removing the date brings them back');
