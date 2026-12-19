@@ -73,7 +73,7 @@ EN_ONLY = [(' and gives every direction in Italian', ' and gives every direction
 # a bullet goes only when every fact in it is in a card of the same topic.
 KEEP_NOTES = {
     't-seat': [],            # every check is a card
-    't-tires': [2],          # where the line sits on the registration document
+    't-tires': [],           # the figure shows the line on the registration document
     't-steer': [],
     't-brakes': [],
     't-fluids': [0],
