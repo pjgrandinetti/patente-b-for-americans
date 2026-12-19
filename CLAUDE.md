@@ -7831,6 +7831,19 @@ to areas open to the public, and the two Reference rows whose only source was
       source. A correction is made in the card or the notes, never in the
       PDF. The earlier `build_road_test_checklist.py` (lists only)
       remains.
+      **Written for an Italian speaker** (maintainer: the American
+      material waits until the guide is confirmed for an Italian student).
+      `SKIP_CARDS` and `SKIP_LINES` leave out the two limited-Italian
+      cards and the card lines about the language; `EN_ONLY` trims the
+      English notes to what the Italian ones say. Empty those lists to
+      put the material back. **Questions for the reviewing instructor**
+      are in `QUESTIONS`, keyed by topic id or by `how`, `q`, `end`, and
+      print as numbered orange boxes with dotted lines to answer on, where
+      each arises (thirteen, on what no written source settles: the
+      examiners' real sentences, the autostrada, the hill start and
+      emergency stop, stalling, the roundabout figures, the theory
+      questions, what is missing). `--clean` leaves them out, for the copy
+      a student reads.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
