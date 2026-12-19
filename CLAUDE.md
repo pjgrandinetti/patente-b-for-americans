@@ -7512,6 +7512,16 @@ to areas open to the public, and the two Reference rows whose only source was
       who looks about to cross. Do not wait until you are sure" is the
       instructor's practice, which the Code's "immediate vicinity"
       supports.
+    - **"When the examiner stops you" has notes of its own (20261106m,
+      maintainer: its Concepts repeated How the test works).** The topic's
+      `sec` was `how`, so its notes were that whole section. A section
+      "## When the examiner stops you" / "## Quando l'esaminatore ti
+      ferma" now stands between What ends the test and the Summary in both
+      halves (`DP_SEC.stopped`): listen to the whole correction, ask for a
+      repeat if you did not understand, a mistake repeated the same way is
+      a second mistake, and after a start the check is the first thing to
+      correct. The English page still ends with the lines to say and to
+      recognize. 191 pills.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

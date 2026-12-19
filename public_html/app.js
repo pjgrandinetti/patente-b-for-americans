@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106l';
+const APP_VERSION     = '20261106m';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -2145,6 +2145,13 @@ following.
 
 Stalling the engine several times can also fail the test. The circular does not list it among these cases.
 
+## When the examiner stops you
+
+- The examiner may stop you after a mistake and tell you what it was. Listen to the whole sentence before you move the car.
+- If you did not understand, say so, and ask the examiner to repeat it. Do not try again until you know what to change.
+- A mistake repeated the same way counts as a second mistake. After a mistake in a maneuver the examiner may let you repeat it, and a second mistake in the same maneuver ends the test.
+- If you are stopped just after moving off, the check before starting is the first thing to correct. Look in the mirrors, then turn your head and look out the side window.
+
 ## Summary
 
 1. The test has three parts: preparing the car, at least two maneuvers with one in reverse, and 25 minutes in traffic. The maneuvers and the driving may run together. A failure in any part ends the test.
@@ -2599,6 +2606,13 @@ subito per uno qualsiasi dei casi seguenti.
 - La guida senza cintura di sicurezza, o l'uso del telefono.
 
 Anche far spegnere il motore più volte può far fallire l'esame. La circolare non lo elenca tra questi casi.
+
+## Quando l'esaminatore ti ferma
+
+- L'esaminatore può fermarti dopo un errore e dirti qual è stato. Ascolta tutta la frase prima di muovere l'auto.
+- Se non hai capito, dillo, e chiedi all'esaminatore di ripetere. Non riprovare finché non sai che cosa cambiare.
+- Un errore ripetuto allo stesso modo conta come secondo errore. Dopo un errore in una manovra l'esaminatore può fartela ripetere, e un secondo errore nella stessa manovra conclude l'esame.
+- Se vieni fermato subito dopo la partenza, il controllo prima di partire è la prima cosa da correggere. Guarda negli specchi, poi gira la testa e guarda dal finestrino laterale.
 
 ## Riepilogo
 
@@ -11802,6 +11816,7 @@ const DP_SEC = {
   out:    { en: 'Stopping and getting out', it: 'Fermarsi e scendere' },
   judges: { en: 'What the examiner judges', it: "Che cosa valuta l'esaminatore" },
   ends:  { en: 'What ends the test at once', it: "Che cosa conclude subito l'esame" },
+  stopped: { en: 'When the examiner stops you', it: "Quando l'esaminatore ti ferma" },
   summary: { en: 'Summary', it: 'Riepilogo' },
 };
 const DP_MOVE_OFF = [
@@ -12831,7 +12846,7 @@ const DRIVE_TOPICS = [
   { id: 't-round', part: '3', sec: 'round', en: 'Roundabouts', it: 'Rotatorie', cards: ['dir-rot1', 'dir-rot2', 'dir-rot3'] },
   { id: 't-special', part: '3', sec: 'special', en: 'Crossings, stops, hills and tunnels', it: 'Attraversamenti, fermate, pendenze e gallerie', cards: ['sit-pedoni', 'sit-pl', 'sit-tram', 'sit-discesa', 'sit-galleria'] },
   { id: 't-out', part: '3', sec: 'out', en: 'Stopping and getting out', it: 'Fermarsi e scendere', cards: ['dir-accosti', 'dir-fermi-qui', 'dir-spenga'] },
-  { id: 't-corr-stop', part: 'x', sec: 'how', enOnly: 'If you do not understand, or the examiner stops you', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
+  { id: 't-corr-stop', part: 'x', sec: 'stopped', enOnly: 'If you do not understand, or the examiner stops you', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
   { id: 't-corr-what', part: 'x', sec: 'judges', en: 'What the examiner corrects', it: 'Che cosa corregge l\u2019esaminatore', cards: ['corr-sinistra', 'corr-testa', 'corr-freccia', 'corr-piano', 'corr-precedenza'] },
 ];
 function driveTopic(id) { return DRIVE_TOPICS.find(x => x.id === id); }
