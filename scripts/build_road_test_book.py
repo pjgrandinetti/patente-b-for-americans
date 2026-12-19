@@ -100,6 +100,15 @@ KEEP_NOTES = {
     # t-corr-what's notes are the areas judged, which no card repeats.
 }
 
+# How many bullets each trimmed topic's notes held when its entry in
+# KEEP_NOTES was last read. The build stops when a count no longer matches.
+NOTES_BULLETS = {
+    't-seat': 5, 't-tires': 5, 't-steer': 2, 't-brakes': 4, 't-fluids': 4, 't-lights': 5, 't-horn': 2,
+    't-rev': 6, 't-turn': 11, 't-park': 5, 't-stop': 3, 't-off': 5, 't-straight': 4, 't-curve': 3,
+    't-junction': 4, 't-turns': 6, 't-aut': 6, 't-pass': 5, 't-round': 10, 't-special': 11, 't-out': 3,
+    't-corr-stop': 5, 't-warn': 6, 't-break': 4, 't-neo': 5,
+}
+
 NODE = r"""
 const fs = require('fs');
 const src = fs.readFileSync(process.argv[1], 'utf8');
@@ -268,6 +277,10 @@ def render(md, figs):
     return ''.join(out)
 
 
+def count_bullets(text):
+    return len(re.findall(r'^(?:-|\d+\.) ', text, flags=re.M))
+
+
 def keep_bullets(text, keep):
     """The notes without the bullets the cards repeat; other lines stay. A row
     of dashboard symbols goes with the bullet after it, since the cards show
@@ -415,7 +428,7 @@ def main():
     secs = sections(md)
     tmp = tempfile.mkdtemp()
     figs = Figures(tmp)
-    body, held, used = [], {}, set()
+    body, held, used, changed = [], {}, set(), []
     for i, (level, head, text) in enumerate(secs):
         if level == 0:
             body.append(render(text, figs))
@@ -425,6 +438,12 @@ def main():
         # term in the English half), so match on how it begins, longest first.
         t = next((by_head[h] for h in sorted(by_head, key=len, reverse=True) if head.startswith(h)), None)
         if t and t['id'] in KEEP_NOTES:
+            # KEEP_NOTES works by position, so a bullet added to or removed from
+            # a topic's notes in the app must stop the build until that topic's
+            # entry has been read again.
+            n = count_bullets(text)
+            if NOTES_BULLETS.get(t['id']) != n:
+                changed.append(f"{t['id']}: {NOTES_BULLETS.get(t['id'])} bullets expected, {n} found")
             text = keep_bullets(text, KEEP_NOTES[t['id']])
         if level == 3 and any(head.startswith(h) for h in extra_heads):
             held[t['id']] = text          # the question topics form their own chapter
@@ -447,6 +466,9 @@ def main():
             nxt = secs[i + 1][0] if i + 1 < len(secs) else 2
             if level == 3 or nxt != 3:
                 body.append(topic_box(t, data, cards, figs)); used.add(t['id'])
+    if changed:
+        sys.exit("The notes of these topics changed in the app. Read each topic's entry in KEEP_NOTES again, "
+                 "then update NOTES_BULLETS:\n  " + '\n  '.join(changed))
     missing = [t['id'] for t in data['topics'] if t['id'] not in used]
     if missing:
         sys.exit('Topics with no place in the guide: ' + ', '.join(missing))

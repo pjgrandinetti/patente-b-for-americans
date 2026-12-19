@@ -7810,6 +7810,14 @@ to areas open to the public, and the two Reference rows whose only source was
       headless Chromium as `build_sheet_en.py` is. The output goes to
       `private/` by default and is not part of the repository or the app.
       Corrections that come back go into `DRIVE_CARDS`.
+    - **The printed guide is kept in step with the app (maintainer,
+      2026-12-19).** After any change to `DRIVING_TEST_MD` or to a road
+      test card, rebuild both editions (`build_road_test_book.py`, then
+      `--en`). The script stops if a trimmed topic's notes gained or lost
+      a bullet (`NOTES_BULLETS`), since `KEEP_NOTES` works by position:
+      read that topic's entry again, then update the count. A reworded
+      bullet does not stop the build, so when a bullet of a trimmed topic
+      is reworded, check that the cards still say what it says.
     - **"How the test works" opens on the mistakes to guard against
       (20261107q, maintainer: the opening should caution about the general
       mistakes that lead to a failed test).** A labelled paragraph and six
