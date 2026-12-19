@@ -7532,6 +7532,11 @@ to areas open to the public, and the two Reference rows whose only source was
       does those unprompted. "Allacci la cintura" left the spoken
       directions, now 52 lines. Before writing a card as a command, ask
       whether the examiner says it or only watches for it.
+      So "Audio only" on a card always means the examiner's own
+      words, a command, a question or a correction (81 cards), and a card
+      whose text shows at once is a situation (21). The check enforces the
+      form: a spoken card's `q` ends with a period or a question mark, a
+      situation's does not.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
