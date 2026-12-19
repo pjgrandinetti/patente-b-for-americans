@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107k';
+const APP_VERSION     = '20261107l';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -12922,6 +12922,7 @@ function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id =
 // names the ones its situation can bring. Nothing outside that list goes
 // here: which other mistakes an examiner forgives is in no source.
 const DRIVE_ENDS = {
+  danger:  ['Any mistake that puts someone in danger, so that the instructor has to use the dual controls or the car\u2019s controls.', 'Qualsiasi errore che mette qualcuno in pericolo, tanto che l\u2019istruttore deve usare i doppi comandi o i comandi dell\u2019auto.'],
   second:  ['The same mistake made a second time, after the examiner has let you repeat.', 'Lo stesso errore commesso una seconda volta, dopo che l\u2019esaminatore ti ha fatto ripetere.'],
   yield:   ['Failing to yield at a junction.', 'La mancata precedenza a un\u2019intersezione.'],
   side:    ['Pulling out of a side road without yielding.', 'L\u2019immissione da una strada laterale senza dare la precedenza.'],
@@ -13226,6 +13227,11 @@ function renderDriveScreen() {
       // "manovra" for any driving behavior, so a start is covered.
       const ek = (DRIVE_ENDS_CARDS[id] || []).slice();
       if ((tp.part === '2' || tp.id === 't-off') && !ek.includes('second')) ek.push('second');
+      // Every maneuver and every situation in traffic can end the test
+      // through danger (20261107l, maintainer: a situation card showed no
+      // red). The circular's first case is general: the instructor acting
+      // on the controls to avert a danger.
+      if (tp.part === '2' || tp.part === '3') ek.push('danger');
       const ends = ek.map(k => DRIVE_ENDS[k]);
       if (ends.length) h += `<p class="dp-row dp-ends-h"><strong>${e(t('dp.ends'))}</strong></p>` + `<div class="dp-ends">` + list(ends, 'ul') + `</div>`;
       h += `</div>`;

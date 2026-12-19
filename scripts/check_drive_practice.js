@@ -152,8 +152,8 @@ setTimeout(()=>{
     ok(Object.keys(EC).length===15 && Object.keys(EC).every(id=>cards.some(c=>c.id===id)) && Object.values(EC).every(ks=>ks.length && ks.every(k=>EN[k] && EN[k].length===2)),'fifteen cards name a case that ends the test at once, each an existing card and a listed case');
     tile('t-junction').querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=all]').click();
     const st=item('sit-stop'), un=items().find(i=>!EC[i.dataset.card]);
-    ok(st && st.querySelector('.dp-ends-h').textContent===(IT?'Conclude subito l\u2019esame':'Ends the test at once') && st.querySelectorAll('.dp-ends li').length===1 && st.querySelector('.dp-fail-h').textContent===(IT?'Errori da evitare':'Mistakes to avoid'),'the label sits inside the answer, after the mistakes to avoid');
-    ok(!un || !un.querySelector('.dp-ends'),'a card outside the list carries no such label');
+    ok(st && st.querySelector('.dp-ends-h').textContent===(IT?'Conclude subito l\u2019esame':'Ends the test at once') && st.querySelectorAll('.dp-ends li').length===2 && st.querySelector('.dp-fail-h').textContent===(IT?'Errori da evitare':'Mistakes to avoid'),'the label sits inside the answer, after the mistakes to avoid');
+    ok(items().every(i=>/(in danger|in pericolo)/.test((i.querySelector('.dp-ends')||{}).textContent||'')) && st.querySelectorAll('.dp-ends li').length===2,'every card of a topic in traffic says that a danger ends the test, after its own case');
     scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click();
     for (const tid of ['t-rev','t-off']) { tile(tid).querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=all]').click();
       ok(items().every(i=>/(a second time|una seconda volta)/.test((i.querySelector('.dp-ends')||{}).textContent||'')),'every card of '+tid+' says that the same mistake made twice ends the test');
@@ -218,6 +218,10 @@ setTimeout(()=>{
     tile('t-lights').querySelector('[data-dp=begin]').click();
     ok(item('p1-anabb').querySelector('.dp-audio-only').textContent===(IT?'Comando a voce':'Audio command') && item('p1-spia-abb').querySelector('.dp-audio-only').textContent===(IT?'Domanda a voce':'Audio question') && item('p1-anabb').querySelector('[data-dp=text]').textContent===(IT?'Mostra il comando':'Show command') && item('p1-spia-abb').querySelector('[data-dp=text]').textContent===(IT?'Mostra la domanda':'Show question'),'a hidden command reads Audio command, and a hidden question Audio question');
     scr().querySelector('#drive-exit').click(); }
+  // Part 1 and the questions carry no red label; they cannot end the test that way.
+  { tile('t-tires').querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=all]').click();
+    ok(!scr().querySelector('.dp-ends'),'a Part 1 check carries no Ends the test label');
+    scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');

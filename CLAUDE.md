@@ -7749,6 +7749,18 @@ to areas open to the public, and the two Reference rows whose only source was
       **The button follows since 20261107k** (maintainer): "Show Text"
       became "Show command", "Show question" or "Show remark" (`dp.showCmd`,
       `dp.showAsk`, `dp.showSay`), by the same function.
+    - **Every maneuver and traffic card shows red (20261107l, maintainer:
+      a situation that can fail the test showed no red).** The circular's
+      list is headed "Si elencano le principali fattispecie", the main
+      cases, so it is not closed, and its first case is general: the
+      instructor acting on the dual controls or the car's controls to
+      avert a danger. `DRIVE_ENDS.danger` states that, and the render adds
+      it to every card of a Part 2 or Part 3 topic, after the card's own
+      cases. This supersedes "a label on every card says nothing" and
+      "the page's closed list" in the two bullets on this label: the
+      maintainer wants each such card to say what ends the test. Part 1
+      checks and the question topics carry none, the seat belt card
+      apart.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
