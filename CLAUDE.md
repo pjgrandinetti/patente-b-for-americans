@@ -7443,6 +7443,20 @@ to areas open to the public, and the two Reference rows whose only source was
       its fixed place in `DRIVE_TOPICS` and `DRIVE_ABOUT`, so a tile keeps
       its color. `.topic-card` already mixes the tint into its background
       and border in both themes.
+    - **The examiner's sheet, line by line (20261106e, maintainer).** A
+      translated PDF was considered and refused: the topics already are the
+      translation, a form in English would look official, and page 2 is the
+      trailer license. Instead an English-only section closes
+      `DRIVING_TEST_MD.en`, "## The examiner's sheet, line by line"
+      (`DRIVE_SHEET_HEAD`), the third part of "For American drivers" after
+      the points and the directions: the 53 lines of the sheet's first
+      page, each in the Ministry's Italian and then in this app's English,
+      under the three parts, with no audio. Each group names its practice
+      topic as a link, `[Tires](drive:t-tires)`, a new link form of the
+      notes renderer (`a.dt-topic`): a tap closes the notes and opens that
+      topic's practice (`openDriveDeck`). The link text must be the topic's
+      own English name; the check fails otherwise. A change to a topic's
+      name or to the sheet's wording is an edit there too.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

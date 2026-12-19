@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106d';
+const APP_VERSION     = '20261106e';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -2134,7 +2134,7 @@ likely to miss.
 - If you have driven only automatics, you have two choices. You can take the lessons and the test in an automatic, if the school has one, and accept a license with code 78, which does not let you drive a manual. Or you can learn the manual gearbox, and then plan on more lessons and more time before the test than the 6 hours required.
 - Newer manual cars may behave differently on a hill from the ones you learned on. Many hold the brakes for about 2 seconds after you lift your foot from the brake pedal, so the car does not roll back while you move your foot. Some also move off as you slowly lift the clutch, with little or no gas. Ask your instructor how the school's car behaves, and start lifting the clutch promptly, since the hold ends after those seconds. The words to know are *frizione* (clutch), *acceleratore* (gas pedal), *freno* (brake), *freno a mano* (parking brake) and *prima marcia* (first gear).
 - In the US you usually take the road test in your own car. Here you take it in the school's car, which you may first drive at your lessons. Ask to take your last lessons in the car you will be tested in, so that its clutch, brakes and size are familiar.
-- The examiner gives directions in Italian. Learn the usual directions before the test, so that a word you miss does not become a wrong turn. They follow below, each with its audio.
+- The examiner gives directions in Italian. Learn the usual directions before the test, so that a word you miss does not become a wrong turn. They follow below, each with its audio. After them comes the Ministry's examination sheet, line by line in Italian and English.
 
 ## Directions the examiner gives
 
@@ -2212,7 +2212,95 @@ An examiner may ask questions like these before you drive. Each question is foll
 - *Parcheggi in linea.* Park parallel to the curb.
 - *Parcheggi a pettine.* Park in a bay at a right angle.
 - *Parcheggi a spina di pesce.* Park in a bay at an angle.
-- *Spenga il motore.* Turn off the engine.`,
+- *Spenga il motore.* Turn off the engine.
+
+## The examiner's sheet, line by line
+
+This is the first page of [the Ministry's examination sheet](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf), with each line in Italian and then in English. The Italian is the Ministry's. The English is this app's translation. The second page covers the trailer license and is left out. Each group names the topic where you can practice it.
+
+### Part 1, checked in every test (*controlli obbligatori*)
+
+Practice topic: [Seat, mirrors, belt and doors](drive:t-seat).
+
+- *Regolazione del sedile nella corretta posizione di guida.* Adjusting the seat to the correct driving position.
+- *Posizionarsi alla giusta distanza dai pedali.* Sitting at the right distance from the pedals.
+- *Posizionarsi alla giusta distanza dal volante.* Sitting at the right distance from the steering wheel.
+- *Regolare l'altezza del sedile.* Adjusting the height of the seat.
+- *Regolare la corretta inclinazione del sedile.* Adjusting the angle of the seat back.
+- *Specchi: lo specchio retrovisore interno, sinistro, destro (se presente).* Mirrors: the inside rearview mirror, the left mirror, and the right mirror if there is one.
+- *Indossare correttamente la cintura di sicurezza.* Fastening the seat belt correctly.
+- *Regolare correttamente l'altezza della cintura di sicurezza (se possibile).* Adjusting the height of the seat belt, where the car allows it.
+- *Regolare il poggiatesta.* Adjusting the head restraint.
+- *Azionare il dispositivo di salvaguardia dei minori di blocco delle porte (se presente).* Setting the child safety lock on the doors, if there is one.
+- *Verificare la corretta chiusura delle porte.* Checking that the doors are closed.
+- *Verificare la corretta chiusura del portabagagli (se presente).* Checking that the trunk is closed.
+- *Individuare la spia di segnalazione delle porte aperte (se presente).* Pointing out the warning light for an open door.
+- *Aprire il cofano motore.* Opening the hood.
+
+### Part 1, at least two picked at random (*controlli dei dispositivi, a caso almeno 2*)
+
+Tires (*pneumatici*). Practice topic: [Tires](drive:t-tires).
+
+- *Controllare "a vista" lo spessore del battistrada.* Checking the tread depth by eye.
+- *Controllare "a vista" la pressione di gonfiaggio degli pneumatici.* Checking the tire pressure by eye.
+- *Controllare la corrispondenza della misura degli pneumatici con quella riportata sulla carta di circolazione.* Checking that the tire size matches the one on the registration document.
+- *Individuare la pressione di gonfiaggio consigliata.* Finding the recommended tire pressure.
+- *Verificare che gli pneumatici non presentino sui fianchi lesioni o rigonfiamenti.* Checking the sidewalls for cuts or bulges.
+- *Verificare se il veicolo è accessoriato con normale ruota di scorta o con "ruotino", ovvero con il kit "gonfia e ripara".* Saying whether the car has a full-size spare, a compact spare, or an inflate-and-repair kit.
+
+Steering (*sterzo*). Practice topic: [Steering](drive:t-steer).
+
+- *Individuare la disposizione dei comandi posti sul volante.* Pointing out the controls on the steering wheel.
+- *Controllare se lo sterzo abbia movimenti anomali.* Checking the steering for abnormal movement.
+
+Brakes (*freni*). Practice topic: [Brakes](drive:t-brakes).
+
+- *Verificare eventuale "corsa a vuoto" del pedale del freno.* Checking the brake pedal for free travel.
+- *Individuare ed azionare il freno di stazionamento.* Finding and applying the parking brake.
+- *Individuare le spie dell'impianto frenante.* Pointing out the warning lights of the brake system.
+
+Fluid levels (*livelli*). Practice topic: [Fluid levels](drive:t-fluids).
+
+- *Controllare il livello dell'olio dell'impianto frenante.* Checking the brake fluid level.
+- *Controllare il livello dell'olio motore.* Checking the engine oil level.
+- *Controllare il livello del liquido di raffreddamento.* Checking the coolant level.
+- *Indicare dove si rabbocca il liquido lavavetri.* Showing where the washer fluid is added.
+- *Indicare dove si rabbocca l'olio del motore.* Showing where the engine oil is added.
+
+Lights (*dispositivi di segnalazione visiva e di illuminazione*). Practice topic: [Lights](drive:t-lights).
+
+- *Controllare lo stato generale di fari e catadiottri.* Checking the general condition of the lights and reflectors.
+- *Attivare i proiettori anabbaglianti.* Turning on the low beams.
+- *Attivare i proiettori abbaglianti.* Turning on the high beams.
+- *Individuare le spie delle luci e dei proiettori abbaglianti.* Pointing out the indicator lights for the lights and the high beams.
+- *Attivare gli indicatori di direzione.* Turning on the turn signals.
+- *Attivare la segnalazione luminosa di pericolo, ove presente.* Turning on the hazard lights.
+- *Utilizzare correttamente il dispositivo di regolazione dei fari in base al carico del veicolo.* Setting the headlight leveling control for the load in the car.
+- *Attivare i proiettori fendinebbia (se presenti).* Turning on the front fog lights, if there are any.
+- *Attivare la luce posteriore per nebbia (se presente).* Turning on the rear fog light, if there is one.
+
+Horn (*dispositivi di segnalazione acustica*). Practice topic: [Horn and wipers](drive:t-horn).
+
+- *Attivare l'avvisatore acustico.* Sounding the horn.
+
+### Part 2, the maneuvers (*manovre*)
+
+- *Marcia indietro in linea retta o con svolta a destra o a sinistra, mantenendosi nella corretta corsia.* Reversing in a straight line, or around a corner to the right or the left, staying in the correct lane. Practice topic: [Reversing](drive:t-rev).
+- *Inversione del veicolo, ricorrendo sia alla marcia avanti che alla marcia indietro.* Turning the car around, using both forward and reverse gears. Practice topic: [Turning around](drive:t-turn).
+- *Parcheggio del veicolo ed uscita dallo spazio di parcheggio (allineato, a pettine dritto o obliquo; marcia avanti o indietro; in piano o in pendenza).* Parking and pulling out of the space: parallel, at a right angle or at an angle, forward or in reverse, on the level or on a slope. Practice topic: [Parking](drive:t-park).
+- *Frenata di precisione rispetto a un punto di arresto predeterminato; l'esecuzione di una frenata di emergenza è facoltativa.* Braking to stop at a given point. An emergency stop is optional. Practice topic: [Stops and the hill start](drive:t-stop).
+
+### Part 3, driving in traffic (*comportamento nel traffico*)
+
+- *Partenza da fermo: da un parcheggio, dopo un arresto nel traffico, uscendo da una strada secondaria.* Moving off from a standstill: from a parking space, after a stop in traffic, or out of a side road. Practice topic: [Moving off](drive:t-off).
+- *Guida su strada rettilinea: comportamento nei confronti dei veicoli che provengono dalla direzione opposta, anche in caso di spazio limitato.* Driving on a straight road: how you deal with oncoming vehicles, also where space is tight. Practice topic: [Straight roads and oncoming traffic](drive:t-straight).
+- *Guida in curva.* Driving through curves. Practice topic: [Curves](drive:t-curve).
+- *Incroci: affrontare e superare incroci e raccordi.* Junctions: approaching and crossing junctions and ramps. Practice topic: [Junctions](drive:t-junction).
+- *Cambiamento di direzione: svolta a destra ed a sinistra; cambiamento di corsia.* Changing direction: right and left turns, and lane changes. Practice topic: [Turns and lane changes](drive:t-turns).
+- *Ingresso/uscita dall'autostrada (o eventuali strade ad essa assimilabili): ingresso mediante corsia di accelerazione; uscita mediante corsia di decelerazione.* Entering and leaving the autostrada, or a similar road: in by the acceleration lane, out by the deceleration lane. Practice topic: [The autostrada](drive:t-aut).
+- *Sorpasso/superamento: sorpasso di altri veicoli (se possibile); superamento di ostacoli (ad esempio vetture posteggiate); essere oggetto di sorpasso da parte di altri veicoli (se del caso).* Passing: passing other vehicles, if possible. Going around obstacles, such as parked cars. Being passed by other vehicles, where it happens. Practice topic: [Passing and being passed](drive:t-pass).
+- *Elementi e caratteristiche stradali speciali (se del caso): rotonde; passaggi a livello; fermate di autobus/tram; attraversamenti pedonali; guida su lunghe salite/discese; gallerie.* Special features of the road, where the route has them: roundabouts, railroad crossings, bus and tram stops, pedestrian crossings, long uphill and downhill stretches, and tunnels. Practice topics: [Roundabouts](drive:t-round) and [Crossings, stops, hills and tunnels](drive:t-special).
+- *Rispetto delle necessarie precauzioni nello scendere dal veicolo.* Taking the necessary precautions when getting out of the car. Practice topic: [Stopping and getting out](drive:t-out).`,
   it: `Questa pagina segue le istruzioni che la Motorizzazione dà ai suoi esaminatori
 per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](https://mit.gov.it/normativa/circolare-protocollo-28819-del-19092019)).
 
@@ -3065,6 +3153,8 @@ function renderMarkdownSubset(md, pairs = null, twinBlocks = null, twinLang = 'i
     // [text](https://...) — external links only, opened in a new browser tab
     // (the app usually runs installed/standalone, so in-place navigation would
     // swallow the PWA). escHtml has already run, so the URL is entity-safe.
+    // [text](drive:topic-id) opens that road test topic's practice.
+    .replace(/\[([^\]]+)\]\(drive:([a-z0-9-]+)\)/g, '<a href="#" class="dt-topic" data-drive-topic="$2">$1</a>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener">$1</a>')
     .replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>')
@@ -3571,6 +3661,8 @@ function setItAll(on) {
 document.getElementById('review-body')?.addEventListener('click', e => {
   const sp = e.target.closest('.dt-speak');
   if (sp) { speakItalian(sp.dataset.speak); return; }
+  const tpc = e.target.closest('.dt-topic');
+  if (tpc) { e.preventDefault(); dismissReview(); openDriveDeck(tpc.dataset.driveTopic); return; }
   const btn = e.target.closest('.rb-it');
   if (btn) { e.preventDefault(); toggleItBlock(btn); }
 });
@@ -11685,6 +11777,9 @@ function addHowtoFlags() {
 // The examiner's directions (20261031e, maintainer): each Italian line of
 // that English-only section gets a 🔊, which reads the italic Italian.
 const DRIVE_DIRECTIONS_HEAD = 'Directions the examiner gives';
+// The Ministry's sheet in Italian and English (20261106e), English only;
+// its links open the practice topic named.
+const DRIVE_SHEET_HEAD = 'The examiner\'s sheet, line by line';
 function addDriveTestSpeak(body) {
   const h = [...body.querySelectorAll('h3')].find(x => x.textContent.trim() === DRIVE_DIRECTIONS_HEAD);
   if (!h) return;
@@ -12891,7 +12986,7 @@ const DRIVE_ABOUT = [
   { id: 'a-sum', en: 'Summary', it: 'Riepilogo', parts: [['sec', 'summary']], last: true },
   // The examiner's directions close this page (20261105x, maintainer): both
   // are for the same reader, and its last point sends the reader to them.
-  { id: 'a-us', en: 'For American drivers', enPage: ['For American drivers', DRIVE_DIRECTIONS_HEAD] },
+  { id: 'a-us', en: 'For American drivers', enPage: ['For American drivers', DRIVE_DIRECTIONS_HEAD, DRIVE_SHEET_HEAD] },
 ];
 function driveAboutPages() { return DRIVE_ABOUT.filter(a => !a.enPage || !browserPrefersItalian()); }
 function driveNotesTopic(id) { return driveTopic(id) || DRIVE_ABOUT.find(a => a.id === id) || null; }

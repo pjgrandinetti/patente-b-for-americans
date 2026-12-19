@@ -33,7 +33,7 @@ setTimeout(()=>{
   w.openDrivingTest();
   const body=$('review-body'), txt=body.textContent;
   const heads=[...body.querySelectorAll('h3')].map(h=>h.textContent);
-  ok(heads.length===(IT?7:9),'six parts and the summary (20261031b), and the habits in English only: '+heads.join(' | '));
+  ok(heads.length===(IT?7:10),'six parts and the summary (20261031b), and the habits in English only: '+heads.join(' | '));
   ok(IT ? /circolare 28819/.test(txt) && /frenata di precisione/.test(txt) : /circular 28819/.test(txt) && /several moves/.test(txt),'the opening names the circular, and the maneuvers are there');
   ok(IT ? !/[a-z] the [a-z]/.test(txt) && !body.querySelector('.rb-it') : true,'an Italian browser sees no English and no pills');
   if(!IT){

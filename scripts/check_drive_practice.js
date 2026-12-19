@@ -151,7 +151,14 @@ setTimeout(()=>{
     ok($('review-title').textContent===(IT?'Riepilogo':'Summary') && b.querySelectorAll('ol > li, li').length>=7,'the Summary is a page of its own');
     closeIt();
     if(!IT){ b=open('a-us'); ok($('review-title').textContent==='For American drivers' && b.querySelector('ul').querySelectorAll(':scope > li').length===4 && !b.querySelector('.rb-it') && $('review-lang').classList.contains('hidden'),'For American drivers is English only, with no language switch, and opens at Italiano too');
-      ok(b.querySelectorAll('.dt-speak').length===53 && [...b.querySelectorAll('h3')].some(h=>h.textContent.trim()==='Directions the examiner gives' && !h.classList.contains('hidden')),'and closes with Directions the examiner gives, under its own heading, with its 53 spoken lines'); ok(!w.eval('DRIVE_ABOUT').some(a=>a.id==='a-dir'),'no fourth tile'); closeIt(); } }
+      ok(b.querySelectorAll('.dt-speak').length===53 && [...b.querySelectorAll('h3')].some(h=>h.textContent.trim()==='Directions the examiner gives' && !h.classList.contains('hidden')),'and closes with Directions the examiner gives, under its own heading, with its 53 spoken lines'); ok(!w.eval('DRIVE_ABOUT').some(a=>a.id==='a-dir'),'no fourth tile');
+      { const hs=[...b.querySelectorAll('h3')], sh=hs.find(h=>h.textContent.trim()==="The examiner's sheet, line by line"), links=[...b.querySelectorAll('a.dt-topic')];
+        ok(sh && hs.indexOf(sh)===hs.length-1 && links.length===21 && links.every(a=>w.driveTopic(a.dataset.driveTopic) && a.textContent===w.driveTopic(a.dataset.driveTopic).en),'the page closes with the sheet line by line, each group linked to a practice topic by its own name: '+links.length);
+        const lis=[]; for(let el=sh.nextElementSibling; el; el=el.nextElementSibling) lis.push(...el.querySelectorAll('li'));
+        ok(lis.length===53 && lis.every(li=>li.querySelector('em') && li.textContent.replace(li.querySelector('em').textContent,'').trim().length>8) && !lis.some(li=>li.querySelector('.dt-speak')),'every line has its Italian and its English, '+lis.length+' lines');
+        links.find(a=>a.dataset.driveTopic==='t-tires').click();
+        ok($('review-overlay').classList.contains('hidden') && $('screen-drive').classList.contains('active') && /Tires/.test($('screen-drive').textContent),'a topic link closes the notes and opens that topic\'s practice'); w.leaveDriveScreen(); }
+      closeIt(); } }
   // Sync: card by card, the later choice wins, and both devices' cards are kept.
   const a=cards[0].id, b=cards[1].id, c=cards[2].id;
   w.localStorage.setItem('patente_drive_cards',JSON.stringify({[a]:{m:1,t:100},[b]:{m:1,t:300}}));
