@@ -536,6 +536,9 @@ body {
 .drive-practice .dp-intro, .drive-practice .dp-note { color: var(--muted-text, var(--muted)); font-size: .92rem; margin: .3rem 0 .6rem; }
 .drive-practice .dp-part { margin: 1rem 0 .5rem; font-size: .98rem; }
 .drive-practice .dp-grid { margin-bottom: .4rem; }
+/* The tile where Resume goes (20261107h). */
+.drive-practice .dp-tile.dp-here { position: relative; outline: 2px solid var(--accent); outline-offset: 2px; }
+.drive-practice .dp-here-tag { position: absolute; top: -.7rem; left: .8rem; padding: .05rem .5rem; border-radius: 999px; background: var(--accent); color: #fff; font-size: .72rem; font-weight: 600; }
 .drive-practice .dp-tile .topic-title-it { font-size: .92rem; margin-bottom: .5rem; }
 .drive-practice .dp-about .topic-title-it { font-size: .92rem; margin-bottom: .5rem; }
 .drive-practice .dp-about .topic-actions { margin-bottom: 0; }

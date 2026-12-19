@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107g';
+const APP_VERSION     = '20261107h';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -479,6 +479,7 @@ const T = {
   'drivetest.title': { en: 'The road test', it: 'L\u2019esame di guida' },
   // Practice for the road test (20261104r): flashcards the learner judges.
   'dp.silent':   { en: 'No sound? The audio needs the ringer on. Check the silent switch.', it: 'Non senti nulla? L\u2019audio richiede la suoneria attiva. Controlla il tasto del silenzioso.' },
+  'dp.here':     { en: 'You are here', it: 'Sei qui' },
   'dp.showAll':  { en: 'Show all text and answers', it: 'Mostra tutto il testo e le risposte' },
   'dp.hideAll':  { en: 'Hide all text and answers', it: 'Nascondi tutto il testo e le risposte' },
   'dp.after':    { en: 'After the topics', it: 'Dopo gli argomenti' },
@@ -12940,9 +12941,18 @@ function driveOnIOS() {
   const ua = navigator.userAgent || '';
   return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);   // iPadOS reports as Mac
 }
+// The topics opened on this device (20261107h, maintainer: a topic read
+// through with no card checked still said Begin, so the main page looked as
+// if Next had skipped it). An opened topic reads Resume.
+const DRIVE_SEEN_KEY = 'patente_drive_seen';
+function driveSeen() {
+  try { const a = JSON.parse(localStorage.getItem(DRIVE_SEEN_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; }
+}
 function openDriveGroup(tp) {
   _dp = { topic: tp.id, rows: tp.cards.slice(), shown: {}, text: {} };
   safeSetItem(DRIVE_LAST_KEY, tp.id);
+  const seen = driveSeen();
+  if (!seen.includes(tp.id)) { seen.push(tp.id); safeSetItem(DRIVE_SEEN_KEY, JSON.stringify(seen)); }
   _dpVer++;
 }
 // The next topic with a card left, starting after `from` and coming round to
@@ -13256,12 +13266,18 @@ function drivePracticeHtml() {
       `<div class="topic-actions"><button type="button" class="topic-review-btn" data-dp="notes" data-topic="${e(a.id)}">${e(t('dp.read'))}</button></div></div>`;
   for (const a of driveAboutPages()) if (!a.last) h += aboutTile(a);
   h += `</div><h2 class="section-title dp-head">${e(t('dp.title'))}</h2><p class="dp-intro">${e(t('dp.intro'))}</p>`;
+  // Once the learner has opened a topic, the tile where Resume goes is marked.
+  const seen = driveSeen();
+  const hereTp = (seen.length || _dp) && !drivePassed() ? driveResumeTopic() : null;
+  const hereId = hereTp ? hereTp.id : '';
   for (const p of DRIVE_PARTS) {
     h += `<h4 class="dp-part">${e(p[L])}</h4>` + (p.note ? `<p class="dp-note dp-extra-note">${e(p.note[it ? 1 : 0])}</p>` : '') + `<div class="topic-grid dp-grid">`;
     for (const tp of DRIVE_TOPICS.filter(x => x.part === p.id)) {
       const n = tp.cards.length, done = n - driveTopicLeft(tp, st).length;
-      const live = _dp && _dp.topic === tp.id;
-      h += `<div class="topic-card dp-tile${done === n ? ' dp-tile-done' : ''}"${tint(DRIVE_TOPICS.indexOf(tp))} data-topic="${e(tp.id)}">` +
+      const live = (_dp && _dp.topic === tp.id) || seen.includes(tp.id);
+      const here = hereId === tp.id;
+      h += `<div class="topic-card dp-tile${done === n ? ' dp-tile-done' : ''}${here ? ' dp-here' : ''}"${tint(DRIVE_TOPICS.indexOf(tp))} data-topic="${e(tp.id)}">` +
+        (here ? `<span class="dp-here-tag">${e(t('dp.here'))}</span>` : '') +
         `<h3 class="topic-title-it">${e(tp[L])}</h3>` +
         `<div class="topic-actions">` +
         `<button type="button" class="topic-review-btn" data-dp="notes" data-topic="${e(tp.id)}">${e(t('review.notes'))}</button>` +
@@ -13287,12 +13303,17 @@ function openDriveDeck(topicId) {
 function resumeDrivePractice() {
   if (drivePassed()) return;
   if (_dp) { showDriveScreen(); return; }
-  // Where the learner left off: the topic last opened while it still has a
-  // card to master, else the next one after it, coming round to the first.
+  const tp = driveResumeTopic();
+  if (tp) openDriveDeck(tp.id);
+}
+// Where the nav's Resume goes: the open drill, else the topic last opened
+// while it still has a card to master, else the next one after it, coming
+// round to the first. The main page marks this topic's tile.
+function driveResumeTopic() {
+  if (_dp) return driveTopic(_dp.topic) || null;
   const last = driveTopic(localStorage.getItem(DRIVE_LAST_KEY));
   const core = last && !driveExtra(last) ? last : null;   // an extra topic is never where Resume goes
-  const tp = core && driveTopicLeft(core, driveCardState()).length ? core : nextDriveTopic(core ? core.id : null);
-  if (tp) openDriveDeck(tp.id);
+  return core && driveTopicLeft(core, driveCardState()).length ? core : nextDriveTopic(core ? core.id : null);
 }
 function paintDrivePractice(box) {
   let panel = box.querySelector('.drive-practice');
@@ -13310,6 +13331,7 @@ function paintDrivePractice(box) {
         if (!window.confirm(t('dp.restartAsk'))) return;
         setDriveCardMastered(DRIVE_CARDS.map(c => c.id), false);
         localStorage.removeItem(DRIVE_LAST_KEY);
+        localStorage.removeItem(DRIVE_SEEN_KEY);
         _dp = null; _dpVer++;
       }
       paintDrivePractice(box);

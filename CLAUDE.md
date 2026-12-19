@@ -7710,6 +7710,18 @@ to areas open to the public, and the two Reference rows whose only source was
       still open, count and fill as any topic's. The brake warning light
       stays in Brakes, since the circular names it. A new topic of
       questions outside the sheet goes into part `q`.
+    - **An opened topic reads Resume, and one tile says "You are here"
+      (20261107h, maintainer's screenshot: after pressing Next through the
+      topics, the ones with no card checked still said Begin, so the main
+      page looked as if Next had skipped them).** The order was never
+      wrong: Next follows `DRIVE_TOPICS`, which is the page's order. A
+      tile's button had read the check marks alone. `DRIVE_SEEN_KEY` now
+      keeps the topics opened on the device (written in `openDriveGroup`,
+      not synced, cleared by "Start every topic over"), and a seen topic
+      reads Resume. `driveResumeTopic()` is the one place that says where
+      the nav's Resume goes, and the dashboard marks that tile
+      (`.dp-here`, an accent outline and the tag `dp.here`) once any topic
+      has been opened.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

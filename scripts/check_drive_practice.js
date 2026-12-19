@@ -193,6 +193,20 @@ setTimeout(()=>{
     ok(grp()===X[2].id && /^(Finish|Fine)$/.test(scr().querySelector('[data-dp=next]').textContent) && !!scr().querySelector('[data-dp=prev]'),'Next runs through the question topics, and the last reads Finish');
     scr().querySelector('#drive-exit').click();
     w.setDriveCardMastered(cards.map(c=>c.id),false); w.setDriveCardMastered(was,true); w.localStorage.removeItem('patente_drive_last'); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
+  // An opened topic reads Resume, and the tile where Resume goes is marked.
+  { const T=w.eval('DRIVE_TOPICS'), lab=id=>tile(id).querySelector('.topic-study-btn').textContent, B=IT?'Inizia':'Begin', R=IT?'Riprendi':'Resume';
+    const was=cards.filter(c=>w.driveCardMastered(c.id)).map(c=>c.id);
+    w.setDriveCardMastered(cards.map(c=>c.id),false); w.localStorage.removeItem('patente_drive_last'); w.localStorage.removeItem('patente_drive_seen'); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
+    ok(lab(T[1].id)===B && !w.document.querySelector('.drive-practice .dp-here'),'before any topic is opened every tile reads Begin and none is marked');
+    tile(T[0].id).querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=next]').click(); scr().querySelector('[data-dp=next]').click(); scr().querySelector('#drive-exit').click();
+    w.eval('_dp=null; _dpVer++'); w.renderDashboard();
+    ok(lab(T[0].id)===R && lab(T[1].id)===R && lab(T[2].id)===R && lab(T[3].id)===B,'a topic opened with no card checked reads Resume, and one never opened reads Begin');
+    const here=[...w.document.querySelectorAll('.drive-practice .dp-here')];
+    ok(here.length===1 && here[0].dataset.topic===T[2].id && here[0].querySelector('.dp-here-tag').textContent===(IT?'Sei qui':'You are here'),'the one tile where Resume goes carries the mark');
+    w.resumeDrivePractice();
+    ok(scr().querySelector('#drive-card').dataset.group===T[2].id,'and Resume opens that topic');
+    scr().querySelector('#drive-exit').click();
+    w.setDriveCardMastered(was,true); w.localStorage.removeItem('patente_drive_last'); w.localStorage.removeItem('patente_drive_seen'); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');
