@@ -141,6 +141,13 @@ def inline(t):
     return re.sub(r'\*([^*]+)\*', r'\\emph{\1}', t)
 
 
+# A sentence the guide adds to a figure's caption, taken from the bullet the
+# figure stood beside before the notes were trimmed: (Italian, English).
+CAPTION_ADD = {
+    'roundabout-uturn': ('La circolare non descrive questo caso, che segue dalla sua regola per l’uscita a sinistra.',
+                         'The circular does not describe this case, which follows from its rule for a left exit.'),
+}
+
 IMG = re.compile(r'!\[(?:!(\w+) )?([^\]]*)\]\(([^)]+)\)')
 
 
@@ -176,6 +183,9 @@ def figure_line(line, figs):
     pics = IMG.findall(line)
     if len(pics) == 1 and pics[0][0] != 'small':
         _, cap, src = pics[0]
+        for key, add in CAPTION_ADD.items():
+            if key in src:
+                cap = cap.rstrip('.') + '. ' + add[1 if EN else 0]
         return ('BIGFIG', f'\\includegraphics[width=\\linewidth]{{{figs.path(src)}}}\\par\\vspace{{3pt}}\n'
                           f'{{\\footnotesize\\itshape {inline(cap)}\\par}}\n')
     cells = ' \\quad '.join(
