@@ -25,8 +25,8 @@ setTimeout(()=>{
   w.italianoComplete=()=>true; w.renderDashboard();
   $('exam-date-box').querySelector('[data-ed=pass]').click();
   const dbox=$('dash-drivetest-box'), tbox=$('dash-topics-box');
-  ok(dbox && !dbox.open && dbox.querySelector('summary').textContent===(IT?'L’esame di guida':'The driving test') && dbox.nextElementSibling===w.document.querySelector('[data-i18n="next.summary"]').closest('details') && dbox.nextElementSibling.nextElementSibling===tbox,'a closed "driving test" box, then the process, then the theory box (20261030s, t)');
-  ok(!dbox.querySelector('.topic-card') && !!dbox.querySelector('.drive-body'),'the page is inline in the box, not tiles opening an overlay (20261102t)');
+  ok(dbox && dbox.open && dbox.querySelector('summary').textContent===(IT?'L’esame di guida':'The driving test') && dbox.nextElementSibling===w.document.querySelector('[data-i18n="next.summary"]').closest('details') && dbox.nextElementSibling.nextElementSibling===tbox,'the "driving test" box, open on its topics (20261105d), then the process, then the theory box (20261030s, t)');
+  ok(!!dbox.querySelector('.dt-about > .drive-body') && !dbox.querySelector('.dt-about').open && !dbox.querySelector('.drive-body .topic-card'),'the page is inline in the box, in a closed disclosure under the topic tiles (20261105d)');
   ok(!$('exam-date-box').querySelector('[data-ed=drivetest]'),'the pass box no longer carries a link of its own');
   dbox.open=true; dbox.dispatchEvent(new w.Event('toggle'));
   const body=dbox.querySelector('.drive-body'), txt=body.textContent;

@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105c';
+const APP_VERSION     = '20261105d';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -476,7 +476,7 @@ const T = {
   'drivetest.title': { en: 'The driving test', it: 'L\u2019esame di guida' },
   // Practice for the driving test (20261104r): flashcards the learner judges.
   'dp.title':    { en: 'Practice', it: 'Esercizi' },
-  'dp.intro':    { en: 'Each card is something the examiner can say, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è una frase che l\u2019esaminatore può dire. Decidi che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
+  'dp.intro':    { en: 'Each card is something the examiner can say, or a situation the examiner watches, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è qualcosa che l\u2019esaminatore può dire, o una situazione che l\u2019esaminatore osserva. Decidi che cosa significa e che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
   'dp.hide':     { en: 'Hide the Italian text and play the audio only', it: 'Nascondi il testo e riproduci solo l\u2019audio' },
   'dp.count':    { en: '{0} of {1} mastered', it: '{0} di {1} imparate' },
   'dp.begin':    { en: 'Begin', it: 'Inizia' },
@@ -502,7 +502,11 @@ const T = {
   'dp.stop':     { en: 'Stop for now', it: 'Interrompi per ora' },
   'dp.doneList': { en: 'Mastered ({0})', it: 'Imparate ({0})' },
   'dp.again':    { en: 'Practice again', it: 'Ripassa di nuovo' },
-  'dp.restart':  { en: 'Start this deck over', it: 'Ricomincia questo gruppo' },
+  'dp.restart':  { en: 'Start every topic over', it: 'Ricomincia tutti gli argomenti' },
+  'dp.restartAsk': { en: 'Mark every card as not mastered?', it: 'Segnare tutte le schede come non imparate?' },
+  'dp.review':   { en: 'Review', it: 'Rivedi' },
+  'dp.about':    { en: 'The test, explained', it: 'L\u2019esame, spiegato' },
+  'dp.sit':      { en: 'The examiner says nothing here. This is a situation the examiner watches.', it: 'Qui l\u2019esaminatore non dice nulla. È una situazione che l\u2019esaminatore osserva.' },
   'dp.note':     { en: 'An examiner may say something that is not among these cards.', it: 'Un esaminatore può dire qualcosa che non è tra queste schede.' },
   'examdate.rowReview': { en: 'Review today', it: 'Ripasso di oggi' },
   'examdate.rowWaiting': { en: 'Still waiting', it: 'Ancora in attesa' },
@@ -5280,7 +5284,7 @@ function paintTopicHeading() {
 // DRIVING_TEST_MD; the tiles follow its "## " headings, in the reader's
 // language, the English pairing with the Italian by position (the English
 // closes with a section the Italian does not have).
-let _driveOpen = false;
+let _driveOpen = true;    // open on the topic grid (20261105d)
 function paintDriveTestBox() {
   const ref = document.getElementById('dash-topics-box');
   let box = document.getElementById('dash-drivetest-box');
@@ -5300,7 +5304,13 @@ function paintDriveTestBox() {
     box.appendChild(document.createElement('summary'));
     const body = document.createElement('div');
     body.className = 'rules-body review-body drive-body';
-    box.appendChild(body);
+    // The page sits in a closed disclosure of its own under the topic grid
+    // (20261105d), so the box can stand open on the topics.
+    const about = document.createElement('details');
+    about.className = 'dt-about';
+    about.appendChild(document.createElement('summary'));
+    about.appendChild(body);
+    box.appendChild(about);
     box.addEventListener('toggle', () => { _driveOpen = box.open; });
     // The page's own controls, as the overlay binds them on #review-body.
     body.addEventListener('click', e => {
@@ -5331,6 +5341,7 @@ function paintDriveTestBox() {
     });
   } else if (box.nextElementSibling !== ref) ref.parentNode.insertBefore(box, ref);
   box.querySelector('summary').textContent = t('drivetest.title');
+  box.querySelector('.dt-about > summary').textContent = t('dp.about');
   box.open = _driveOpen;
   paintDrivePractice(box);
   // The page itself, inline, as the How-to and "How to use this app" are
@@ -11401,12 +11412,6 @@ function addDriveTestSpeak(body) {
 // Content comes from circular 28819 as the page states it, and from the
 // theory for the rules of turning, yielding and the autostrada. The Italian
 // lines are ordinary Italian, not a record of an examiner's words.
-const DRIVE_DECKS = [
-  { id: 'p1',   en: 'Part 1: requests and questions before driving', it: 'Prima fase: richieste e domande prima di partire' },
-  { id: 'p2',   en: 'Part 2: the maneuvers', it: 'Seconda fase: le manovre' },
-  { id: 'dir',  en: 'Part 3: directions in traffic', it: 'Terza fase: le indicazioni nel traffico' },
-  { id: 'corr', en: 'Corrections from the examiner', it: 'Le correzioni dell\u2019esaminatore' },
-];
 const DP_SEC = {
   how:   { en: 'How the test works', it: "Come si svolge l'esame" },
   part1: { en: 'Part 1: getting ready to drive', it: 'Prima fase: la preparazione alla guida' },
@@ -11418,6 +11423,7 @@ const DP_SEC = {
   stop:  { en: 'Stopping at a given point', it: 'La frenata di precisione' },
   part3: { en: 'Part 3: driving in traffic', it: 'Terza fase: la guida nel traffico' },
   round: { en: 'Roundabouts', it: 'Le rotatorie' },
+  judges: { en: 'What the examiner judges', it: "Che cosa valuta l'esaminatore" },
   ends:  { en: 'What ends the test at once', it: "Che cosa conclude subito l'esame" },
 };
 const DP_MOVE_OFF = [
@@ -11637,6 +11643,200 @@ const DRIVE_CARDS = [
       ['It is used in fog with visibility under 50 meters, in heavy rain and in heavy snow.', 'Si usa con nebbia e visibilità inferiore a 50 metri, con pioggia intensa e con fitta nevicata.'],
     ],
     fail: [] },
+  { id: 'p2-retro-sinistra', deck: '3', q: 'Faccia retromarcia girando a sinistra.', en: 'Reverse around the corner to the left.', sec: 'rev',
+    do: [
+      ['Look in the interior mirror and the left mirror.', 'Guarda nello specchio interno e nello specchio sinistro.'],
+      ['Switch on the left turn signal.', 'Metti la freccia a sinistra.'],
+      ['Turn your head and upper body to check the blind spot on the left directly.', 'Gira la testa e il busto per controllare direttamente l\u2019angolo cieco a sinistra.'],
+      ['Keep both hands on the wheel.', 'Tieni entrambe le mani sul volante.'],
+      ['Reverse slowly around the corner, and keep looking to the right too, since the front of the car swings out.', 'Fai retromarcia lentamente lungo la curva, e continua a guardare anche a destra, perché la parte anteriore dell\u2019auto si allarga.'],
+      ['Stop in the correct lane, parallel to the edge, and switch the signal off.', 'Fermati nella corsia corretta, parallelo al margine, e spegni la freccia.'],
+    ],
+    fail: [
+      ['Reversing without first looking directly to the left and behind.', 'Fare retromarcia senza aver prima guardato direttamente a sinistra e dietro.'],
+      ['Ending outside the correct lane.', 'Finire fuori dalla corsia corretta.'],
+      ['Failing to yield to a vehicle or a pedestrian.', 'Non dare la precedenza a un veicolo o a un pedone.'],
+    ] },
+  { id: 'p2-park-pendenza', deck: '3', q: 'Parcheggi qui, in pendenza.', en: 'Park here, on the slope.', sec: 'park',
+    do: [
+      ['Park as on level ground, with the signal and the checks.', 'Parcheggia come in piano, con la freccia e i controlli.'],
+      ['Apply the parking brake.', 'Inserisci il freno di stazionamento.'],
+      ['Select the lowest gear.', 'Inserisci il rapporto più basso del cambio.'],
+      ['Leave the front wheels turned toward the curb.', 'Lascia le ruote sterzate verso il marciapiede.'],
+    ],
+    fail: [
+      ['Leaving the car held by the parking brake alone, in neutral.', 'Lasciare l\u2019auto trattenuta dal solo freno di stazionamento, in folle.'],
+      ['Letting the car roll while you park.', 'Lasciare che l\u2019auto si muova da sola mentre parcheggi.'],
+    ] },
+  { id: 'sit-secondaria', deck: '3', sit: true, q: 'Uscita da una strada secondaria', en: 'Coming out of a side road', sec: 'off',
+    do: [
+      ['Slow down as you approach, ready to stop.', 'Rallenta avvicinandoti, pronto a fermarti.'],
+      ['Obey the yield sign or the STOP sign. With no sign, yield to vehicles from the right.', 'Rispetta il segnale di dare precedenza o lo STOP. Senza segnali, dai la precedenza ai veicoli da destra.'],
+      ['Coming out of a driveway or a private area, yield to everyone on the road.', 'Uscendo da un passo carrabile o da un\u2019area privata, dai la precedenza a tutti i veicoli sulla strada.'],
+      ['Look both ways, signal, and pull out without making anyone brake.', 'Guarda da entrambi i lati, metti la freccia, e immettiti senza costringere nessuno a frenare.'],
+    ],
+    fail: [
+      ['Pulling out and making another driver brake or swerve.', 'Immetterti costringendo un altro conducente a frenare o a deviare.'],
+      ['Rolling past a STOP sign without stopping.', 'Superare uno STOP senza fermarti.'],
+    ] },
+  { id: 'sit-posizione', deck: '3', sit: true, q: 'Guida su strada rettilinea', en: 'Driving on a straight road', sec: 'part3',
+    do: [
+      ['Keep to the right of your lane, and in the right lane where there are several.', 'Tieniti a destra nella tua corsia, e nella corsia di destra dove ce ne sono più di una.'],
+      ['Keep a safe distance from the vehicle ahead.', 'Mantieni la distanza di sicurezza dal veicolo che precede.'],
+      ['Keep to the limit and adapt your speed to the traffic and the road.', 'Rispetta il limite e adegua la velocità al traffico e alla strada.'],
+      ['Look in the mirrors regularly, and look far ahead.', 'Guarda regolarmente negli specchi, e guarda lontano.'],
+    ],
+    fail: [
+      ['Driving in the middle of the road or in the left lane for no reason.', 'Guidare al centro della strada o nella corsia di sinistra senza motivo.'],
+      ['Following too closely.', 'Seguire troppo da vicino.'],
+      ['Driving much slower than the traffic for no reason.', 'Guidare molto più piano del traffico senza motivo.'],
+    ] },
+  { id: 'sit-stretto', deck: '3', sit: true, q: 'Incrocio con un veicolo in una strada stretta', en: 'Meeting an oncoming vehicle on a narrow road', sec: 'part3',
+    do: [
+      ['Slow down and move as far to the right as you can.', 'Rallenta e spostati il più possibile a destra.'],
+      ['If a parked car, roadworks or another obstacle is on your side, stop and let the oncoming vehicles through.', 'Se un\u2019auto in sosta, un cantiere o un altro ostacolo è dalla tua parte, fermati e lascia passare i veicoli che arrivano di fronte.'],
+      ['Stop if there is not room for both.', 'Fermati se non c\u2019è spazio per entrambi.'],
+    ],
+    fail: [
+      ['Forcing an oncoming vehicle to brake or stop when the obstacle is on your side.', 'Costringere un veicolo di fronte a frenare o fermarsi quando l\u2019ostacolo è dalla tua parte.'],
+    ] },
+  { id: 'sit-curva', deck: '3', sit: true, q: 'Guida in curva', en: 'Driving through a curve', sec: 'part3',
+    do: [
+      ['Slow down before the curve, not inside it.', 'Rallenta prima della curva, non dentro.'],
+      ['Select the gear before you enter.', 'Scegli la marcia prima di entrare.'],
+      ['Keep to the right, without cutting the curve or drifting wide.', 'Tieniti a destra, senza tagliare la curva e senza allargarti.'],
+      ['Accelerate gently as the road straightens.', 'Accelera dolcemente quando la strada torna dritta.'],
+    ],
+    fail: [
+      ['Crossing the center line in the curve.', 'Oltrepassare la linea di mezzeria in curva.'],
+      ['Braking hard inside the curve because you entered too fast.', 'Frenare bruscamente in curva perché sei entrato troppo veloce.'],
+      ['Passing where you cannot see far enough ahead.', 'Sorpassare dove non vedi abbastanza lontano.'],
+    ] },
+  { id: 'sit-incrocio', deck: '3', sit: true, q: 'Incrocio senza segnali', en: 'A junction with no signs', sec: 'part3',
+    do: [
+      ['Slow down and look left and right.', 'Rallenta e guarda a sinistra e a destra.'],
+      ['Yield to vehicles coming from the right.', 'Dai la precedenza ai veicoli che arrivano da destra.'],
+      ['Cross only when the way is clear, without stopping in the middle.', 'Attraversa solo quando la via è libera, senza fermarti al centro.'],
+    ],
+    fail: [
+      ['Failing to yield to a vehicle from the right.', 'Non dare la precedenza a un veicolo da destra.'],
+      ['Crossing at a speed that would not let you stop.', 'Attraversare a una velocità che non ti permetterebbe di fermarti.'],
+    ] },
+  { id: 'sit-stop', deck: '3', sit: true, q: 'Segnale di STOP', en: 'A STOP sign', sec: 'part3',
+    do: [
+      ['Stop completely at the stop line, even when no one is coming.', 'Fermati completamente alla linea di arresto, anche se non arriva nessuno.'],
+      ['Yield to vehicles from both the right and the left.', 'Dai la precedenza ai veicoli sia da destra sia da sinistra.'],
+      ['Move off with the mirror check and the turn of the head.', 'Riparti con il controllo degli specchi e girando la testa.'],
+    ],
+    fail: [
+      ['Slowing down without coming to a complete stop.', 'Rallentare senza fermarti del tutto.'],
+      ['Stopping past the line.', 'Fermarti oltre la linea.'],
+    ] },
+  { id: 'sit-precedenza', deck: '3', sit: true, q: 'Segnale di dare precedenza', en: 'A yield sign', sec: 'part3',
+    do: [
+      ['Slow down, ready to stop.', 'Rallenta, pronto a fermarti.'],
+      ['Yield to vehicles from both the right and the left.', 'Dai la precedenza ai veicoli sia da destra sia da sinistra.'],
+      ['Stop only when yielding requires it.', 'Fermati solo quando la precedenza lo richiede.'],
+    ],
+    fail: [
+      ['Making a vehicle with priority brake.', 'Far frenare un veicolo che ha la precedenza.'],
+      ['Stopping for no reason when the way is clear.', 'Fermarti senza motivo quando la via è libera.'],
+    ] },
+  { id: 'sit-giallo', deck: '3', sit: true, q: 'Il semaforo diventa giallo', en: 'The traffic light turns yellow', sec: 'part3',
+    do: [
+      ['Stop before the stop line, if you can do so without danger.', 'Fermati prima della linea di arresto, se puoi farlo senza creare pericolo.'],
+      ['Go on only when you are too close to stop safely.', 'Prosegui solo se sei troppo vicino per fermarti in sicurezza.'],
+    ],
+    fail: [
+      ['Accelerating to get through.', 'Accelerare per passare.'],
+      ['Passing a red light. It ends the test at once.', 'Passare con il rosso. Conclude subito l\u2019esame.'],
+    ] },
+  { id: 'sit-sorpasso', deck: '3', sit: true, q: 'Sorpasso di un veicolo più lento', en: 'Passing a slower vehicle', sec: 'part3',
+    do: [
+      ['Check that passing is allowed there and that the road ahead is clear far enough.', 'Controlla che lì il sorpasso sia consentito e che la strada davanti sia libera abbastanza a lungo.'],
+      ['Look in the mirrors and check that no one is passing you.', 'Guarda negli specchi e controlla che nessuno ti stia sorpassando.'],
+      ['Signal left, move out, and pass with enough room to the side.', 'Metti la freccia a sinistra, spostati, e sorpassa tenendo una distanza laterale adeguata.'],
+      ['Signal right and move back without cutting in.', 'Metti la freccia a destra e rientra senza stringere il veicolo sorpassato.'],
+    ],
+    fail: [
+      ['Passing across a continuous line, near a curve or a hump, or at a junction.', 'Sorpassare oltre una linea continua, vicino a una curva o a un dosso, o a un incrocio.'],
+      ['A dangerous pass. It ends the test at once.', 'Un sorpasso pericoloso. Conclude subito l\u2019esame.'],
+    ] },
+  { id: 'sit-ostacolo', deck: '3', sit: true, q: 'Superamento di auto in sosta o di un ostacolo', en: 'Getting past parked cars or an obstacle', sec: 'part3',
+    do: [
+      ['Look in the mirrors and signal left before you move out.', 'Guarda negli specchi e metti la freccia a sinistra prima di spostarti.'],
+      ['If you must enter the other lane, wait for oncoming vehicles to pass first.', 'Se devi invadere l\u2019altra corsia, aspetta prima che passino i veicoli di fronte.'],
+      ['Leave room for a door that may open.', 'Lascia spazio per una portiera che può aprirsi.'],
+      ['Move back to the right when you are past.', 'Rientra a destra quando hai superato l\u2019ostacolo.'],
+    ],
+    fail: [
+      ['Moving out without looking or signaling.', 'Spostarti senza guardare o senza freccia.'],
+      ['Passing very close to a parked car with people in it.', 'Passare molto vicino a un\u2019auto in sosta con persone a bordo.'],
+    ] },
+  { id: 'sit-ciclista', deck: '3', sit: true, q: 'Sorpasso di un ciclista', en: 'Passing a cyclist', sec: 'part3',
+    do: [
+      ['Slow down and stay behind until there is room.', 'Rallenta e resta dietro finché non c\u2019è spazio.'],
+      ['Pass with a wide gap to the side, at least 1.5 meters where the road allows it.', 'Sorpassa con un\u2019ampia distanza laterale, almeno 1,5 metri dove la strada lo consente.'],
+    ],
+    fail: [
+      ['Passing when you cannot leave enough room to the side.', 'Sorpassare quando non puoi lasciare una distanza laterale sufficiente.'],
+    ] },
+  { id: 'sit-sorpassato', deck: '3', sit: true, q: 'Un veicolo ti sorpassa', en: 'A vehicle passes you', sec: 'part3',
+    do: [
+      ['Keep as close as you can to the right edge.', 'Tieniti il più vicino possibile al margine destro.'],
+      ['Do not accelerate.', 'Non accelerare.'],
+      ['If a vehicle is coming the other way, slow down to make the pass shorter.', 'Se arriva un veicolo dal senso opposto, rallenta per abbreviare il sorpasso.'],
+    ],
+    fail: [
+      ['Accelerating while you are being passed.', 'Accelerare mentre vieni sorpassato.'],
+    ] },
+  { id: 'sit-pedoni', deck: '3', sit: true, q: 'Attraversamento pedonale', en: 'A pedestrian crossing', sec: 'part3',
+    do: [
+      ['Slow down as you approach, and look at both sidewalks.', 'Rallenta avvicinandoti, e guarda entrambi i marciapiedi.'],
+      ['Yield to pedestrians who are crossing or are about to cross.', 'Dai la precedenza ai pedoni che attraversano o che stanno per attraversare.'],
+      ['Stop before the crossing, not on it.', 'Fermati prima dell\u2019attraversamento, non sopra.'],
+    ],
+    fail: [
+      ['Failing to yield to a pedestrian. It ends the test at once.', 'Non dare la precedenza a un pedone. Conclude subito l\u2019esame.'],
+      ['Passing a vehicle that has stopped to let pedestrians cross.', 'Sorpassare un veicolo che si è fermato per far attraversare i pedoni.'],
+    ] },
+  { id: 'sit-pl', deck: '3', sit: true, q: 'Passaggio a livello', en: 'A railroad crossing', sec: 'part3',
+    do: [
+      ['Slow down as you approach, and look and listen.', 'Rallenta avvicinandoti, guarda e ascolta.'],
+      ['Stop when the red lights flash or the barriers start to come down.', 'Fermati quando le luci rosse lampeggiano o le barriere cominciano ad abbassarsi.'],
+      ['Start to cross only when you can clear the tracks without stopping.', 'Impegna il passaggio solo se puoi liberare i binari senza fermarti.'],
+    ],
+    fail: [
+      ['Crossing with the red lights flashing.', 'Attraversare con le luci rosse lampeggianti.'],
+      ['Stopping on the tracks in a line of traffic.', 'Fermarti sui binari in coda.'],
+    ] },
+  { id: 'sit-tram', deck: '3', sit: true, q: 'Fermata di autobus o di tram', en: 'A bus or tram stop', sec: 'part3',
+    do: [
+      ['Slow down, and watch for people crossing in front of or behind the bus.', 'Rallenta, e fai attenzione a chi attraversa davanti o dietro l\u2019autobus.'],
+      ['Watch for a bus signaling to pull out.', 'Fai attenzione a un autobus che segnala di ripartire.'],
+      ['When a tram is stopped in the middle of the road with no safety island, stop and let the passengers get on and off.', 'Quando un tram è fermo al centro della strada senza salvagente, fermati e lascia salire e scendere i passeggeri.'],
+    ],
+    fail: [
+      ['Passing on the right a tram stopped for passengers where there is no safety island.', 'Sorpassare a destra un tram fermo per i passeggeri dove non c\u2019è il salvagente.'],
+    ] },
+  { id: 'sit-discesa', deck: '3', sit: true, q: 'Lunga salita o lunga discesa', en: 'A long climb or a long descent', sec: 'part3',
+    do: [
+      ['Going down, select a low gear and let the engine hold the car.', 'In discesa, inserisci una marcia bassa e lascia che il motore trattenga l\u2019auto.'],
+      ['Keep your speed under control without riding the brakes.', 'Tieni la velocità sotto controllo senza frenare in continuazione.'],
+      ['Going up, shift down in time so that the engine does not labor.', 'In salita, scala in tempo perché il motore non vada sotto sforzo.'],
+    ],
+    fail: [
+      ['Going down in neutral or with the clutch pressed.', 'Scendere in folle o con la frizione premuta.'],
+    ] },
+  { id: 'sit-galleria', deck: '3', sit: true, q: 'Galleria', en: 'A tunnel', sec: 'part3',
+    do: [
+      ['Switch on the low beams before you enter.', 'Accendi gli anabbaglianti prima di entrare.'],
+      ['Keep a safe distance and a steady speed.', 'Mantieni la distanza di sicurezza e una velocità costante.'],
+      ['Do not stop inside, unless a sign allows it.', 'Non fermarti all\u2019interno, salvo diversa segnalazione.'],
+    ],
+    fail: [
+      ['Entering without lights.', 'Entrare senza luci.'],
+    ] },
   { id: 'p1-documenti', deck: 'p1', q: 'Quali documenti deve avere con sé quando guida?', en: 'Which documents must you have with you when you drive?', sec: 'part1',
     a: 'La patente, la carta di circolazione e il certificato di assicurazione.',
     aEn: 'The license, the registration document and the insurance certificate.',
@@ -12179,62 +12379,83 @@ function mergeDriveCards(raw) {
   if (changed) { safeSetItem(DRIVE_CARDS_KEY, JSON.stringify(mine)); _dpVer++; }
   return changed;
 }
-function driveDeckCards(deck) { return DRIVE_CARDS.filter(c => c.deck === deck); }
-let _dpVer = 0;            // bumps on every change, so the panel knows to redraw
-let _dp = null;            // the drill in progress: { deck, queue: [ids], shown }
 function driveHideText() { try { return localStorage.getItem(DRIVE_HIDE_KEY) === '1'; } catch { return false; } }
-// A page of the drill holds one GROUP of related cards (20261105b, maintainer:
-// one card a page was slow, and the theory puts several statements on a
-// page). Each row has its own Show the answer, Keep practicing and Mastered.
-// The rows of a page are fixed when it opens, so a row just mastered stays in
-// view with its mark. Next goes to the next group that still has a card to
-// master, round and round, until the deck has none.
-const DRIVE_GROUPS = [
-  { id: 'p1-seat', deck: 'p1', en: 'Getting seated', it: 'Sistemarsi al posto di guida', cards: ['p1-sedile', 'p1-poggiatesta', 'p1-cintura', 'p1-porte', 'p1-sicura', 'p1-cofano'] },
-  { id: 'p1-lights', deck: 'p1', en: 'Lights', it: 'Luci', cards: ['p1-anabb', 'p1-abb', 'p1-spia-abb', 'p1-freccia', 'p1-quattro', 'p1-fendi', 'p1-retronebbia', 'p1-fari-stato', 'p1-fari-assetto'] },
-  { id: 'p1-controls', deck: 'p1', en: 'Horn, wipers, steering and brakes', it: 'Clacson, tergicristallo, sterzo e freni', cards: ['p1-clacson', 'p1-tergi', 'p1-volante-comandi', 'p1-sterzo', 'p1-freno-pedale', 'p1-freno-mano'] },
-  { id: 'p1-tires', deck: 'p1', en: 'Tires', it: 'Pneumatici', cards: ['p1-gomme', 'p1-gomme-misura', 'p1-gomme-pressione', 'p1-scorta'] },
-  { id: 'p1-fluids', deck: 'p1', en: 'Fluid levels', it: 'Livelli', cards: ['p1-olio', 'p1-olio-rabbocco', 'p1-raffr', 'p1-liq-freni', 'p1-lavavetri'] },
-  { id: 'p1-warn', deck: 'p1', en: 'Warning lights', it: 'Spie', cards: ['p1-spia-freni', 'p1-spia-olio', 'p1-spia-temp', 'p1-spia-batt', 'p1-spia-cinture', 'p1-freni-aut'] },
-  { id: 'p1-break', deck: 'p1', en: 'Breakdowns and documents', it: 'Guasti e documenti', cards: ['p1-guasto', 'p1-chi-chiama', 'p1-giubbotto', 'p1-documenti'] },
-  { id: 'p1-neo', deck: 'p1', en: 'New-driver rules', it: 'Regole per i neopatentati', cards: ['p1-neo-aut', 'p1-neo-princ', 'p1-neo-tempo', 'p1-neo-alcol'] },
-  { id: 'p2-rev', deck: 'p2', en: 'Reversing and turning around', it: 'Retromarcia e inversione', cards: ['p2-retro-linea', 'p2-retro-curva', 'p2-inversione'] },
-  { id: 'p2-park', deck: 'p2', en: 'Parking', it: 'Parcheggio', cards: ['p2-park-linea', 'p2-park-pettine', 'p2-park-spina', 'p2-park-retro', 'p2-esca'] },
-  { id: 'p2-stop', deck: 'p2', en: 'Stops and the hill start', it: 'Frenate e partenza in salita', cards: ['p2-precisione', 'p2-emergenza', 'p2-salita'] },
-  { id: 'dir-move', deck: 'dir', en: 'Moving off and stopping', it: 'Partire e fermarsi', cards: ['dir-avanti', 'dir-riparta', 'dir-accosti', 'dir-fermi-qui', 'dir-spenga'] },
-  { id: 'dir-turn', deck: 'dir', en: 'Turns and lanes', it: 'Svolte e corsie', cards: ['dir-destra', 'dir-sinistra', 'dir-prossima', 'dir-semaforo', 'dir-dritto', 'dir-indicazioni', 'dir-corsia'] },
-  { id: 'dir-round', deck: 'dir', en: 'Roundabouts and the autostrada', it: 'Rotatorie e autostrada', cards: ['dir-rot1', 'dir-rot2', 'dir-rot3', 'dir-entri', 'dir-esca'] },
-  { id: 'corr-stop', deck: 'corr', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
-  { id: 'corr-what', deck: 'corr', en: 'What the examiner corrects', it: 'Che cosa corregge l\u2019esaminatore', cards: ['corr-sinistra', 'corr-testa', 'corr-freccia', 'corr-piano', 'corr-precedenza'] },
+let _dpVer = 0;            // bumps on every change, so the panel knows to redraw
+let _dp = null;            // the topic open in the drill: { topic, rows, shown, kept }
+// The practice is organized by TOPIC, as the theory is (20261105d, maintainer,
+// 2026-12-19). The topics follow the Ministry's examination sheet: the checks
+// of Phase 1, the maneuvers of Phase 2, the items of driving in traffic of
+// Phase 3, and one more part for understanding the examiner. A topic holds
+// its cards, in order, and names the section of the driving test page that
+// is its notes. The examiner's spoken directions are filed under the topic
+// they belong to. Every card sits in exactly one topic.
+const DRIVE_PARTS = [
+  { id: '1', en: 'Part 1: before driving', it: 'Prima fase: prima di partire' },
+  { id: '2', en: 'Part 2: the maneuvers', it: 'Seconda fase: le manovre' },
+  { id: '3', en: 'Part 3: driving in traffic', it: 'Terza fase: la guida nel traffico' },
+  { id: 'x', en: 'Understanding the examiner', it: 'Capire l\u2019esaminatore' },
 ];
-function driveGroupLeft(g, st = driveCardState()) { return g.cards.filter(id => !driveCardMastered(id, st)); }
-// Open the group's page: the rows are its cards not yet mastered.
-function openDriveGroup(g) {
-  _dp = { deck: g.deck, g: g.id, rows: driveGroupLeft(g), shown: {}, kept: {} };
+const DRIVE_TAGS = {
+  every:  ['Checked in every test', 'Controllato a ogni esame'],
+  random: ['One of six groups picked at random', 'Uno dei sei gruppi scelti a caso'],
+  aloud:  ['Questions asked aloud', 'Domande a voce'],
+};
+const DRIVE_TOPICS = [
+  { id: 't-seat', part: '1', tag: 'every', sec: 'part1', en: 'Seat, mirrors, belt and doors', it: 'Sedile, specchi, cintura e porte', cards: ['p1-sedile', 'p1-poggiatesta', 'p1-cintura', 'p1-porte', 'p1-sicura', 'p1-cofano'] },
+  { id: 't-tires', part: '1', tag: 'random', sec: 'part1', en: 'Tires', it: 'Pneumatici', cards: ['p1-gomme', 'p1-gomme-misura', 'p1-gomme-pressione', 'p1-scorta'] },
+  { id: 't-steer', part: '1', tag: 'random', sec: 'part1', en: 'Steering', it: 'Sterzo', cards: ['p1-volante-comandi', 'p1-sterzo'] },
+  { id: 't-brakes', part: '1', tag: 'random', sec: 'part1', en: 'Brakes', it: 'Freni', cards: ['p1-freno-pedale', 'p1-freno-mano', 'p1-spia-freni', 'p1-freni-aut'] },
+  { id: 't-fluids', part: '1', tag: 'random', sec: 'part1', en: 'Fluid levels', it: 'Livelli', cards: ['p1-olio', 'p1-olio-rabbocco', 'p1-raffr', 'p1-liq-freni', 'p1-lavavetri'] },
+  { id: 't-lights', part: '1', tag: 'random', sec: 'part1', en: 'Lights', it: 'Luci', cards: ['p1-anabb', 'p1-abb', 'p1-spia-abb', 'p1-freccia', 'p1-quattro', 'p1-fendi', 'p1-retronebbia', 'p1-fari-stato', 'p1-fari-assetto'] },
+  { id: 't-horn', part: '1', tag: 'random', sec: 'part1', en: 'Horn and wipers', it: 'Clacson e tergicristallo', cards: ['p1-clacson', 'p1-tergi'] },
+  { id: 't-warn', part: '1', tag: 'aloud', sec: 'part1', en: 'Warning lights', it: 'Spie', cards: ['p1-spia-olio', 'p1-spia-temp', 'p1-spia-batt', 'p1-spia-cinture'] },
+  { id: 't-break', part: '1', tag: 'aloud', sec: 'part1', en: 'Breakdowns and documents', it: 'Guasti e documenti', cards: ['p1-guasto', 'p1-chi-chiama', 'p1-giubbotto', 'p1-documenti'] },
+  { id: 't-neo', part: '1', tag: 'aloud', sec: 'part3', en: 'New-driver rules', it: 'Regole per i neopatentati', cards: ['p1-neo-aut', 'p1-neo-princ', 'p1-neo-tempo', 'p1-neo-alcol'] },
+  { id: 't-rev', part: '2', sec: 'rev', en: 'Reversing', it: 'Retromarcia', cards: ['p2-retro-linea', 'p2-retro-curva', 'p2-retro-sinistra'] },
+  { id: 't-turn', part: '2', sec: 'turn', en: 'Turning around', it: 'Inversione di marcia', cards: ['p2-inversione'] },
+  { id: 't-park', part: '2', sec: 'park', en: 'Parking', it: 'Parcheggio', cards: ['p2-park-linea', 'p2-park-pettine', 'p2-park-spina', 'p2-park-retro', 'p2-park-pendenza', 'p2-esca'] },
+  { id: 't-stop', part: '2', sec: 'stop', en: 'Stops and the hill start', it: 'Frenate e partenza in salita', cards: ['p2-precisione', 'p2-emergenza', 'p2-salita'] },
+  { id: 't-off', part: '3', sec: 'off', en: 'Moving off', it: 'Partenza da fermo', cards: ['dir-avanti', 'dir-riparta', 'sit-secondaria'] },
+  { id: 't-straight', part: '3', sec: 'part3', en: 'Straight roads and oncoming traffic', it: 'Rettilinei e veicoli dal senso opposto', cards: ['dir-dritto', 'sit-posizione', 'sit-stretto'] },
+  { id: 't-curve', part: '3', sec: 'part3', en: 'Curves', it: 'Curve', cards: ['sit-curva'] },
+  { id: 't-junction', part: '3', sec: 'part3', en: 'Junctions', it: 'Incroci', cards: ['sit-incrocio', 'sit-stop', 'sit-precedenza', 'sit-giallo'] },
+  { id: 't-turns', part: '3', sec: 'part3', en: 'Turns and lane changes', it: 'Svolte e cambi di corsia', cards: ['dir-destra', 'dir-sinistra', 'dir-prossima', 'dir-semaforo', 'dir-indicazioni', 'dir-corsia'] },
+  { id: 't-aut', part: '3', sec: 'part3', en: 'The autostrada', it: 'Autostrada', cards: ['dir-entri', 'dir-esca'] },
+  { id: 't-pass', part: '3', sec: 'part3', en: 'Passing and being passed', it: 'Sorpasso', cards: ['sit-sorpasso', 'sit-ostacolo', 'sit-ciclista', 'sit-sorpassato'] },
+  { id: 't-round', part: '3', sec: 'round', en: 'Roundabouts', it: 'Rotatorie', cards: ['dir-rot1', 'dir-rot2', 'dir-rot3'] },
+  { id: 't-special', part: '3', sec: 'part3', en: 'Crossings, stops, hills and tunnels', it: 'Attraversamenti, fermate, pendenze e gallerie', cards: ['sit-pedoni', 'sit-pl', 'sit-tram', 'sit-discesa', 'sit-galleria'] },
+  { id: 't-out', part: '3', sec: 'part3', en: 'Stopping and getting out', it: 'Fermarsi e scendere', cards: ['dir-accosti', 'dir-fermi-qui', 'dir-spenga'] },
+  { id: 't-corr-stop', part: 'x', sec: 'how', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
+  { id: 't-corr-what', part: 'x', sec: 'judges', en: 'What the examiner corrects', it: 'Che cosa corregge l\u2019esaminatore', cards: ['corr-sinistra', 'corr-testa', 'corr-freccia', 'corr-piano', 'corr-precedenza'] },
+];
+function driveTopic(id) { return DRIVE_TOPICS.find(x => x.id === id); }
+function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id => !driveCardMastered(id, st)); }
+// Open the topic's page. It shows every card of the topic, the mastered ones
+// with their mark, as a theory card shows every statement.
+function openDriveGroup(tp) {
+  _dp = { topic: tp.id, rows: tp.cards.slice(), shown: {}, kept: {} };
   _dpVer++;
 }
-// The next group of the deck with a card left, starting after `from` and
-// coming round to it again; null when the deck has none.
-function nextDriveGroup(deck, from) {
-  const gs = DRIVE_GROUPS.filter(g => g.deck === deck), st = driveCardState();
-  const at = gs.findIndex(g => g.id === from);
-  for (let i = 1; i <= gs.length; i++) {
-    const g = gs[(at + i) % gs.length];
-    if (driveGroupLeft(g, st).length) return g;
+// The next topic with a card left, starting after `from` and coming round to
+// it again; null when no topic has one.
+function nextDriveTopic(from) {
+  const st = driveCardState();
+  const at = DRIVE_TOPICS.findIndex(x => x.id === from);
+  for (let i = 1; i <= DRIVE_TOPICS.length; i++) {
+    const tp = DRIVE_TOPICS[(at + i) % DRIVE_TOPICS.length];
+    if (driveTopicLeft(tp, st).length) return tp;
   }
   return null;
 }
-function startDriveDrill(deck) {
-  const g = nextDriveGroup(deck, null);
-  if (g) openDriveGroup(g); else { _dp = null; _dpVer++; }
+function startDriveDrill(topicId) {
+  const tp = driveTopic(topicId);
+  if (tp) openDriveGroup(tp); else { _dp = null; _dpVer++; }
 }
 // The drill runs on a screen of its own, laid out like the theory study
-// screen (20261104z, maintainer: "it doesn't have the same look and feel as
-// the theory part, with a separate page, and progress bar"): Exit and a
-// progress label at the top, one segment per card of the deck with the
-// mastered ones filled, the card, and Next underneath. The dashboard
-// panel is the list of decks. The screen is built here, since index.html is
-// cached apart from app.js.
+// screen (20261104z): Exit and a progress label at the top, one segment per
+// card of the topic with the mastered ones filled, the card, and Next
+// underneath. The screen is built here, since index.html is cached apart
+// from app.js.
 function ensureDriveScreen() {
   let scr = document.getElementById('screen-drive');
   if (scr) return scr;
@@ -12255,7 +12476,7 @@ function ensureDriveScreen() {
     if (!b) return;
     const act = b.dataset.dp, id = b.dataset.card;
     if (act === 'speak') { speakItalian(b.dataset.speak); return; }
-    if (act === 'page') { openDrivePageAt(b.dataset.sec); return; }
+    if (act === 'notes') { openDriveNotes(b.dataset.topic); return; }
     if (act === 'stop') { leaveDriveScreen(); return; }
     if (!_dp) return;
     if (act === 'show') _dp.shown[id] = true;
@@ -12263,9 +12484,9 @@ function ensureDriveScreen() {
     else if (act === 'mastered') { setDriveCardMastered(id, true); delete _dp.shown[id]; delete _dp.kept[id]; }
     else if (act === 'undo') setDriveCardMastered(id, false);
     else if (act === 'next') {
-      const g = nextDriveGroup(_dp.deck, _dp.g);
-      if (!g) { _dp = null; _dpVer++; leaveDriveScreen(); return; }
-      openDriveGroup(g);
+      const tp = nextDriveTopic(_dp.topic);
+      if (!tp) { _dp = null; _dpVer++; leaveDriveScreen(); return; }
+      openDriveGroup(tp);
       renderDriveScreen();
       window.scrollTo(0, 0);
       return;
@@ -12278,15 +12499,22 @@ function ensureDriveScreen() {
 }
 function driveDeckCounts() {
   if (!_dp) return { total: 0, cleared: 0 };
-  const st = driveCardState(), cards = driveDeckCards(_dp.deck);
-  return { total: cards.length, cleared: cards.filter(c => driveCardMastered(c.id, st)).length };
+  const st = driveCardState(), ids = driveTopic(_dp.topic).cards;
+  return { total: ids.length, cleared: ids.filter(id => driveCardMastered(id, st)).length };
+}
+// A topic's notes: the driving test page in the notes overlay, opened at the
+// topic's section. The overlay sits over the drill, which stays as it was.
+function openDriveNotes(topicId) {
+  const tp = driveTopic(topicId), sec = tp && DP_SEC[tp.sec];
+  drivingTestEntry();
+  openReview(DRIVING_TEST, sec ? { scrollToHeading: { en: sec.en, it: sec.it } } : {});
 }
 function renderDriveScreen() {
   const scr = ensureDriveScreen();
   if (!_dp) return;
   const it = browserPrefersItalian(), L = it ? 'it' : 'en', e = escHtml;
-  const deck = DRIVE_DECKS.find(d => d.id === _dp.deck);
-  const group = DRIVE_GROUPS.find(g => g.id === _dp.g);
+  const tp = driveTopic(_dp.topic);
+  const part = DRIVE_PARTS.find(p => p.id === tp.part);
   const st = driveCardState();
   const { total, cleared } = driveDeckCounts();
   scr.querySelector('#drive-exit').textContent = t('dp.exit');
@@ -12295,7 +12523,10 @@ function renderDriveScreen() {
   const speak = (text, cls = '') => `<button type="button" class="speak-btn gr-speak dp-speak ${cls}" data-dp="speak" data-speak="${e(text)}" aria-label="${e(vt('stmt.listen'))}" title="${e(vt('stmt.listen'))}">🔊</button>`;
   const list = (rows, tag) => `<${tag}>` + rows.map(r => `<li>${e(r[it ? 1 : 0])}</li>`).join('') + `</${tag}>`;
   const fset = entryFlagSet();
-  let h = `<div class="topic-badge">${e(deck[L])}</div><h3 class="dp-group">${e(group[L])}</h3>`;
+  let h = `<div class="topic-badge">${e(part[L])}</div>` +
+    `<div class="dp-group-row"><h3 class="dp-group">${e(tp[L])}</h3>` +
+    `<button type="button" class="topic-review-btn dp-notes" data-dp="notes" data-topic="${e(tp.id)}">${e(t('review.notes'))}</button></div>` +
+    (tp.tag ? `<p class="dp-tag">${e(DRIVE_TAGS[tp.tag][it ? 1 : 0])}</p>` : '');
   for (const id of _dp.rows) {
     const card = DRIVE_CARDS.find(c => c.id === id);
     const done = driveCardMastered(id, st), shown = !done && !!_dp.shown[id], kept = !done && !!_dp.kept[id];
@@ -12312,13 +12543,13 @@ function renderDriveScreen() {
       `</div>`;
     if (shown) {
       h += `<div class="dp-answer">`;
+      if (card.sit) h += `<p class="dp-row dp-sit">${e(t('dp.sit'))}</p>`;
       if (!it) h += `<p class="dp-row"><strong>${e(t('dp.means'))}</strong> ${e(card.en)}</p>`;
       if (card.a) h += `<p class="dp-row"><strong>${e(t('dp.answer'))}</strong> ${speak(card.a)} <span lang="it" class="dp-a-it">${e(card.a)}</span>` +
         (!it && card.aEn ? `<br><span class="dp-a-en">${e(card.aEn)}</span>` : '') + `</p>`;
       if (card.know && card.know.length) h += `<p class="dp-row"><strong>${e(t('dp.know'))}</strong></p>` + list(card.know, 'ul');
       if (card.do && card.do.length) h += `<p class="dp-row"><strong>${e(t('dp.do'))}</strong></p>` + list(card.do, 'ol');
       if (card.fail && card.fail.length) h += `<p class="dp-row dp-fail-h"><strong>${e(t('dp.fail'))}</strong></p>` + `<div class="dp-fail">` + list(card.fail, 'ul') + `</div>`;
-      if (card.sec && DP_SEC[card.sec]) h += `<p><button type="button" class="link-btn" data-dp="page" data-sec="${e(card.sec)}">${e(t('dp.page'))}</button></p>`;
       h += `<div class="dp-actions"><button type="button" class="btn-secondary" data-dp="keep" data-card="${e(id)}">${e(t('dp.keep'))}</button>` +
         `<button type="button" class="btn-primary" data-dp="mastered" data-card="${e(id)}">${e(t('dp.mastered'))}</button></div>`;
       h += `</div>`;
@@ -12328,27 +12559,19 @@ function renderDriveScreen() {
     h += `</div>`;
   }
   const box = scr.querySelector('#drive-card');
-  box.dataset.group = group.id;
+  box.dataset.group = tp.id;
   box.className = 'card dp-card';
   box.innerHTML = h;
-  // Finish when no other card of the deck is left to master.
-  const more = DRIVE_CARDS.some(c => c.deck === _dp.deck && !driveCardMastered(c.id, st));
+  // Finish when no card of any topic is left to master.
+  const more = DRIVE_CARDS.some(c => !driveCardMastered(c.id, st));
   scr.querySelector('#drive-actions').innerHTML =
     `<button type="button" class="btn-primary dp-right" data-dp="next">${e(t(more ? 'dp.next' : 'dp.finish'))}</button>`;
   try { syncNavProgress(); } catch { }
 }
-// A drill left open is brought up to date before it is shown again. With
-// the whole deck mastered meanwhile it ends, and a page whose rows are all
-// mastered gives way to the next group.
-function refreshDriveQueue() {
-  if (!_dp) return;
-  const st = driveCardState();
-  if (!_dp.rows.some(id => !driveCardMastered(id, st))) {
-    const g = nextDriveGroup(_dp.deck, _dp.g);
-    if (g) openDriveGroup(g); else _dp = null;
-  }
-  _dpVer++;
-}
+// Kept for the callers that bring a parked drill up to date: the page shows
+// every card of its topic with its present state, so there is nothing to
+// rebuild, only to redraw.
+function refreshDriveQueue() { if (_dp) _dpVer++; }
 function showDriveScreen() {
   ensureDriveScreen();
   showScreen('drive');
@@ -12357,86 +12580,72 @@ function showDriveScreen() {
   updateResumeButton();
   window.scrollTo(0, 0);
 }
-// Back to the dashboard with the driving test box open, where the decks are.
-function leaveDriveScreen(then) {
+// Back to the dashboard with the driving test box open, where the topics are.
+function leaveDriveScreen() {
   showScreen('dashboard');
   setNavActive('dashboard');
   renderDashboard();
   const box = document.getElementById('dash-drivetest-box');
   if (box) { box.open = true; _driveOpen = true; paintDrivePractice(box); }
   updateResumeButton();
-  requestAnimationFrame(() => { try { then ? then(box) : box && box.scrollIntoView({ block: 'start' }); } catch { } });
+  requestAnimationFrame(() => { try { box && box.scrollIntoView({ block: 'start' }); redrawTopicBars(); } catch { } });
 }
-// "Read this part of the page": the drill stays open, and Resume returns to it.
-function openDrivePageAt(sec) {
-  const name = DP_SEC[sec][browserPrefersItalian() ? 'it' : 'en'];
-  leaveDriveScreen(box => {
-    const body = box && box.querySelector('.drive-body');
-    const h = body && [...body.querySelectorAll('h3, h4')].find(x => x.textContent.trim().startsWith(name));
-    if (!h) return;
-    const fold = h.closest('details.dt-fold'); if (fold) fold.open = true;
-    h.scrollIntoView({ block: 'start', behavior: 'smooth' });
-  });
-}
-// The dashboard panel: the decks, each with its count and its Begin or Resume.
+// The dashboard panel: the topics as tiles, under their parts, each with its
+// bar and its count, in the theory grid's own markup.
 function drivePracticeHtml() {
   const it = browserPrefersItalian(), L = it ? 'it' : 'en';
   const st = driveCardState();
   const e = escHtml;
   let h = `<p class="dp-intro">${e(t('dp.intro'))}</p>`;
   h += `<label class="dp-hide"><input type="checkbox" data-dp="hide"${driveHideText() ? ' checked' : ''}> ${e(t('dp.hide'))}</label>`;
-  for (const d of DRIVE_DECKS) {
-    const cards = driveDeckCards(d.id), done = cards.filter(c => driveCardMastered(c.id, st));
-    const left = cards.length - done.length;
-    const live = _dp && _dp.deck === d.id;
-    h += `<div class="dp-deck" data-deck="${e(d.id)}"><div class="dp-deck-row"><div><strong>${e(d[L])}</strong>` +
-      `<span class="dp-count">${e(t('dp.count', done.length, cards.length))}</span></div>` +
-      (left ? `<button type="button" class="btn-primary" data-dp="begin" data-deck="${e(d.id)}">${e(t(done.length || live ? 'dp.resume' : 'dp.begin'))}</button>`
-            : `<span class="dp-all">${e(t('dp.all'))}</span>`) + `</div>`;
-    if (done.length) {
-      h += `<details class="dp-done"><summary>${e(t('dp.doneList', done.length))}</summary><ul>` +
-        done.map(c => `<li><span lang="it">${e(c.q)}</span>${c.tag ? ' (' + e(c.tag[it ? 1 : 0]) + ')' : ''} <button type="button" class="link-btn" data-dp="again" data-card="${e(c.id)}">${e(t('dp.again'))}</button></li>`).join('') +
-        `</ul><p><button type="button" class="link-btn" data-dp="restart" data-deck="${e(d.id)}">${e(t('dp.restart'))}</button></p></details>`;
+  for (const p of DRIVE_PARTS) {
+    h += `<h4 class="dp-part">${e(p[L])}</h4><div class="topic-grid dp-grid">`;
+    for (const tp of DRIVE_TOPICS.filter(x => x.part === p.id)) {
+      const n = tp.cards.length, done = n - driveTopicLeft(tp, st).length;
+      const live = _dp && _dp.topic === tp.id;
+      h += `<div class="topic-card dp-tile${done === n ? ' dp-tile-done' : ''}" data-topic="${e(tp.id)}">` +
+        `<h3 class="topic-title-it">${e(tp[L])}</h3>` +
+        `<div class="topic-actions">` +
+        `<button type="button" class="topic-review-btn" data-dp="notes" data-topic="${e(tp.id)}">${e(t('review.notes'))}</button>` +
+        `<button type="button" class="topic-study-btn" data-dp="begin" data-topic="${e(tp.id)}">${e(t(done === n ? 'dp.review' : done || live ? 'dp.resume' : 'dp.begin'))}</button></div>` +
+        `<div class="progress-bar-wrap"><div class="topic-bar${done === n ? ' mastered' : done ? ' learning' : ''}" data-card-total="${n}" data-card-cleared="${done}"></div></div>` +
+        `<div class="topic-count">${e(t('dp.count', done, n))}</div></div>`;
     }
     h += `</div>`;
   }
-  h += `<p class="dp-note">${e(t('dp.note'))}</p>`;
+  h += `<p class="dp-note">${e(t('dp.note'))} <button type="button" class="link-btn" data-dp="restart">${e(t('dp.restart'))}</button></p>`;
   return h;
 }
-// Start or return to a deck's drill, on its own screen.
-function openDriveDeck(deck) {
-  if (_dp && _dp.deck === deck) refreshDriveQueue();
-  if (!_dp || _dp.deck !== deck) {
-    startDriveDrill(deck);
-    if (!_dp) return;
-  }
+// Open a topic's page on the drill screen.
+function openDriveDeck(topicId) {
+  if (!_dp || _dp.topic !== topicId) startDriveDrill(topicId);
+  if (!_dp) return;
   showDriveScreen();
 }
-// The nav's Begin or Resume after the theory exam (20261104y): the drill in
-// progress, or else the first deck that still has a card to master.
+// The nav's Begin or Resume after the theory exam (20261104y): the topic left
+// open, or else the first topic that still has a card to master.
 function resumeDrivePractice() {
   if (drivePassed()) return;
-  refreshDriveQueue();
   if (_dp) { showDriveScreen(); return; }
-  const st = driveCardState();
-  const deck = DRIVE_DECKS.find(d => driveDeckCards(d.id).some(c => !driveCardMastered(c.id, st)));
-  if (deck) openDriveDeck(deck.id);
+  const tp = nextDriveTopic(null);
+  if (tp) openDriveDeck(tp.id);
 }
 function paintDrivePractice(box) {
   let panel = box.querySelector('.drive-practice');
   if (!panel) {
     panel = document.createElement('div');
     panel.className = 'drive-practice';
-    box.insertBefore(panel, box.querySelector('.drive-body'));
+    box.insertBefore(panel, box.querySelector('.dt-about'));
     panel.addEventListener('click', e => {
       const b = e.target.closest('[data-dp]');
       if (!b || b.tagName === 'INPUT') return;
       const act = b.dataset.dp;
-      if (act === 'begin') { openDriveDeck(b.dataset.deck); return; }
-      if (act === 'again') setDriveCardMastered(b.dataset.card, false);
-      else if (act === 'restart') {
-        setDriveCardMastered(driveDeckCards(b.dataset.deck).map(c => c.id), false);
-        if (_dp && _dp.deck === b.dataset.deck) { _dp = null; _dpVer++; }
+      if (act === 'begin') { openDriveDeck(b.dataset.topic); return; }
+      if (act === 'notes') { openDriveNotes(b.dataset.topic); return; }
+      if (act === 'restart') {
+        if (!window.confirm(t('dp.restartAsk'))) return;
+        setDriveCardMastered(DRIVE_CARDS.map(c => c.id), false);
+        _dp = null; _dpVer++;
       }
       paintDrivePractice(box);
       updateResumeButton();
@@ -12446,14 +12655,15 @@ function paintDrivePractice(box) {
       try { localStorage.setItem(DRIVE_HIDE_KEY, e.target.checked ? '1' : '0'); } catch { }
       _dpVer++;
     });
+    box.addEventListener('toggle', () => { if (box.open) redrawTopicBars(); });
   }
   const key = (browserPrefersItalian() ? 'it' : 'en') + ':' + _dpVer;
-  if (panel.dataset.rendered === key) return;
-  // The open state of each "Mastered" list survives the redraw.
-  const open = new Set([...panel.querySelectorAll('.dp-deck')].filter(d => d.querySelector('details[open]')).map(d => d.dataset.deck));
-  panel.innerHTML = `<h3 class="dp-title">${escHtml(t('dp.title'))}</h3>` + drivePracticeHtml();
-  open.forEach(id => { const d = panel.querySelector(`.dp-deck[data-deck="${id}"] details`); if (d) d.open = true; });
-  panel.dataset.rendered = key;
+  if (panel.dataset.rendered !== key) {
+    panel.innerHTML = `<h3 class="dp-title">${escHtml(t('dp.title'))}</h3>` + drivePracticeHtml();
+    panel.dataset.rendered = key;
+  }
+  // A bar's segments need the tile's width, which a closed box does not have.
+  requestAnimationFrame(redrawTopicBars);
 }
 // Each maneuver of the driving test page folds into its own closed disclosure
 // (20261103c, maintainer). The headings of parts 2 and 3 are the circular's

@@ -7232,12 +7232,71 @@ to areas open to the public, and the two Reference rows whose only source was
     once its answer is open, and nothing is read aloud on arrival. Read
     every mention above of a queue, a shuffle or "the card" on the screen
     as superseded by this.
+  - **The practice is organized by TOPIC, as the theory is (20261105d,
+    maintainer, 2026-12-19: "create topics like the theory exam had, and
+    organize the main page similarly"). This supersedes the decks and the
+    groups described above.** `DRIVE_TOPICS` holds 26 topics in four
+    `DRIVE_PARTS`, taken from the Ministry's sheet. Part 1 has seat,
+    mirrors, belt and doors, then tires, steering, brakes, fluid levels,
+    lights, horn and wipers, then warning lights, breakdowns and documents,
+    new-driver rules. Part 2 has reversing, turning around, parking, stops
+    and the hill start. Part 3 has moving off, straight roads and oncoming
+    traffic, curves, junctions, turns and lane changes, the autostrada,
+    passing and being passed, roundabouts, crossings with stops, hills and
+    tunnels, stopping and getting out. The fourth part is understanding
+    the examiner, two topics of corrections. Each topic has `part`, `sec`
+    (a `DP_SEC` key, the section of the page that is its notes), an
+    optional `tag` (`DRIVE_TAGS`: checked in every test, one of six groups
+    picked at random, questions asked aloud) and its `cards` in order.
+    **The examiner's spoken directions are filed under their topics**
+    (his decision): "take the second exit" is in Roundabouts. A card's old
+    `deck` field is unused. A new card must be added to a topic; the check
+    fails on a card in none or in two.
+    - **The main page.** The driving test box now stands open
+      (`_driveOpen` true) on a grid of topic tiles under each part, in the
+      theory grid's own markup (`.topic-grid`, `.topic-card`, `.topic-bar`,
+      `.topic-count`): the name, 📖 Concepts, Begin or Resume or Review,
+      the bar with one segment per card, and "N of M mastered". The page
+      itself sits under the grid in a closed disclosure, "The test,
+      explained" (`details.dt-about`), still rendered inline.
+    - **A topic's page** on the drill screen shows EVERY card of the topic,
+      the mastered ones with their mark and Undo. The badge is the part,
+      the heading the topic, with its label from the sheet and a Concepts
+      button. The label and bar count the topic's cards. Next opens the
+      next topic with a card left, round and round, and reads Finish when
+      no card anywhere is left. The per-deck mastered lists are gone;
+      "Start every topic over" asks first.
+    - **Concepts** (`openDriveNotes`) opens the whole driving test page in
+      the notes overlay at the topic's section, over the drill. The page
+      was NOT cut into separate notes per topic: every Part 1 topic opens
+      Part 1, and the Part 3 topics with no subsection of their own open
+      Part 3's list. Writing notes for those topics is open work.
+    - **Nineteen new cards.** Two for Part 2 (reversing to the left,
+      parking on a slope, the sheet's wording). Seventeen situations the
+      examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
+      of a side road, a straight road, an oncoming vehicle on a narrow
+      road, a curve, a junction with no signs, STOP, yield, the yellow
+      light, passing, parked cars, a cyclist, being passed, a pedestrian
+      crossing, a railroad crossing, a bus or tram stop, a long hill, a
+      tunnel. The front names the situation in Italian, and the answer
+      opens with a line saying the examiner says nothing there. 82 cards.
+      From the bank: the slope (23706), yellow (21001), being passed
+      (23474, 23475, 23598), cyclists (18831; 1.5 m from art. 148 c.
+      9-bis in the notes), the tram without an island (19133), descents
+      (22482 to 22485), tunnels (23667), doors (22521), flashing red at a
+      crossing (21018). From the Code as remembered, not re-read: yielding
+      to all from a private area (art. 145), the obstacle on your side
+      (art. 150), pedestrians about to cross (art. 191), no passing a
+      vehicle stopped for pedestrians (art. 148). Ordinary driving
+      practice with no source: the curve, engine braking uphill, low beams
+      before a tunnel, watching for a bus pulling out. All drafts until the
+      instructor's written instructions arrive.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 43 checks in each face.
+  `scripts/check_drive_practice.js`, 44 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

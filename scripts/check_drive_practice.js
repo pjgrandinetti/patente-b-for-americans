@@ -1,4 +1,5 @@
-// Practice for the driving test (20261104r, maintainer, 2026-12-18): flashcards in the driving test box. The front is the
+// Practice for the driving test (20261104r; by topic since 20261105d): a grid of topic tiles on the main page, each topic a
+// page of cards on the drill screen. The front is the
 // examiner's Italian alone; "Show the answer" reveals the meaning, the steps and what fails it; the learner marks the card
 // mastered or keeps it in the drill. Run: node scripts/check_drive_practice.js (UILANG=it-IT; JSDOM= path to jsdom).
 const {JSDOM}=require(process.env.JSDOM||'/tmp/node_modules/jsdom'); const fs=require('fs');
@@ -22,96 +23,97 @@ setTimeout(()=>{
   console.log('Patente B build '+w.eval('APP_VERSION'));
   w.italianoComplete=()=>true; w.renderDashboard();
   $('exam-date-box').querySelector('[data-ed=pass]').click();
-  const box=$('dash-drivetest-box'); box.open=true; box.dispatchEvent(new w.Event('toggle'));
+  const box=$('dash-drivetest-box');
   // The decks are in the box's panel; the drill is on its own screen. P() looks in whichever is showing.
   const panel=()=>box.querySelector('.drive-practice'), scr=()=>$('screen-drive');
   const onDrive=()=>!!scr() && scr().classList.contains('active');
   const P=()=>({querySelector:s=>(onDrive()?scr():panel()).querySelector(s), querySelectorAll:s=>(onDrive()?scr():panel()).querySelectorAll(s)});
-  const cards=w.eval('DRIVE_CARDS'), decks=w.eval('DRIVE_DECKS');
-  const said=[]; w.speakItalian=t=>said.push(t);
-  ok(!!panel() && panel().nextElementSibling===box.querySelector('.drive-body') && !onDrive(),'the deck list sits above the page, and no drill screen is showing');
+  const cards=w.eval('DRIVE_CARDS'), topics=w.eval('DRIVE_TOPICS'), parts=w.eval('DRIVE_PARTS');
+  const said=[]; w.speakItalian=t=>said.push(t); w.confirm=()=>true;
+  ok(box.open && !!panel() && panel().nextElementSibling===box.querySelector('.dt-about') && !box.querySelector('.dt-about').open && !!box.querySelector('.dt-about .drive-body') && !onDrive(),'the box stands open on the topics, with the page in a closed disclosure under them (20261105d)');
   // The content itself.
   const ids=new Set(cards.map(c=>c.id));
-  ok(ids.size===cards.length && cards.every(c=>decks.some(d=>d.id===c.deck)),'every card has its own id and a deck: '+cards.length+' cards in '+decks.length+' decks');
+  ok(ids.size===cards.length,'every card has its own id: '+cards.length+' cards');
   ok(cards.every(c=>c.q && c.en && ((c.do&&c.do.length)||(c.know&&c.know.length)||c.a) && Array.isArray(c.fail) && [...(c.do||[]),...(c.know||[]),...c.fail].every(r=>r.length===2 && r[0] && r[1]) && (!c.a || c.aEn)),'every card has its Italian, its meaning, its steps or its answer, and both languages on every line');
   ok(cards.every(c=>!/\bone candidate\b|\bun candidato\b/i.test(JSON.stringify(c))),'no card tells an anecdote');
   const secs=w.eval('DP_SEC'); const body=box.querySelector('.drive-body');
   const heads=[...body.querySelectorAll('h3, h4')].map(h=>h.textContent.trim());
-  ok(cards.every(c=>secs[c.sec] && heads.some(h=>h.startsWith(secs[c.sec][IT?'it':'en']))),'every card points at a heading that is on the page');
   { const imgs=cards.filter(c=>c.img);
-    ok(imgs.length>=9 && imgs.every(c=>fs.existsSync(root+'/'+c.img)),'every figure on a card is a file of the bank: '+imgs.length);
-    const sameQ=cards.filter(c=>cards.some(o=>o!==c && o.q===c.q && o.deck===c.deck));
-    ok(sameQ.every(c=>c.tag && c.tag.length===2),'cards that share a question carry a tag for the mastered list'); }
-  // The deck list.
-  const rows=[...P().querySelectorAll('.dp-deck')];
-  ok(rows.length===decks.length && rows.every(r=>r.querySelector('[data-dp=begin]')) && /0 (of|di) \d+/.test(rows[0].textContent),'each deck shows its count and a Begin button');
-  // Groups (20261105b): every card sits in exactly one group of its own deck.
-  const groups=w.eval('DRIVE_GROUPS');
-  { const seen=groups.flatMap(g=>g.cards);
-    ok(seen.length===cards.length && new Set(seen).size===cards.length && groups.every(g=>g.en && g.it && g.cards.length>=2 && g.cards.every(id=>cards.find(c=>c.id===id && c.deck===g.deck))),'every card is in exactly one group of its deck: '+groups.length+' groups'); }
-  // A page: one group, a row per card, the Italian alone on each.
-  rows[0].querySelector('[data-dp=begin]').click();
-  const g0=groups.find(g=>g.deck===decks[0].id);
+    ok(imgs.length>=9 && imgs.every(c=>fs.existsSync(root+'/'+c.img)),'every figure on a card is a file of the bank: '+imgs.length); }
+  // Topics (20261105d): every card in exactly one topic, every topic in a part, with notes on the page.
+  { const seen=topics.flatMap(x=>x.cards);
+    ok(seen.length===cards.length && new Set(seen).size===cards.length && seen.every(id=>ids.has(id)),'every card is in exactly one topic: '+topics.length+' topics');
+    ok(topics.every(x=>x.en && x.it && parts.some(p=>p.id===x.part) && secs[x.sec] && heads.some(h=>h.startsWith(secs[x.sec][IT?'it':'en'])) && (!x.tag || w.eval('DRIVE_TAGS')[x.tag])),'every topic has a part and a section of the page for its notes');
+    ok(['Tires','Steering','Brakes','Fluid levels','Lights','Curves','Junctions','Passing and being passed','Roundabouts'].every(n=>topics.some(x=>x.en===n)) && topics.find(x=>x.id==='t-round').cards.includes('dir-rot2') && topics.find(x=>x.id==='t-off').cards[0]==='dir-avanti','the topics follow the examination sheet, with the spoken directions filed under their topics');
+    const sit=cards.filter(c=>c.sit);
+    ok(sit.length>=15 && sit.every(c=>!/[.]$/.test(c.q)),'the situations the examiner watches are cards of their own: '+sit.length); }
+  // The main page: a grid of tiles under each part.
+  const tiles=()=>[...panel().querySelectorAll('.dp-tile')], tile=id=>panel().querySelector('.dp-tile[data-topic="'+id+'"]');
+  ok(panel().querySelectorAll('.dp-part').length===parts.length && panel().querySelectorAll('.topic-grid').length===parts.length && tiles().length===topics.length,'the main page shows a grid of topic tiles under each part: '+tiles().length+' tiles');
+  const t0=topics[0];
+  ok(tile(t0.id).querySelector('.topic-title-it').textContent===t0[IT?'it':'en'] && !!tile(t0.id).querySelector('.topic-bar') && new RegExp('^0 (of|di) '+t0.cards.length+' ').test(tile(t0.id).querySelector('.topic-count').textContent) && !!tile(t0.id).querySelector('.topic-review-btn') && /^(Begin|Inizia)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent),'a tile has its name, its bar, its count, Concepts and Begin, as a theory tile has');
+  // A topic's page.
+  tile(t0.id).querySelector('[data-dp=begin]').click();
   const items=()=>[...scr().querySelectorAll('.dp-item')], item=id=>scr().querySelector('.dp-item[data-card="'+id+'"]');
-  const first=cards.find(c=>c.id===g0.cards[0]), secondC=cards.find(c=>c.id===g0.cards[1]);
-  { const n=cards.filter(c=>c.deck===decks[0].id).length, segs=scr().querySelectorAll('#drive-progress-bar .study-progress-seg');
-    ok(onDrive() && $('screen-dashboard').classList.contains('hidden') && /^✕ (Exit|Esci)$/.test(scr().querySelector('.study-header #drive-exit').textContent) && !!scr().querySelector('.topic-badge') && scr().querySelector('#drive-card').classList.contains('card'),'the drill opens on a screen of its own, with the study screen\'s header, badge and card (20261104z)');
-    ok(new RegExp('^0 (of|di) '+n+' ').test($('drive-progress-label').textContent) && (segs.length===n || segs.length===1) && !scr().querySelector('.study-progress-seg.is-done'),'the progress label and bar count the deck\'s cards: '+$('drive-progress-label').textContent); }
-  ok(items().length===g0.cards.length && items().map(i=>i.dataset.card).join()===g0.cards.join() && scr().querySelector('.dp-group').textContent===g0[IT?'it':'en'],'the page holds the first group, one row per card, in order: '+g0.cards.length+' rows');
+  const first=cards.find(c=>c.id===t0.cards[0]), secondC=cards.find(c=>c.id===t0.cards[1]), second=secondC.id;
+  { const n=t0.cards.length, segs=scr().querySelectorAll('#drive-progress-bar .study-progress-seg');
+    ok(onDrive() && $('screen-dashboard').classList.contains('hidden') && /^✕ (Exit|Esci)$/.test(scr().querySelector('.study-header #drive-exit').textContent) && scr().querySelector('.topic-badge').textContent===parts[0][IT?'it':'en'] && scr().querySelector('#drive-card').classList.contains('card'),'a topic opens on a screen of its own, with the study screen\'s header, the part in the badge, and the card');
+    ok(new RegExp('^0 (of|di) '+n+' ').test($('drive-progress-label').textContent) && (segs.length===n || segs.length===1) && !scr().querySelector('.study-progress-seg.is-done'),'the progress label and bar count the topic\'s cards: '+$('drive-progress-label').textContent); }
+  ok(items().map(i=>i.dataset.card).join()===t0.cards.join() && scr().querySelector('.dp-group').textContent===t0[IT?'it':'en'] && !!scr().querySelector('.dp-tag') && !!scr().querySelector('.dp-notes'),'the page holds the topic, one row per card in order, its label from the sheet and a Concepts button');
   ok(items().every(i=>i.querySelector('.dp-q-it') && i.querySelector('[data-dp=show]') && !i.querySelector('.dp-answer')) && !scr().querySelector('#drive-card').textContent.includes(first.en),'each row shows the Italian and a Show button, with no meaning and no answer');
   item(first.id).querySelector('.dp-speak-q').click();
   ok(said[said.length-1]===first.q,'the 🔊 reads the Italian');
   item(first.id).querySelector('[data-dp=show]').click();
   const ans=item(first.id).querySelector('.dp-answer');
-  ok(!!ans && scr().querySelectorAll('.dp-answer').length===1 && (IT ? !ans.textContent.includes(first.en) : ans.textContent.includes(first.en)) && ans.querySelectorAll('ol li').length===(first.do||[]).length && ans.querySelectorAll('.dp-fail li').length===first.fail.length && (!first.do || ans.querySelector('ol li').textContent===first.do[0][IT?1:0]),'Show opens that row\'s answer alone: the meaning ('+(IT?'none for an Italian browser':'English')+'), the steps in order and what fails it');
-  ok(!!ans.querySelector('[data-dp=mastered]') && !!ans.querySelector('[data-dp=keep]') && !item(first.id).querySelector('[data-dp=show]'),'then Mastered and Keep practicing, in the row');
-  // Two rows can be open at once.
+  ok(!!ans && scr().querySelectorAll('.dp-answer').length===1 && (IT ? !ans.textContent.includes(first.en) : ans.textContent.includes(first.en)) && ans.querySelectorAll('ol li').length===(first.do||[]).length && ans.querySelectorAll('.dp-fail li').length===first.fail.length,'Show opens that row\'s answer alone: the meaning ('+(IT?'none for an Italian browser':'English')+'), the steps in order and what fails it');
   item(secondC.id).querySelector('[data-dp=show]').click();
   ok(scr().querySelectorAll('.dp-answer').length===2,'a second row opens beside the first');
-  // Keep practicing closes the row and marks it; Mastered records it.
   item(first.id).querySelector('[data-dp=keep]').click();
   ok(!item(first.id).querySelector('.dp-answer') && item(first.id).classList.contains('is-kept') && !!item(first.id).querySelector('[data-dp=show]') && !w.driveCardMastered(first.id),'Keep practicing closes the row, marks it, and leaves it to be shown again');
-  item(secondC.id).querySelector('[data-dp=mastered]').click();
-  const second=secondC.id;
-  ok(w.driveCardMastered(second) && item(second).classList.contains('is-mastered') && !item(second).querySelector('.dp-answer') && /^1 /.test($('drive-progress-label').textContent) && scr().querySelectorAll('.study-progress-seg.is-done').length===1,'Mastered records the card, keeps its row in view with a mark, and moves the progress bar');
+  item(second).querySelector('[data-dp=mastered]').click();
+  ok(w.driveCardMastered(second) && item(second).classList.contains('is-mastered') && /^1 /.test($('drive-progress-label').textContent) && scr().querySelectorAll('.study-progress-seg.is-done').length===1,'Mastered records the card, keeps its row in view with a mark, and moves the progress bar');
   item(second).querySelector('[data-dp=undo]').click();
   ok(!w.driveCardMastered(second) && !!item(second).querySelector('[data-dp=show]'),'Undo puts it back');
   item(second).querySelector('[data-dp=show]').click(); item(second).querySelector('[data-dp=mastered]').click();
-  // Next: the next group; a group fully mastered is skipped; the round returns to what was kept.
-  { const gs=groups.filter(g=>g.deck===decks[0].id);
-    w.setDriveCardMastered(gs[1].cards,true);
-    P().querySelector('[data-dp=next]').click();
-    ok(scr().querySelector('#drive-card').dataset.group===gs[2].id && items().length===gs[2].cards.length,'Next opens the next group with a card left, skipping a mastered group');
-    w.setDriveCardMastered(gs.slice(2).flatMap(g=>g.cards),true); w.renderDriveScreen();
-    P().querySelector('[data-dp=next]').click();
-    ok(scr().querySelector('#drive-card').dataset.group===gs[0].id && items().length===gs[0].cards.length-1 && !item(second),'the round comes back to the first group, without the card already mastered');
-    w.setDriveCardMastered(gs.flatMap(g=>g.cards).filter(id=>id!==second),false); }
-  P().querySelector('[data-dp=stop]').click();
-  const row0=P().querySelector('.dp-deck');
-  ok(!onDrive() && !$('screen-dashboard').classList.contains('hidden') && box.open && /^1 /.test(row0.querySelector('.dp-count').textContent) && row0.querySelector('[data-dp=begin]').textContent===(IT?'Riprendi':'Resume') && row0.querySelectorAll('.dp-done li').length===1,'Exit returns to the dashboard with the box open: 1 mastered, Resume, and the mastered card listed');
-  // Practice again puts one back.
-  row0.querySelector('[data-dp=again]').click();
-  ok(!w.driveCardMastered(second) && /^0 /.test(P().querySelector('.dp-count').textContent),'Practice again puts a mastered card back');
-  // Mastering a whole deck.
-  const d0=decks[0].id, all=cards.filter(c=>c.deck===d0);
-  w.setDriveCardMastered(all.slice(1).map(c=>c.id),true); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
-  P().querySelector('[data-dp=begin]').click();
-  ok(items().length===1 && /^(Next|Avanti)$/.test(P().querySelector('[data-dp=next]').textContent),'with one card left the page holds that one row');
-  P().querySelector('[data-dp=show]').click(); P().querySelector('[data-dp=mastered]').click();
-  ok(/^(Finish|Fine)$/.test(P().querySelector('[data-dp=next]').textContent),'with the deck mastered the button reads Finish');
+  // Concepts: the driving test page in the notes overlay, over the drill.
+  { let got=null; const real=w.openReview; w.eval('openReview=function(t,o){ window.__nr=[t,o]; }');
+    scr().querySelector('.dp-notes').click(); got=w.__nr;
+    ok(got && got[0]===w.eval('DRIVING_TEST') && got[1].scrollToHeading[IT?'it':'en']===secs[t0.sec][IT?'it':'en'] && onDrive(),'Concepts opens the driving test page at the topic\'s section, and the drill stays');
+    w.eval('openReview=window.__real'); w.openReview=real; }
+  // Next: the next topic with a card left; a mastered topic is skipped; the round returns.
+  w.setDriveCardMastered(topics[1].cards,true);
   P().querySelector('[data-dp=next]').click();
-  const r=P().querySelector('.dp-deck');
-  ok(!onDrive() && !r.querySelector('[data-dp=begin]') && !!r.querySelector('.dp-all'),'Finish ends the drill, and the deck reads All mastered');
-  r.querySelector('[data-dp=restart]').click();
-  ok(all.every(c=>!w.driveCardMastered(c.id)) && !!P().querySelector('.dp-deck [data-dp=begin]'),'Start this deck over puts every card back');
+  ok(scr().querySelector('#drive-card').dataset.group===topics[2].id,'Next opens the next topic with a card left, skipping a mastered topic');
+  w.setDriveCardMastered(topics.slice(2).flatMap(x=>x.cards),true); w.renderDriveScreen();
+  P().querySelector('[data-dp=next]').click();
+  ok(scr().querySelector('#drive-card').dataset.group===t0.id && items().length===t0.cards.length && item(second).classList.contains('is-mastered'),'the round comes back to the first topic, which still shows its mastered card with its mark');
+  w.setDriveCardMastered(topics.slice(1).flatMap(x=>x.cards),false);
+  P().querySelector('[data-dp=stop]').click();
+  ok(!onDrive() && !$('screen-dashboard').classList.contains('hidden') && box.open && /^1 /.test(tile(t0.id).querySelector('.topic-count').textContent) && /^(Resume|Riprendi)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent) && tile(t0.id).querySelector('.topic-bar').dataset.cardCleared==='1','Exit returns to the main page with the box open: the tile reads 1 mastered and Resume');
+  // Mastering everything.
+  w.setDriveCardMastered(cards.map(c=>c.id).filter(id=>id!==first.id),true); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
+  ok(/^(Review|Rivedi)$/.test(tile(topics[1].id).querySelector('.topic-study-btn').textContent) && tile(topics[1].id).classList.contains('dp-tile-done'),'a mastered topic reads Review');
+  tile(t0.id).querySelector('[data-dp=begin]').click();
+  ok(/^(Next|Avanti)$/.test(P().querySelector('[data-dp=next]').textContent),'with a card left the button reads Next');
+  item(first.id).querySelector('[data-dp=show]').click(); item(first.id).querySelector('[data-dp=mastered]').click();
+  ok(/^(Finish|Fine)$/.test(P().querySelector('[data-dp=next]').textContent),'with every card mastered the button reads Finish');
+  P().querySelector('[data-dp=next]').click();
+  ok(!onDrive() && tiles().every(x=>x.classList.contains('dp-tile-done')),'Finish returns to the main page, with every tile mastered');
+  panel().querySelector('[data-dp=restart]').click();
+  ok(cards.every(c=>!w.driveCardMastered(c.id)) && /^(Begin|Inizia)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent),'Start every topic over puts every card back');
   // Audio only.
   const cb=P().querySelector('input[data-dp=hide]'); cb.checked=true; cb.dispatchEvent(new w.Event('change',{bubbles:true}));
-  P().querySelector('[data-dp=begin]').click();
+  tile(t0.id).querySelector('[data-dp=begin]').click();
   ok(!scr().querySelector('.dp-q-it') && items().every(i=>i.querySelector('.dp-audio-only')),'with the text hidden no row shows its Italian');
   P().querySelector('[data-dp=show]').click();
   ok(items()[0].querySelector('.dp-q-it').textContent===first.q && !items()[1].querySelector('.dp-q-it'),'and a row shows its Italian text once its answer is open');
   P().querySelector('[data-dp=stop]').click();
-  cb.checked=false; w.localStorage.removeItem('patente_drive_hide_text'); w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"0")}catch(e){}');
+  w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"0")}catch(e){}'); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
+  // A situation card says that nothing is spoken.
+  { const ts=topics.find(x=>x.id==='t-curve'); tile(ts.id).querySelector('[data-dp=begin]').click();
+    P().querySelector('[data-dp=show]').click();
+    ok(!!scr().querySelector('.dp-answer .dp-sit'),'a situation card says that the examiner says nothing there');
+    P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   // Sync: card by card, the later choice wins, and both devices' cards are kept.
   const a=cards[0].id, b=cards[1].id, c=cards[2].id;
   w.localStorage.setItem('patente_drive_cards',JSON.stringify({[a]:{m:1,t:100},[b]:{m:1,t:300}}));
@@ -122,30 +124,20 @@ setTimeout(()=>{
   { const nb=$('nav-resume'), lab=()=>$('nav-resume-label').textContent.trim(), hid=()=>nb.classList.contains('hidden');
     w.setDriveCardMastered(cards.map(c=>c.id),false); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); w.updateResumeButton();
     ok(!hid() && lab()===(IT?'Inizia':'Begin'),'with no card mastered the nav button reads Begin');
-    box.open=false; nb.click();
-    const first=decks[0].id;
-    ok(onDrive() && !!P().querySelector('.dp-item') && w.eval('_dp.deck')===first && lab()===(IT?'Riprendi':'Resume'),'it opens the drill screen on the first deck, and then reads Resume');
+    nb.click();
+    ok(onDrive() && w.eval('_dp.topic')===t0.id && lab()===(IT?'Riprendi':'Resume'),'it opens the first topic, and then reads Resume');
     P().querySelector('[data-dp=next]').click();
     const open0=P().querySelector('.dp-card').dataset.group; P().querySelector('[data-dp=show]').click(); w.showScreen('exam'); nb.click();
-    ok(onDrive() && P().querySelector('.dp-card').dataset.group===open0 && open0!==groups[0].id && !!P().querySelector('.dp-answer'),'from another screen Resume returns to the same page, with its open answer');
-    P().querySelector('[data-dp=stop]').click();
-    w.setDriveCardMastered(cards.filter(c=>c.deck===first).map(c=>c.id),true); w.renderDashboard(); nb.click();
-    ok(w.eval('_dp.deck')===decks[1].id,'with the first deck mastered it starts the next deck');
+    ok(onDrive() && P().querySelector('.dp-card').dataset.group===open0 && open0===topics[1].id && !!P().querySelector('.dp-answer'),'from another screen Resume returns to the same topic, with its open answer');
+    P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++');
+    w.setDriveCardMastered(t0.cards,true); w.renderDashboard(); nb.click();
+    ok(w.eval('_dp.topic')===topics[1].id,'with the first topic mastered it starts the next topic');
     P().querySelector('[data-dp=stop]').click();
     w.setDriveCardMastered(cards.map(c=>c.id),true); w.renderDashboard(); w.updateResumeButton();
     ok(hid(),'with every card mastered the button is hidden');
-    w.setDriveCardMastered(cards.map(c=>c.id),false); w.renderDashboard(); }
-  // Moving off leads the traffic deck (20261105a): the Ministry's sheet lists it first under driving in traffic.
-  { const gd=groups.find(g=>g.deck==='dir'); const lead=cards.find(c=>c.id===gd.cards[0]);
-    ok(lead.q==='Vada avanti.' && lead.deck==='dir','"Vada avanti" is the first row of the first page of the traffic deck'); }
-  // The link into the page leaves the drill open (20261104z).
-  { w.setDriveCardMastered(cards.map(c=>c.id),false); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
-    panel().querySelector('[data-dp=begin][data-deck=p2]').click(); P().querySelector('[data-dp=show]').click();
-    P().querySelector('[data-dp=page]').click();
-    ok(!onDrive() && box.open && !!w.eval('_dp') && w.eval('Object.keys(_dp.shown).length')===1,'"Read this part of the page" goes to the dashboard and keeps the drill for Resume');
-    $('nav-resume').click(); P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
+    w.setDriveCardMastered(cards.map(c=>c.id),false); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   // Reviewer comments (20261104u): none outside reviewer mode, one ⚑ per card inside it.
-  P().querySelector('[data-dp=begin]').click();
+  tile(t0.id).querySelector('[data-dp=begin]').click();
   ok(!P().querySelector('.entry-flag'),'no ⚑ on a card outside reviewer mode');
   w.localStorage.setItem('patente_dev','1'); w.renderDriveScreen();
   const fb=P().querySelector('.dp-item .entry-flag'), cid=P().querySelector('.dp-item').dataset.card;
