@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261104z';
+const APP_VERSION     = '20261105a';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1793,14 +1793,22 @@ the B driving test ([circular 28819 of 19 September 2019](https://mit.gov.it/nor
 
 The examiner watches you prepare the car the way a careful driver does. The examiner may also ask questions aloud, in Italian. Be ready to name each dashboard warning light and to say what you do when it comes on. Be ready to describe each check in the list below. Be ready to state the limits that apply to a new driver, and to say what you do if the car breaks down. Questions of this kind, with answers in Italian, are at the end of this page.
 
-- Adjust the seat for distance from the pedals and the wheel, then its height and the angle of the backrest.
-- Adjust the interior mirror and both side mirrors.
+The list follows the Ministry's examination sheet for category B, attached to circular 18501 of 7 September 2017. The first five checks are made in every test.
+
+- Adjust the seat. Set its distance from the pedals and from the wheel, then its height and the angle of the backrest.
+- Adjust the interior mirror, the left mirror and the right mirror.
 - Fasten your seat belt, and set its height if the car allows it.
-- Set the head restraint.
-- Check that the doors and the trunk are closed, and know where the open-door warning light is.
-- Know how to open the hood and how the child locks work.
-- Be ready to check or use at least two items the examiner picks at random. They are the tires, the steering, the brakes, the horn and lights, and the fluid levels (oil, coolant, brake fluid and washer fluid).
-- Be ready to switch on the low beams, high beams, turn signals, hazard lights and fog lights, and to sound the horn.
+- Set the head restraint, in height and in angle.
+- Check that the doors and the trunk are closed. Know where the open-door warning light is, how the child locks work and how to open the hood.
+
+**Checks picked at random.** The examiner then picks at least two of the six groups below. Be ready to carry out or describe every item.
+
+- Tires. Check the tread and the pressure by eye, and look for cuts or bulges on the sidewalls. Know where the recommended pressure is given, and that the tire size must match the registration document. Know whether the car carries a spare wheel, a compact spare (*ruotino*) or a repair kit.
+- Steering. Point out the controls on the steering wheel, and check that the steering has no abnormal play.
+- Brakes. Check that the brake pedal has no free travel, find and apply the parking brake, and point out the brake warning lights.
+- Fluid levels. Check the brake fluid, the engine oil and the coolant, and show where the washer fluid and the engine oil are added.
+- Lights. Check the general condition of the lights and reflectors. Switch on the low beams, the high beams, the turn signals, the hazard lights, the front fog lights and the rear fog light. Point out the indicator lights for the lights and the high beams, and set the headlight leveling control for the car's load.
+- Horn. Sound it.
 - Know how to check the oil level. With the engine off and the car on level ground, pull out the dipstick, wipe it, put it back in, and pull it out again. The oil must be between the minimum and maximum marks.
 - Know what the coolant is and where it is. The coolant is the liquid that cools the engine. It is in the expansion tank under the hood, and with the engine cold its level must be between the minimum and maximum marks.
 
@@ -1808,23 +1816,13 @@ The examiner watches you prepare the car the way a careful driver does. The exam
 
 ## Part 2: the maneuvers
 
-After moving off, you perform at least two of the four maneuvers that follow it below, and at least one of them
+You perform at least two of the four maneuvers below, and at least one of them
 is in reverse. The examiner says which ones and how, naming each in Italian, so
 the Italian name is given beside each one. If you make a mistake in a
 maneuver, the examiner may let you repeat it. A second mistake in the same
-maneuver ends the test. Part 2 begins with the car standing still, so the first thing the examiner judges is how you move off. Look in the mirrors, turn your head, and only then go.
+maneuver ends the test. The car leaves a standstill for the first time here, so the first thing the examiner judges is how you move off. Look in the mirrors, turn your head, and only then go. Part 3 describes moving off in full.
 
 Every maneuver begins with a turn signal. The Code (art. 154) requires you to signal in good time before you reverse, turn around, change lanes, pull out or pull over, to keep the signal on for the whole maneuver, and to switch it off when you have finished. Keep both hands on the wheel. The circular allows one hand only while you reverse in a straight line and turn to look back.
-
-### Moving off (*partenza da fermo*)
-
-Part 2 begins with this, and the examiner judges it like any other maneuver. It applies every time the car leaves a standstill, in an empty parking lot as on the road, and when you are going straight ahead as when you turn.
-
-- Look in the interior mirror and the side mirrors.
-- Signal if you are leaving the edge of the road or a parking space.
-- Turn your head and look out the side window, toward the side traffic could come from. That is the left when the car stands on the right.
-- Move off only then, smoothly.
-- Looking in the mirrors alone is a mistake, even when the way is clear. The examiner judges the check, not the result.
 
 ### Reversing (*retromarcia*)
 
@@ -1902,6 +1900,16 @@ far as the roads near the exam site allow.
 - Roundabouts, level crossings, bus and tram stops, pedestrian crossings, long hills and tunnels.
 - Getting out of the car safely at the end.
 
+### Moving off (*partenza da fermo*)
+
+The Ministry's examination sheet lists moving off first among the items of driving in traffic. It is judged from the first time the car moves. It applies every time the car leaves a standstill, from a parking space, after a stop in traffic and out of a side road. It applies in an empty parking lot as on the road, and when you are going straight ahead as when you turn.
+
+- Look in the interior mirror and the side mirrors.
+- Signal if you are leaving the edge of the road or a parking space.
+- Turn your head and look out the side window, toward the side traffic could come from. That is the left when the car stands on the right.
+- Move off only then, smoothly.
+- Looking in the mirrors alone is a mistake, even when the way is clear. The examiner judges the check, not the result.
+
 ### Roundabouts
 
 The circular gives examiners exact rules for roundabouts, because they are where
@@ -1975,7 +1983,7 @@ Stalling the engine several times can also fail the test. The circular does not 
 ## Summary
 
 1. The test has three parts, in order: preparing the car, at least two maneuvers with one in reverse, and 25 minutes in traffic. You must pass each part to go on to the next.
-2. Prepare the car the way a careful driver does. Adjust the seat, mirrors, seat belt and head restraint, and be ready to show the lights, the horn and two checks the examiner picks. The examiner may also ask questions aloud.
+2. Prepare the car the way a careful driver does. Adjust the seat, mirrors, seat belt and head restraint, and be ready for at least two of the six groups of checks, which the examiner picks at random. The examiner may also ask questions aloud.
 3. Every time the car leaves a standstill, and in every maneuver, look in the mirrors and turn your head before you move, and let the examiner see you look. A second mistake in the same maneuver ends the test.
 4. Turn around in several moves even on a wide road, and park without touching anything or blocking traffic.
 5. At a roundabout, yield on entering where the sign says so. On a single-lane roundabout, you do not need to signal left. Signal right before your exit.
@@ -2092,14 +2100,22 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L'esaminatore può anche fare domande a voce. Preparati a riconoscere ogni spia del cruscotto e a dire che cosa fai quando si accende. Preparati a descrivere ogni controllo dell'elenco qui sotto. Preparati a dire i limiti che valgono per i neopatentati, e che cosa fai se l'auto ha un guasto.
 
-- Regola la distanza del sedile dai pedali e dal volante, poi l'altezza e l'inclinazione dello schienale.
-- Regola lo specchio interno ed entrambi gli specchi esterni.
+L'elenco segue la scheda d'esame del Ministero per la categoria B, allegata alla circolare 18501 del 7 settembre 2017. I primi cinque controlli si fanno in ogni esame.
+
+- Regola il sedile. Regola la distanza dai pedali e dal volante, poi l'altezza e l'inclinazione dello schienale.
+- Regola lo specchio interno, lo specchio sinistro e lo specchio destro.
 - Allaccia la cintura di sicurezza, e regolane l'altezza se l'auto lo consente.
-- Regola il poggiatesta.
-- Controlla che le porte e il bagagliaio siano chiusi, e sappi dov'è la spia delle porte aperte.
-- Sappi come si apre il cofano e come funziona la sicura per bambini.
-- Preparati a controllare o usare almeno due dispositivi scelti a caso dall'esaminatore. Sono gli pneumatici, lo sterzo, i freni, l'avvisatore acustico e le luci, e i livelli dei liquidi (olio, liquido di raffreddamento, liquido dei freni e liquido lavavetri).
-- Preparati ad accendere gli anabbaglianti, gli abbaglianti, gli indicatori di direzione, le luci di emergenza e i fendinebbia, e a usare l'avvisatore acustico.
+- Regola il poggiatesta, in altezza e in inclinazione.
+- Controlla che le porte e il bagagliaio siano chiusi. Sappi dov'è la spia delle porte aperte, come funziona la sicura per bambini e come si apre il cofano.
+
+**I controlli scelti a caso.** L'esaminatore sceglie poi almeno due dei sei gruppi qui sotto. Preparati a eseguire o descrivere ogni voce.
+
+- Pneumatici. Controlla a vista il battistrada e la pressione, e che sui fianchi non ci siano tagli o rigonfiamenti. Sappi dove è indicata la pressione consigliata, e che la misura degli pneumatici deve corrispondere a quella della carta di circolazione. Sappi se l'auto ha la ruota di scorta, il ruotino o il kit di riparazione.
+- Sterzo. Indica i comandi posti sul volante, e controlla che lo sterzo non abbia movimenti anomali.
+- Freni. Controlla che il pedale del freno non abbia corsa a vuoto, individua e aziona il freno di stazionamento, e indica le spie dell'impianto frenante.
+- Livelli. Controlla il liquido dei freni, l'olio del motore e il liquido di raffreddamento, e indica dove si rabboccano il liquido lavavetri e l'olio del motore.
+- Luci. Controlla lo stato generale di fari e catadiottri. Accendi gli anabbaglianti, gli abbaglianti, gli indicatori di direzione, le luci di emergenza, i fendinebbia e la luce posteriore per nebbia. Indica le spie delle luci e degli abbaglianti, e regola l'assetto dei fari in base al carico.
+- Avvisatore acustico. Azionalo.
 - Sappi come si controlla il livello dell'olio. A motore spento e con l'auto in piano, estrai l'astina, puliscila, reinseriscila ed estraila di nuovo. L'olio deve essere tra i segni di minimo e di massimo.
 - Sappi che cos'è il liquido di raffreddamento e dove si trova. Il liquido di raffreddamento è il liquido che raffredda il motore. Si trova nella vaschetta di espansione sotto il cofano, e a motore freddo il livello deve essere tra i segni di minimo e di massimo.
 
@@ -2107,22 +2123,12 @@ L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L
 
 ## Seconda fase: le manovre
 
-Dopo la partenza, esegui almeno due delle quattro manovre che la seguono qui sotto, e almeno una è in
+Esegui almeno due delle quattro manovre qui sotto, e almeno una è in
 retromarcia. L'esaminatore dice quali e come. Se sbagli una manovra,
 l'esaminatore può farti ripetere. Un secondo errore nella stessa manovra
-conclude l'esame. La seconda fase comincia con l'auto ferma, quindi la prima cosa che l'esaminatore valuta è come parti. Guarda negli specchi, gira la testa, e solo allora parti.
+conclude l'esame. Qui l'auto parte da ferma per la prima volta, quindi la prima cosa che l'esaminatore valuta è come parti. Guarda negli specchi, gira la testa, e solo allora parti. La terza fase descrive la partenza per intero.
 
 Ogni manovra comincia con una freccia. Il Codice (art. 154) impone di segnalare con sufficiente anticipo prima di fare retromarcia, invertire la marcia, cambiare corsia, immetterti nella circolazione o accostare, di tenere la freccia inserita per tutta la manovra e di spegnerla quando hai finito. Tieni entrambe le mani sul volante. La circolare ammette una sola mano soltanto mentre fai retromarcia in linea retta e ti giri per guardare indietro.
-
-### La partenza da fermo
-
-La seconda fase comincia così, e l'esaminatore la valuta come ogni altra manovra. Vale ogni volta che l'auto parte da ferma, in un parcheggio vuoto come su strada, e quando vai dritto come quando giri.
-
-- Guarda nello specchio interno e negli specchi esterni.
-- Metti la freccia se lasci il margine della strada o un parcheggio.
-- Gira la testa e guarda dal finestrino laterale, dal lato da cui può arrivare il traffico. È il sinistro quando l'auto è ferma a destra.
-- Solo allora parti, con dolcezza.
-- Guardare solo negli specchi è un errore, anche quando la via è libera. L'esaminatore valuta il controllo, non il risultato.
 
 ### La retromarcia
 
@@ -2198,6 +2204,16 @@ seguenti, per quanto lo permettono le strade vicine alla sede d'esame.
 - Le rotatorie, i passaggi a livello, le fermate di autobus e tram, gli attraversamenti pedonali, le salite e discese lunghe, le gallerie.
 - La discesa dall'auto in sicurezza, alla fine.
 
+### La partenza da fermo
+
+La scheda d'esame del Ministero mette la partenza da fermo al primo posto tra le voci del comportamento nel traffico. Viene valutata dalla prima volta che l'auto si muove. Vale ogni volta che l'auto parte da ferma, da un parcheggio, dopo un arresto nel traffico e uscendo da una strada secondaria. Vale in un parcheggio vuoto come su strada, e quando vai dritto come quando giri.
+
+- Guarda nello specchio interno e negli specchi esterni.
+- Metti la freccia se lasci il margine della strada o un parcheggio.
+- Gira la testa e guarda dal finestrino laterale, dal lato da cui può arrivare il traffico. È il sinistro quando l'auto è ferma a destra.
+- Solo allora parti, con dolcezza.
+- Guardare solo negli specchi è un errore, anche quando la via è libera. L'esaminatore valuta il controllo, non il risultato.
+
 ### Le rotatorie
 
 La circolare dà agli esaminatori regole precise per le rotatorie, perché è lì
@@ -2271,7 +2287,7 @@ Anche far spegnere il motore più volte può far fallire l'esame. La circolare n
 ## Riepilogo
 
 1. L'esame ha tre fasi, in ordine: la preparazione dell'auto, almeno due manovre di cui una in retromarcia, e 25 minuti nel traffico. Per passare alla fase successiva devi superare quella precedente.
-2. Prepara l'auto come farebbe un conducente attento. Regola sedile, specchi, cintura e poggiatesta, e sii pronto a mostrare le luci, il clacson e due controlli scelti dall'esaminatore. L'esaminatore può anche fare domande a voce.
+2. Prepara l'auto come farebbe un conducente attento. Regola sedile, specchi, cintura e poggiatesta, e sii pronto ad almeno due dei sei gruppi di controlli, scelti a caso dall'esaminatore. L'esaminatore può anche fare domande a voce.
 3. Ogni volta che l'auto parte da ferma, e in ogni manovra, guarda negli specchi e gira la testa prima di muoverti, e fai in modo che l'esaminatore ti veda guardare. Un secondo errore nella stessa manovra conclude l'esame.
 4. Fai l'inversione di marcia in più manovre anche su una strada larga, e parcheggia senza toccare nulla e senza intralciare il traffico.
 5. In rotatoria dai la precedenza all'ingresso dove il segnale lo indica. In una rotatoria a una corsia non è necessario segnalare a sinistra. Metti la freccia a destra prima dell'uscita.
@@ -11515,6 +11531,100 @@ const DRIVE_CARDS = [
     aEn: 'It is a small lever on the edge of the rear door. When it is set, the door does not open from the inside.',
     know: [['The door still opens from the outside.', 'La porta si apre comunque dall\u2019esterno.']],
     fail: [] },
+  { id: 'p1-poggiatesta', deck: 'p1', q: 'Regoli il poggiatesta.', en: 'Adjust the head restraint.', sec: 'part1',
+    do: [
+      ['Set its height and, if the car allows it, its angle, to suit your height.', 'Regolane l\u2019altezza e, se l\u2019auto lo consente, l\u2019inclinazione, secondo la tua statura.'],
+    ],
+    know: [
+      ['It serves to prevent whiplash, and only when it is set correctly.', 'Serve a prevenire il colpo di frusta, e solo se è regolato correttamente.'],
+    ],
+    fail: [] },
+  { id: 'p1-gomme-misura', deck: 'p1', q: 'Come verifica che gli pneumatici siano della misura giusta?', en: 'How do you verify that the tires are the right size?', sec: 'part1',
+    a: 'Leggo la misura sul fianco dello pneumatico e la confronto con quella riportata sulla carta di circolazione.',
+    aEn: 'I read the size on the sidewall of the tire and compare it with the one given on the registration document.',
+    fail: [] },
+  { id: 'p1-gomme-pressione', deck: 'p1', q: 'Dove trova la pressione di gonfiaggio consigliata?', en: 'Where do you find the recommended tire pressure?', sec: 'part1',
+    a: 'Nel libretto di uso e manutenzione dell\u2019auto, e di solito su un\u2019etichetta nel vano della porta o nello sportello del carburante.',
+    aEn: 'In the car\u2019s owner\u2019s manual, and usually on a label in the door opening or inside the fuel flap.',
+    know: [
+      ['The pressure is checked with the tires cold, and the spare wheel\u2019s is checked too.', 'La pressione si controlla a pneumatici freddi, e si controlla anche quella della ruota di scorta.'],
+      ['Ask your instructor about the school\u2019s car before the test.', 'Chiedi all\u2019istruttore com\u2019è sull\u2019auto della scuola prima dell\u2019esame.'],
+    ],
+    fail: [] },
+  { id: 'p1-scorta', deck: 'p1', q: 'L\u2019auto ha la ruota di scorta, il ruotino o il kit di riparazione?', en: 'Does the car have a full-size spare wheel, a compact spare or a repair kit?', sec: 'part1',
+    know: [
+      ['The answer depends on the car. Find out which one the school\u2019s car carries and where it is kept.', 'La risposta dipende dall\u2019auto. Informati su che cosa ha l\u2019auto della scuola e dove si trova.'],
+      ['The ruotino is a compact spare wheel. With it you drive at a moderate speed.', 'Il ruotino è una ruota di scorta di dimensioni ridotte. Con il ruotino si viaggia a velocità moderata.'],
+      ['The kit is called the kit gonfia e ripara.', 'Il kit si chiama kit gonfia e ripara.'],
+    ],
+    fail: [] },
+  { id: 'p1-volante-comandi', deck: 'p1', q: 'Mi indichi i comandi sul volante.', en: 'Show me the controls on the steering wheel.', sec: 'part1',
+    do: [
+      ['Point to each control on the wheel and beside it, and name it.', 'Indica ogni comando sul volante e accanto, e nominalo.'],
+    ],
+    know: [
+      ['The names are clacson for the horn, frecce for the turn signals, luci for the lights and tergicristalli for the wipers.', 'I nomi sono clacson, frecce, luci e tergicristalli.'],
+      ['Which controls are on the wheel depends on the car. Look at the school\u2019s car before the test.', 'Quali comandi sono sul volante dipende dall\u2019auto. Guarda l\u2019auto della scuola prima dell\u2019esame.'],
+    ],
+    fail: [] },
+  { id: 'p1-sterzo', deck: 'p1', q: 'Come controlla lo sterzo?', en: 'How do you check the steering?', sec: 'part1',
+    a: 'Giro leggermente il volante a destra e a sinistra e controllo che non abbia gioco o movimenti anomali.',
+    aEn: 'I turn the wheel slightly to the right and to the left and check that it has no play or abnormal movement.',
+    fail: [] },
+  { id: 'p1-freno-pedale', deck: 'p1', q: 'Come controlla il pedale del freno?', en: 'How do you check the brake pedal?', sec: 'part1',
+    a: 'Premo il pedale a veicolo fermo. Deve opporre resistenza subito, senza corsa a vuoto.',
+    aEn: 'I press the pedal with the car standing still. It must resist at once, with no free travel.',
+    fail: [] },
+  { id: 'p1-freno-mano', deck: 'p1', q: 'Inserisca il freno di stazionamento.', en: 'Apply the parking brake.', sec: 'part1',
+    do: [
+      ['Find it. It is a lever between the seats, or an electric switch marked with a P.', 'Individualo. È una leva tra i sedili, oppure un comando elettrico contrassegnato da una P.'],
+      ['Apply it, and release it again when asked.', 'Inseriscilo, e disinseriscilo di nuovo quando ti viene chiesto.'],
+    ],
+    know: [
+      ['The freno di stazionamento is also called the freno a mano.', 'Il freno di stazionamento si chiama anche freno a mano.'],
+    ],
+    fail: [] },
+  { id: 'p1-olio-rabbocco', deck: 'p1', q: 'Dove si aggiunge l\u2019olio del motore?', en: 'Where do you add the engine oil?', sec: 'part1',
+    a: 'Dal tappo sopra il motore, contrassegnato dal simbolo dell\u2019oliatore.',
+    aEn: 'Through the cap on top of the engine, marked with the oil can symbol.',
+    know: [
+      ['The dipstick only measures the level. The oil is not added there.', 'L\u2019astina serve solo a misurare il livello. L\u2019olio non si aggiunge da lì.'],
+    ],
+    fail: [] },
+  { id: 'p1-fari-stato', deck: 'p1', q: 'Come controlla i fari e i catadiottri?', en: 'How do you check the lights and the reflectors?', sec: 'part1',
+    a: 'Controllo che siano puliti e integri, e che tutte le luci funzionino.',
+    aEn: 'I check that they are clean and undamaged, and that every light works.',
+    know: [
+      ['The catadiottri are the reflectors.', 'I catadiottri riflettono la luce dei fari degli altri veicoli.'],
+    ],
+    fail: [] },
+  { id: 'p1-spia-abb', deck: 'p1', q: 'Dov\u2019è la spia degli abbaglianti?', en: 'Where is the indicator light for the high beams?', sec: 'part1', img: 'domandeb_images/4579.jpeg',
+    a: 'È la spia blu sul cruscotto, con questo simbolo.',
+    aEn: 'It is the blue light on the dashboard, with this symbol.',
+    know: [
+      ['It is lit while the high beams are on.', 'È accesa mentre gli abbaglianti sono accesi.'],
+    ],
+    fail: [] },
+  { id: 'p1-fari-assetto', deck: 'p1', q: 'Regoli l\u2019altezza dei fari in base al carico.', en: 'Set the height of the headlights for the load.', sec: 'part1',
+    do: [
+      ['Find the leveling control, a small numbered wheel near the light switch.', 'Trova il comando di regolazione, una rotella numerata vicino al comando delle luci.'],
+      ['With passengers in the back or a loaded trunk, turn it to a higher number, which lowers the beams.', 'Con passeggeri dietro o il bagagliaio carico, portala su un numero più alto, che abbassa il fascio luminoso.'],
+    ],
+    know: [
+      ['Badly aimed headlights can reduce what you see or dazzle other road users.', 'Un orientamento errato dei proiettori può ridurre la visibilità o abbagliare gli altri utenti.'],
+      ['Some cars level the headlights automatically and have no control. Ask your instructor about the school\u2019s car before the test.', 'Alcune auto regolano i fari automaticamente e non hanno il comando. Chiedi all\u2019istruttore com\u2019è sull\u2019auto della scuola prima dell\u2019esame.'],
+    ],
+    fail: [] },
+  { id: 'p1-retronebbia', deck: 'p1', q: 'Accenda la luce posteriore per nebbia.', en: 'Switch on the rear fog light.', sec: 'part1',
+    do: [
+      ['Find its control, on the light switch or beside it.', 'Trova il comando, sul comando delle luci o accanto.'],
+      ['Switch it off again when you have shown it.', 'Spegnila di nuovo dopo averla mostrata.'],
+    ],
+    know: [
+      ['It is also called the retronebbia.', 'Si chiama anche retronebbia.'],
+      ['It is used in fog with visibility under 50 meters, in heavy rain and in heavy snow.', 'Si usa con nebbia e visibilità inferiore a 50 metri, con pioggia intensa e con fitta nevicata.'],
+    ],
+    fail: [] },
   { id: 'p1-documenti', deck: 'p1', q: 'Quali documenti deve avere con sé quando guida?', en: 'Which documents must you have with you when you drive?', sec: 'part1',
     a: 'La patente, la carta di circolazione e il certificato di assicurazione.',
     aEn: 'The license, the registration document and the insurance certificate.',
@@ -11606,9 +11716,9 @@ const DRIVE_CARDS = [
   // Moving off is not one of the circular's four maneuvers, but Part 2 begins
   // with the car standing still, so it is the first thing judged there. The
   // card leads the deck (first: true) and keeps the id it had in 'dir'.
-  { id: 'dir-avanti', deck: 'p2', first: true, q: 'Vada avanti.', en: 'Go forward.', sec: 'off',
+  { id: 'dir-avanti', deck: 'dir', first: true, q: 'Vada avanti.', en: 'Go forward.', sec: 'off',
     know: [
-      ['This is how Part 2 begins, with the car standing still. It is judged like any maneuver, even in an empty parking lot and even when you are going straight ahead.', 'La seconda fase comincia così, con l\u2019auto ferma. Viene valutata come ogni manovra, anche in un parcheggio vuoto e anche quando vai dritto.'],
+      ['The examination sheet lists moving off first among the items of driving in traffic. It is judged from the first time the car moves, even in an empty parking lot and even when you are going straight ahead.', 'La scheda d\u2019esame mette la partenza da fermo al primo posto tra le voci del comportamento nel traffico. Viene valutata dalla prima volta che l\u2019auto si muove, anche in un parcheggio vuoto e anche quando vai dritto.'],
     ],
     do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
   { id: 'p2-retro-linea', deck: 'p2', q: 'Faccia retromarcia in linea retta.', en: 'Reverse in a straight line.', sec: 'rev',
@@ -11757,7 +11867,7 @@ const DRIVE_CARDS = [
       ['Moving off without looking.', 'Partire senza guardare.'],
     ] },
   // ── Directions in traffic ──
-  { id: 'dir-riparta', deck: 'dir', q: 'Riparta.', en: 'Move off again.', sec: 'part1', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
+  { id: 'dir-riparta', deck: 'dir', q: 'Riparta.', en: 'Move off again.', sec: 'off', do: DP_MOVE_OFF, fail: DP_MOVE_OFF_FAIL },
   { id: 'dir-destra', deck: 'dir', q: 'Giri a destra.', en: 'Turn right.', sec: 'part3',
     do: [
       ['Look in the interior mirror and the right mirror.', 'Guarda nello specchio interno e nello specchio destro.'],

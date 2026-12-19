@@ -33,7 +33,7 @@ setTimeout(()=>{
   // The content itself.
   const ids=new Set(cards.map(c=>c.id));
   ok(ids.size===cards.length && cards.every(c=>decks.some(d=>d.id===c.deck)),'every card has its own id and a deck: '+cards.length+' cards in '+decks.length+' decks');
-  ok(cards.every(c=>c.q && c.en && ((c.do&&c.do.length)||(c.know&&c.know.length)) && Array.isArray(c.fail) && [...(c.do||[]),...(c.know||[]),...c.fail].every(r=>r.length===2 && r[0] && r[1]) && (!c.a || c.aEn)),'every card has its Italian, its meaning, its steps, and both languages on every line');
+  ok(cards.every(c=>c.q && c.en && ((c.do&&c.do.length)||(c.know&&c.know.length)||c.a) && Array.isArray(c.fail) && [...(c.do||[]),...(c.know||[]),...c.fail].every(r=>r.length===2 && r[0] && r[1]) && (!c.a || c.aEn)),'every card has its Italian, its meaning, its steps or its answer, and both languages on every line');
   ok(cards.every(c=>!/\bone candidate\b|\bun candidato\b/i.test(JSON.stringify(c))),'no card tells an anecdote');
   const secs=w.eval('DP_SEC'); const body=box.querySelector('.drive-body');
   const heads=[...body.querySelectorAll('h3, h4')].map(h=>h.textContent.trim());
@@ -110,11 +110,11 @@ setTimeout(()=>{
     w.setDriveCardMastered(cards.map(c=>c.id),true); w.renderDashboard(); w.updateResumeButton();
     ok(hid(),'with every card mastered the button is hidden');
     w.setDriveCardMastered(cards.map(c=>c.id),false); w.renderDashboard(); }
-  // Moving off leads Part 2 (20261104w): it is the first thing judged there.
+  // Moving off leads the traffic deck (20261105a): the Ministry's sheet lists it first under driving in traffic.
   { const lead=cards.find(c=>c.first); let allFirst=true;
-    for(let i=0;i<8;i++){ w.startDriveDrill('p2'); if(w.eval('_dp.queue[0]')!==lead.id) allFirst=false; }
+    for(let i=0;i<8;i++){ w.startDriveDrill('dir'); if(w.eval('_dp.queue[0]')!==lead.id) allFirst=false; }
     w.eval('_dp=null; _dpVer++'); w.renderDashboard();
-    ok(lead && lead.q==='Vada avanti.' && lead.deck==='p2' && allFirst,'"Vada avanti" is in Part 2 and opens that deck every time, whatever the shuffle'); }
+    ok(lead && lead.q==='Vada avanti.' && lead.deck==='dir' && allFirst,'"Vada avanti" is in the traffic deck and opens that deck every time, whatever the shuffle'); }
   // The link into the page leaves the drill open (20261104z).
   { w.setDriveCardMastered(cards.map(c=>c.id),false); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
     panel().querySelector('[data-dp=begin][data-deck=p2]').click(); P().querySelector('[data-dp=show]').click();

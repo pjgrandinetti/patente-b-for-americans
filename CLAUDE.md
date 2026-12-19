@@ -7167,6 +7167,36 @@ to areas open to the public, and the two Reference rows whose only source was
     and keeps the drill for Resume. The reviewer's ⚑ sits in the card.
     `.link-btn` was styled only inside the exam date box; it now covers
     the panel and this screen.
+  - **The page and the cards follow the Ministry's examination sheet
+    (20261105a, maintainer, 2026-12-19).** The *Scheda esame pratico di
+    guida, patenti categoria B, B cod. 96 e speciali* is attached to
+    circular prot. 18501 of 7 September 2017 and is on the Portale
+    dell'Automobilista. It lists every item with a SI and a NO box. Phase 1
+    has five mandatory checks (seat, mirrors, belt, head restraint, doors
+    with trunk, door light and hood) and six groups of which the examiner
+    picks "a caso almeno 2" (tires, steering, brakes, fluid levels, lights,
+    horn). Phase 2 is the four maneuvers. Phase 3 is driving in traffic,
+    which opens with *partenza da fermo* and closes with the precautions on
+    getting out. **Circular prot. 19259 of 18 September 2017 suspended the
+    sheets' use**, and no source read says they were adopted later, so the
+    page calls it the Ministry's sheet and does not say the examiner fills
+    it in. The sheet names what is checked, never how it is judged. Changed
+    to match it: Part 1's list in both halves (the five checks, then
+    "Checks picked at random" with the six groups), thirteen new `p1`
+    cards (head restraint, tire size, recommended pressure, spare, wheel
+    controls, steering play, brake pedal, parking brake, where oil is
+    added, lights and reflectors, high-beam indicator, headlight leveling,
+    rear fog light; 44 in the deck), and moving off, which is now the first
+    subsection of Part 3 and the first card of the `dir` deck. Part 2's
+    opening still says the car first leaves a standstill there. This
+    supersedes "Moving off leads Part 2" below. Of the new cards the bank
+    supports the head restraint (24326, 24327), the tire size on the
+    registration document (24585), the spare's pressure (25229), the blue
+    high-beam light (24198) and the rear fog light (24152, 24160, 24161).
+    The rest is ordinary knowledge of cars with no source: where the
+    recommended pressure is printed, how to check steering play and pedal
+    travel, the oil filler cap, the leveling wheel's numbers. A card may
+    now hold an answer alone. 114 pills.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record
