@@ -41,7 +41,7 @@ setTimeout(()=>{
     const withPill=lis.filter(e=>e.querySelector(':scope > .rb-it')).length;
     { const a=[...body.querySelectorAll('a')].find(x=>/files\/scheda-esame-pratico-guida-b\.pdf$/.test(x.getAttribute('href'))); ok(a && a.target==='_blank' && fs.existsSync(root+'/files/scheda-esame-pratico-guida-b.pdf') && /(suspended, so you will not be given one|sospeso, quindi non te ne verrà consegnata una)/.test(a.closest('p').textContent),'the Ministry\'s sheet is linked, the file is in the app, and the page says no sheet is handed over'); }
     { const en=[...body.querySelectorAll('a')].find(x=>/files\/road-test-sheet-english\.pdf$/.test(x.getAttribute('href'))); ok(IT ? !en : (en && fs.existsSync(root+'/files/road-test-sheet-english.pdf')),'the English translation of the sheet is linked for an English reader only, and the file is in the app'); }
-    ok(withPill===181,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
+    ok(withPill===182,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
     { const fear=lis.find(e=>/^Many learners dread driving on the autostrada/.test(e.textContent)), fp=fear&&fear.querySelector(':scope > .rb-it');
       if(fp) fp.click();
       const host=fear&&fear.closest('li');

@@ -7488,6 +7488,15 @@ to areas open to the public, and the two Reference rows whose only source was
       ... di cui almeno una a marcia indietro"), and does not state it as
       what happens in every test. This supersedes "the
       page does not say" in the public-streets bullet above.
+    - **The dashboard lights are pictured in the notes (20261106j,
+      maintainer).** The cards showed them and the Concepts did not. In
+      both halves, with topic 14's own captions: Warning lights has the
+      oil can (4590), temperature (4588), battery (4589), brake fault
+      (4591) and seat belt (4592), each figure BEFORE its bullet, and
+      gained a brake bullet that points to the Brakes topic; Brakes has
+      4591 before its warning-light bullet; Lights has high beams, low
+      beams, turn signals and hazard lights (4579 to 4582) before the
+      indicator-lights bullet. 182 pills.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

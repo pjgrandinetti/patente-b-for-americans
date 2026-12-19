@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106i';
+const APP_VERSION     = '20261106j';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1844,6 +1844,9 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 - Check that the brake pedal has no free travel. Press it with the car standing still, and it must resist at once.
 - Find and apply the parking brake.
+
+![!small Brake fault: circled exclamation mark](domandeb_images/4591.jpeg)
+
 - Point out the brake warning light. It is red and shows a fault in the braking system, such as worn pads or a low level of brake fluid.
 - If it comes on while you are on the autostrada, stop in the emergency lane or in a lay-by and call roadside assistance.
 
@@ -1858,6 +1861,9 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 - Check the general condition of the lights and reflectors.
 - Switch on the low beams, the high beams, the turn signals, the hazard lights, the front fog lights and the rear fog light.
+
+![!small High beams: straight horizontal lines](domandeb_images/4579.jpeg) ![!small Low beams: lines slanting down](domandeb_images/4580.jpeg) ![!small Turn signals: two arrows](domandeb_images/4581.jpeg) ![!small Hazard lights: the double triangle](domandeb_images/4582.jpeg)
+
 - Point out the indicator lights. The one for the high beams is blue.
 - Set the headlight leveling control for the car's load.
 - The rear fog light is for fog with visibility under 50 meters, heavy rain and heavy snow.
@@ -1870,9 +1876,25 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 ### Warning lights
 
 - Be ready to name each warning light and to say what you do when it comes on.
+
+![!small Oil pressure: the oil can](domandeb_images/4590.jpeg)
+
 - The oil light shows that the oil pressure is too low. Stop the engine at once.
+
+![!small Coolant temperature: thermometer over waves](domandeb_images/4588.jpeg)
+
 - The temperature light shows that the engine is overheating. Stop as soon as you safely can and let the engine cool.
+
+![!small Battery: charging fault](domandeb_images/4589.jpeg)
+
 - The battery light shows that the alternator is not charging the battery. Have the car checked soon.
+
+![!small Brake fault: circled exclamation mark](domandeb_images/4591.jpeg)
+
+- The brake light shows a fault in the braking system. The Brakes topic says what to do.
+
+![!small Seat belt](domandeb_images/4592.jpeg)
+
 - The seat belt light shows that someone has not fastened a seat belt.
 
 ### Breakdowns and documents
@@ -2275,6 +2297,9 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 - Controlla che il pedale del freno non abbia corsa a vuoto. Premilo a veicolo fermo, e deve opporre resistenza subito.
 - Individua e aziona il freno di stazionamento.
+
+![!small Avaria freni: punto esclamativo nel cerchio](domandeb_images/4591.jpeg)
+
 - Indica la spia dei freni. È rossa e segnala un'anomalia dell'impianto frenante, come pastiglie consumate o un livello basso del liquido dei freni.
 - Se si accende mentre sei in autostrada, fermati nella corsia di emergenza o in una piazzola e chiama il soccorso stradale.
 
@@ -2289,6 +2314,9 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 - Controlla lo stato generale di fari e catadiottri.
 - Accendi gli anabbaglianti, gli abbaglianti, gli indicatori di direzione, le luci di emergenza, i fendinebbia e la luce posteriore per nebbia.
+
+![!small Abbaglianti: lineette orizzontali](domandeb_images/4579.jpeg) ![!small Anabbaglianti: lineette inclinate](domandeb_images/4580.jpeg) ![!small Indicatori di direzione: due frecce](domandeb_images/4581.jpeg) ![!small Luci di emergenza: doppio triangolo](domandeb_images/4582.jpeg)
+
 - Indica le spie delle luci. Quella degli abbaglianti è blu.
 - Regola l'assetto dei fari in base al carico.
 - La luce posteriore per nebbia serve con nebbia e visibilità inferiore a 50 metri, con pioggia intensa e con fitta nevicata.
@@ -2301,9 +2329,25 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 ### Spie
 
 - Preparati a riconoscere ogni spia e a dire che cosa fai quando si accende.
+
+![!small Pressione olio: l'oliera](domandeb_images/4590.jpeg)
+
 - La spia dell'olio indica una pressione dell'olio insufficiente. Spegni subito il motore.
+
+![!small Temperatura liquido di raffreddamento](domandeb_images/4588.jpeg)
+
 - La spia della temperatura indica che il motore si sta surriscaldando. Fermati appena puoi farlo in sicurezza e lascia raffreddare il motore.
+
+![!small Batteria: avaria di ricarica](domandeb_images/4589.jpeg)
+
 - La spia della batteria indica che l'alternatore non carica la batteria. Fai controllare l'auto al più presto.
+
+![!small Avaria freni: punto esclamativo nel cerchio](domandeb_images/4591.jpeg)
+
+- La spia dei freni indica un'anomalia dell'impianto frenante. L'argomento Freni dice che cosa fare.
+
+![!small Cintura di sicurezza](domandeb_images/4592.jpeg)
+
 - La spia delle cinture indica che qualcuno non ha allacciato la cintura.
 
 ### Guasti e documenti
