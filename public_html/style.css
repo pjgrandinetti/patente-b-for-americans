@@ -528,7 +528,6 @@ body {
 .dash-topics-box > .drive-practice { padding: .2rem 1.35rem 1rem; border-bottom: 1px solid var(--border); margin-bottom: .8rem; }
 .drive-practice .dp-title { margin: .6rem 0 .4rem; font-size: 1.05rem; }
 .drive-practice .dp-intro, .drive-practice .dp-note { color: var(--muted-text, var(--muted)); font-size: .92rem; margin: .3rem 0 .6rem; }
-.drive-practice .dp-hide { display: flex; gap: .5rem; align-items: center; font-size: .92rem; margin: .2rem 0 .8rem; }
 .drive-practice .dp-part { margin: 1rem 0 .5rem; font-size: .98rem; }
 .drive-practice .dp-grid { margin-bottom: .4rem; }
 .drive-practice .dp-tile .topic-title-it { font-size: .92rem; margin-bottom: .5rem; }

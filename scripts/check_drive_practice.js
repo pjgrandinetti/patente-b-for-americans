@@ -31,14 +31,14 @@ setTimeout(()=>{
   const cards=w.eval('DRIVE_CARDS'), topics=w.eval('DRIVE_TOPICS'), parts=w.eval('DRIVE_PARTS');
   const said=[]; w.speakItalian=t=>said.push(t); w.confirm=()=>true;
   // Hidden text is the default (20261105i): heard first, then the Italian, then the answer.
-  { ok(w.driveHideText() && panel().querySelector('input[data-dp=hide]').checked,'with nothing chosen the Italian text is hidden, and the checkbox is on');
+  { ok(!panel().querySelector('input[type=checkbox]') && !/Hide the Italian|Nascondi il testo/.test(panel().textContent),'there is no option: the text of a spoken card is always hidden first (20261105l)');
     const tp=w.eval('DRIVE_TOPICS')[0]; panel().querySelector('.dp-tile[data-topic="'+tp.id+'"] [data-dp=begin]').click();
     const row=()=>scr().querySelector('.dp-item');
-    ok(!row().querySelector('.dp-q-it') && !!row().querySelector('.dp-speak-q') && !!row().querySelector('[data-dp=text]') && !!row().querySelector('[data-dp=show]'),'a spoken row opens with its 🔊, Show the Italian and Show the answer, and no text');
+    ok(!row().querySelector('.dp-q-it') && !!row().querySelector('.dp-speak-q') && /^(Show Text|Mostra il testo)$/.test(row().querySelector('[data-dp=text]').textContent) && !!row().querySelector('[data-dp=show]'),'a spoken row opens with its 🔊, '+row().querySelector('[data-dp=text]').textContent+' and Show the answer, and no text');
     row().querySelector('[data-dp=text]').click();
-    ok(!!row().querySelector('.dp-q-it') && !row().querySelector('.dp-answer') && !row().querySelector('[data-dp=text]') && !!row().querySelector('[data-dp=show]') && !scr().querySelectorAll('.dp-item')[1].querySelector('.dp-q-it'),'Show the Italian reveals that row\'s text alone, with the answer still hidden');
+    ok(!!row().querySelector('.dp-q-it') && !row().querySelector('.dp-answer') && !row().querySelector('[data-dp=text]') && !!row().querySelector('[data-dp=show]') && !scr().querySelectorAll('.dp-item')[1].querySelector('.dp-q-it'),'Show Text reveals that row\'s text alone, with the answer still hidden');
     scr().querySelector('[data-dp=stop]').click();
-    w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"0")}catch(e){}'); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
+    w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   ok(box.open && !!panel() && panel().nextElementSibling===box.querySelector('.dt-about') && !box.querySelector('.dt-about').open && !!box.querySelector('.dt-about .drive-body') && !onDrive(),'the box stands open on the topics, with the page in a closed disclosure under them (20261105d)');
   // The content itself.
   const ids=new Set(cards.map(c=>c.id));
@@ -69,7 +69,7 @@ setTimeout(()=>{
     ok(onDrive() && $('screen-dashboard').classList.contains('hidden') && /^✕ (Exit|Esci)$/.test(scr().querySelector('.study-header #drive-exit').textContent) && scr().querySelector('.topic-badge').textContent===parts[0][IT?'it':'en'] && scr().querySelector('#drive-card').classList.contains('card'),'a topic opens on a screen of its own, with the study screen\'s header, the part in the badge, and the card');
     ok(new RegExp('^0 (of|di) '+n+' ').test($('drive-progress-label').textContent) && (segs.length===n || segs.length===1) && !scr().querySelector('.study-progress-seg.is-done'),'the progress label and bar count the topic\'s cards: '+$('drive-progress-label').textContent); }
   ok(items().map(i=>i.dataset.card).join()===t0.cards.join() && scr().querySelector('.dp-group').textContent===t0[IT?'it':'en'] && !!scr().querySelector('.dp-tag') && !!scr().querySelector('.dp-notes'),'the page holds the topic, one row per card in order, its label from the sheet and a Concepts button');
-  ok(items().every(i=>i.querySelector('.dp-q-it') && i.querySelector('[data-dp=show]') && !i.querySelector('.dp-answer')) && !scr().querySelector('#drive-card').textContent.includes(first.en),'each row shows the Italian and a Show button, with no meaning and no answer');
+  ok(items().every(i=>!i.querySelector('.dp-q-it') && i.querySelector('.dp-audio-only') && i.querySelector('[data-dp=show]') && !i.querySelector('.dp-answer')) && !scr().querySelector('#drive-card').textContent.includes(first.en),'each row of a spoken topic shows no Italian, a Show button, no meaning and no answer');
   item(first.id).querySelector('.dp-speak-q').click();
   ok(said[said.length-1]===first.q,'the 🔊 reads the Italian');
   item(first.id).querySelector('[data-dp=show]').click();
@@ -119,21 +119,18 @@ setTimeout(()=>{
   ok(!onDrive() && tiles().every(x=>x.classList.contains('dp-tile-done')),'Finish returns to the main page, with every tile mastered');
   panel().querySelector('[data-dp=restart]').click();
   ok(cards.every(c=>!w.driveCardMastered(c.id)) && /^(Begin|Inizia)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent),'Start every topic over puts every card back');
-  // Audio only.
-  const cb=P().querySelector('input[data-dp=hide]'); cb.checked=true; cb.dispatchEvent(new w.Event('change',{bubbles:true}));
+  // An open answer shows its row's Italian.
   tile(t0.id).querySelector('[data-dp=begin]').click();
-  ok(!scr().querySelector('.dp-q-it') && items().every(i=>i.querySelector('.dp-audio-only')),'with the text hidden no row shows its Italian');
   P().querySelector('[data-dp=show]').click();
-  ok(items()[0].querySelector('.dp-q-it').textContent===first.q && !items()[1].querySelector('.dp-q-it'),'and a row shows its Italian text once its answer is open');
-  P().querySelector('[data-dp=stop]').click();
-  w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"0")}catch(e){}'); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
+  ok(items()[0].querySelector('.dp-q-it').textContent===first.q && !items()[1].querySelector('.dp-q-it'),'a row shows its Italian text once its answer is open');
+  P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++'); w.renderDashboard();
   // A situation card says that nothing is spoken.
-  { w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"1")}catch(e){}'); w.eval('_dpVer++');
+  {
     const tj=topics.find(x=>x.id==='t-off'); tile(tj.id).querySelector('[data-dp=begin]').click();
     const sitId=tj.cards.find(id=>cards.find(c=>c.id===id).sit), saidId=tj.cards.find(id=>!cards.find(c=>c.id===id).sit);
     const it2=id=>scr().querySelector('.dp-item[data-card="'+id+'"]');
-    ok(!!it2(sitId).querySelector('.dp-q-it') && !it2(sitId).querySelector('.dp-audio-only') && !it2(saidId).querySelector('.dp-q-it') && !!it2(saidId).querySelector('.dp-audio-only'),'with audio only, a situation card keeps its text and a spoken card hides it (20261105h)');
-    P().querySelector('[data-dp=stop]').click(); w.eval('try{localStorage.setItem(DRIVE_HIDE_KEY,"0")}catch(e){}'); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
+    ok(!!it2(sitId).querySelector('.dp-q-it') && !it2(sitId).querySelector('.dp-audio-only') && !it2(saidId).querySelector('.dp-q-it') && !!it2(saidId).querySelector('.dp-audio-only'),'a situation card shows its text and a spoken card hides it (20261105h)');
+    P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   { const ts=topics.find(x=>x.id==='t-curve'); tile(ts.id).querySelector('[data-dp=begin]').click();
     P().querySelector('[data-dp=show]').click();
     ok(!!scr().querySelector('.dp-answer .dp-sit'),'a situation card says that the examiner says nothing there');

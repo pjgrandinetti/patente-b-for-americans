@@ -7324,6 +7324,12 @@ to areas open to the public, and the two Reference rows whose only source was
       nothing on Android). The only platform-independent route is recorded
       audio shipped with the app, which was not asked for. Do not bring the
       name list back.
+    - **No option: a spoken card's text is ALWAYS hidden first (20261105l,
+      maintainer: "eliminate the option completely, and always hide the
+      text").** The checkbox, `DRIVE_HIDE_KEY`, `driveHideText` and
+      `dp.hide` are gone, so every mention of them above is history. The
+      first button reads "Show Text" (his wording; it read "Show the
+      Italian"), Italian "Mostra il testo".
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
@@ -7349,7 +7355,7 @@ to areas open to the public, and the two Reference rows whose only source was
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 50 checks in each face.
+  `scripts/check_drive_practice.js`, 49 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

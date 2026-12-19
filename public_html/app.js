@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105k';
+const APP_VERSION     = '20261105l';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -477,14 +477,13 @@ const T = {
   // Practice for the driving test (20261104r): flashcards the learner judges.
   'dp.title':    { en: 'Practice', it: 'Esercizi' },
   'dp.intro':    { en: 'Each card is something the examiner can say, or a situation the examiner watches, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è qualcosa che l\u2019esaminatore può dire, o una situazione che l\u2019esaminatore osserva. Decidi che cosa significa e che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
-  'dp.hide':     { en: 'Hide the Italian text and play the audio only', it: 'Nascondi il testo e riproduci solo l\u2019audio' },
   'dp.count':    { en: '{0} of {1} mastered', it: '{0} di {1} imparate' },
   'dp.begin':    { en: 'Begin', it: 'Inizia' },
   'dp.resume':   { en: 'Resume', it: 'Riprendi' },
   'dp.all':      { en: 'All mastered', it: 'Tutte imparate' },
   'dp.left':     { en: '{0} left', it: '{0} rimaste' },
   'dp.audioOnly': { en: 'Audio only', it: 'Solo audio' },
-  'dp.showText': { en: 'Show the Italian', it: 'Mostra il testo' },
+  'dp.showText': { en: 'Show Text', it: 'Mostra il testo' },
   'dp.show':     { en: 'Show the answer', it: 'Mostra la risposta' },
   'dp.means':    { en: 'It means:', it: 'Significa:' },
   'dp.answer':   { en: 'Say:', it: 'Rispondi:' },
@@ -12606,7 +12605,6 @@ const DRIVE_CARDS = [
 // Merged card by card, the later choice winning, so two devices that each
 // master different cards keep both.
 const DRIVE_CARDS_KEY = 'patente_drive_cards';
-const DRIVE_HIDE_KEY = 'patente_drive_hide';   // this device only, like the grammar toggle
 function driveCardState() {
   let o = null;
   try { o = JSON.parse(localStorage.getItem(DRIVE_CARDS_KEY) || 'null'); } catch { }
@@ -12638,9 +12636,6 @@ function mergeDriveCards(raw) {
   if (changed) { safeSetItem(DRIVE_CARDS_KEY, JSON.stringify(mine)); _dpVer++; }
   return changed;
 }
-// Hidden by default (20261105i, maintainer): what the examiner says is heard
-// first, and the learner reveals the Italian text, then the answer.
-function driveHideText() { try { return localStorage.getItem(DRIVE_HIDE_KEY) !== '0'; } catch { return true; } }
 let _dpVer = 0;            // bumps on every change, so the panel knows to redraw
 let _dp = null;            // the topic open in the drill: { topic, rows, shown, kept }
 // The practice is organized by TOPIC, as the theory is (20261105d, maintainer,
@@ -12837,7 +12832,9 @@ function renderDriveScreen() {
     const done = driveCardMastered(id, st), shown = !done && !!_dp.shown[id], kept = !done && !!_dp.kept[id];
     // Audio only hides what the examiner SAYS. A situation card names
     // something nobody says, so its text always shows (20261105h).
-    const hide = driveHideText() && !shown && !done && !card.sit && !(_dp.text && _dp.text[id]);
+    // What the examiner says is always heard first (20261105l, maintainer:
+    // no option). The learner reveals the text, then the answer.
+    const hide = !shown && !done && !card.sit && !(_dp.text && _dp.text[id]);
     h += `<div class="dp-item${done ? ' is-mastered' : ''}${kept ? ' is-kept' : ''}" data-card="${e(id)}">` +
       `<div class="dp-item-head">` +
       (card.img ? `<img class="dp-img" src="${e(card.img)}" alt="">` : '') +
@@ -12905,7 +12902,6 @@ function drivePracticeHtml() {
   const st = driveCardState();
   const e = escHtml;
   let h = `<p class="dp-intro">${e(t('dp.intro'))}</p>`;
-  h += `<label class="dp-hide"><input type="checkbox" data-dp="hide"${driveHideText() ? ' checked' : ''}> ${e(t('dp.hide'))}</label>`;
   for (const p of DRIVE_PARTS) {
     h += `<h4 class="dp-part">${e(p[L])}</h4><div class="topic-grid dp-grid">`;
     for (const tp of DRIVE_TOPICS.filter(x => x.part === p.id)) {
@@ -12957,11 +12953,6 @@ function paintDrivePractice(box) {
       }
       paintDrivePractice(box);
       updateResumeButton();
-    });
-    panel.addEventListener('change', e => {
-      if (e.target.dataset.dp !== 'hide') return;
-      try { localStorage.setItem(DRIVE_HIDE_KEY, e.target.checked ? '1' : '0'); } catch { }
-      _dpVer++;
     });
     box.addEventListener('toggle', () => { if (box.open) redrawTopicBars(); });
   }
