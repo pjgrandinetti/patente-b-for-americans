@@ -53,7 +53,8 @@ SKIP_LINES = ('Concepts,', 'The two words differ', '*Abbagliante* means', 'If yo
 # The same in the English notes, which say more than the Italian ones do.
 EN_ONLY = [(' and gives every direction in Italian', ' and gives every direction'),
            (' The examiner may also ask questions aloud, in Italian.', ' The examiner may also ask questions aloud.'),
-           (' (PDF, in Italian)', ' (PDF)')]
+           (' (PDF, in Italian)', ' (PDF)'),
+           (', the Italian auto club,', '')]
 
 NODE = r"""
 const fs = require('fs');
