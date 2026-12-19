@@ -7561,6 +7561,17 @@ to areas open to the public, and the two Reference rows whose only source was
       1.55 line height, the theory card's own figures; the topic heading,
       the speaker and the Show buttons came down with them. A new style on
       this screen takes its size from the theory card's, not a fresh one.
+    - **One small check mark replaces Mastered and Keep practicing
+      (20261106r, maintainer: only a Mastered control is needed, much
+      smaller, a check mark with hover help).** Every row carries a round
+      ✓ at its right (`.dp-check`, `aria-pressed`), before or after its
+      answer is shown: a tap masters the card and fills the mark green, a
+      second tap takes it back. Its tooltip says what it means in each
+      state (`dp.checkOff`, `dp.checkOn`). The Keep practicing button, the
+      "To practice again" chip, the separate Undo link, `_dp.kept` and the
+      two large buttons under an open answer are gone; a card not checked
+      is still to practice. Read "Mastered or Keep practicing" in the
+      bullets above as this mark.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

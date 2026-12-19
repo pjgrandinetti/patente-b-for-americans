@@ -84,10 +84,11 @@ setTimeout(()=>{
   ok(!!ans && scr().querySelectorAll('.dp-answer').length===1 && (IT ? !ans.textContent.includes(first.en) : ans.textContent.includes(first.en)) && ans.querySelectorAll('ol li').length===(first.do||[]).length && ans.querySelectorAll('.dp-fail li').length===first.fail.length,'Show opens that row\'s answer alone: the meaning ('+(IT?'none for an Italian browser':'English')+'), the steps in order and what fails it');
   item(secondC.id).querySelector('[data-dp=show]').click();
   ok(scr().querySelectorAll('.dp-answer').length===2,'a second row opens beside the first');
-  item(first.id).querySelector('[data-dp=keep]').click();
-  ok(!item(first.id).querySelector('.dp-answer') && item(first.id).classList.contains('is-kept') && !!item(first.id).querySelector('[data-dp=show]') && !w.driveCardMastered(first.id),'Keep practicing closes the row, marks it, and leaves it to be shown again');
+  { const ck=item(first.id).querySelector('.dp-check');
+    ok(items().every(i=>i.querySelectorAll('.dp-check').length===1) && ck.textContent==='✓' && ck.getAttribute('aria-pressed')==='false' && /(Mark as mastered|Segna come imparata)/.test(ck.title) && !scr().querySelector('[data-dp=keep]') && !/Keep practicing|Da ripassare/.test(scr().querySelector('#drive-card').textContent),'every row has one small check mark with a tooltip, and there is no Keep practicing'); }
   item(second).querySelector('[data-dp=mastered]').click();
   ok(w.driveCardMastered(second) && item(second).classList.contains('is-mastered') && /^1 /.test($('drive-progress-label').textContent) && scr().querySelectorAll('.study-progress-seg.is-done').length===1,'Mastered records the card, keeps its row in view with a mark, and moves the progress bar');
+  ok(item(second).querySelector('.dp-check').classList.contains('is-on') && item(second).querySelector('.dp-check').getAttribute('aria-pressed')==='true' && /(Tap to practice this card again|Tocca per ripassare ancora)/.test(item(second).querySelector('.dp-check').title),'the check mark is filled on a mastered row, and says a tap takes it back');
   item(second).querySelector('[data-dp=undo]').click();
   ok(!w.driveCardMastered(second) && !!item(second).querySelector('[data-dp=show]'),'Undo puts it back');
   item(second).querySelector('[data-dp=show]').click(); item(second).querySelector('[data-dp=mastered]').click();

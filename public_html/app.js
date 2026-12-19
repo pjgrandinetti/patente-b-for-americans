@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106q';
+const APP_VERSION     = '20261106r';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -482,7 +482,7 @@ const T = {
   'dp.hideAll':  { en: 'Hide all text and answers', it: 'Nascondi tutto il testo e le risposte' },
   'dp.after':    { en: 'After the topics', it: 'Dopo gli argomenti' },
   'dp.title':    { en: 'Practice by topic', it: 'Esercizi per argomento' },
-  'dp.intro':    { en: 'Each card is something the examiner can say, or a situation the examiner watches, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è qualcosa che l\u2019esaminatore può dire, o una situazione che l\u2019esaminatore osserva. Decidi che cosa significa e che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
+  'dp.intro':    { en: 'Each card is something the examiner can say, or a situation the examiner watches, in Italian. Decide what it means and what you would do, then show the answer. Tap \u2713 on a card when you no longer need to practice it.', it: 'Ogni scheda è qualcosa che l\u2019esaminatore può dire, o una situazione che l\u2019esaminatore osserva. Decidi che cosa significa e che cosa faresti, poi mostra la risposta. Tocca \u2713 su una scheda quando non hai più bisogno di ripassarla.' },
   'dp.count':    { en: '{0} of {1} mastered', it: '{0} di {1} imparate' },
   'dp.begin':    { en: 'Begin', it: 'Inizia' },
   'dp.resume':   { en: 'Resume', it: 'Riprendi' },
@@ -500,11 +500,11 @@ const T = {
   'dp.next':     { en: 'Next', it: 'Avanti' },
   'dp.finish':   { en: 'Finish', it: 'Fine' },
   'dp.undo':     { en: 'Undo', it: 'Annulla' },
-  'dp.keptChip': { en: 'To practice again', it: 'Da ripassare' },
+  'dp.checkOff': { en: 'Mark as mastered: you no longer need to practice this card', it: 'Segna come imparata: non hai più bisogno di ripassare questa scheda' },
+  'dp.checkOn':  { en: 'Mastered. Tap to practice this card again', it: 'Imparata. Tocca per ripassare ancora questa scheda' },
   'dp.exit':     { en: '✕ Exit', it: '✕ Esci' },
   'dp.progress': { en: '{0} of {1} cards mastered', it: '{0} di {1} schede imparate' },
   'dp.mastered': { en: 'Mastered', it: 'Imparata' },
-  'dp.keep':     { en: 'Keep practicing', it: 'Da ripassare' },
   'dp.stop':     { en: 'Stop for now', it: 'Interrompi per ora' },
   'dp.doneList': { en: 'Mastered ({0})', it: 'Imparate ({0})' },
   'dp.again':    { en: 'Practice again', it: 'Ripassa di nuovo' },
@@ -12855,7 +12855,7 @@ function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id =
 // Open the topic's page. It shows every card of the topic, the mastered ones
 // with their mark, as a theory card shows every statement.
 function openDriveGroup(tp) {
-  _dp = { topic: tp.id, rows: tp.cards.slice(), shown: {}, kept: {}, text: {} };
+  _dp = { topic: tp.id, rows: tp.cards.slice(), shown: {}, text: {} };
   _dpVer++;
 }
 // The next topic with a card left, starting after `from` and coming round to
@@ -12911,8 +12911,7 @@ function ensureDriveScreen() {
     }
     else if (act === 'text') _dp.text[id] = true;
     else if (act === 'show') _dp.shown[id] = true;
-    else if (act === 'keep') { _dp.kept[id] = true; delete _dp.shown[id]; }
-    else if (act === 'mastered') { setDriveCardMastered(id, true); delete _dp.shown[id]; delete _dp.kept[id]; }
+    else if (act === 'mastered') { setDriveCardMastered(id, true); delete _dp.shown[id]; }
     else if (act === 'undo') setDriveCardMastered(id, false);
     else if (act === 'next') {
       const tp = nextDriveTopic(_dp.topic);
@@ -13056,13 +13055,13 @@ function renderDriveScreen() {
   }
   for (const id of _dp.rows) {
     const card = DRIVE_CARDS.find(c => c.id === id);
-    const done = driveCardMastered(id, st), shown = !done && !!_dp.shown[id], kept = !done && !!_dp.kept[id];
+    const done = driveCardMastered(id, st), shown = !done && !!_dp.shown[id];
     // Audio only hides what the examiner SAYS. A situation card names
     // something nobody says, so its text always shows (20261105h).
     // What the examiner says is always heard first (20261105l, maintainer:
     // no option). The learner reveals the text, then the answer.
     const hide = !shown && !done && !card.sit && !(_dp.text && _dp.text[id]);
-    h += `<div class="dp-item${done ? ' is-mastered' : ''}${kept ? ' is-kept' : ''}" data-card="${e(id)}">` +
+    h += `<div class="dp-item${done ? ' is-mastered' : ''}" data-card="${e(id)}">` +
       `<div class="dp-item-head">` +
       // A picture that would give the answer away waits for the text or
       // the answer (20261106p, maintainer); one the question is ABOUT, a
@@ -13070,11 +13069,14 @@ function renderDriveScreen() {
       (card.img && (!hide || card.imgQ) ? `<img class="dp-img" src="${e(card.img)}" alt="">` : '') +
       `<p class="dp-q">${speak(card.q, 'dp-speak-q')} ` +
       (hide ? `<span class="dp-audio-only">${e(t('dp.audioOnly'))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>` +
-      (done ? `<span class="dp-chip dp-chip-done">✓ ${e(t('dp.mastered'))}</span> <button type="button" class="link-btn" data-dp="undo" data-card="${e(id)}">${e(t('dp.undo'))}</button>`
-        : shown ? ''
-        : (kept ? `<span class="dp-chip">${e(t('dp.keptChip'))}</span> ` : '') +
-          (hide ? `<button type="button" class="btn-secondary dp-show dp-showtext" data-dp="text" data-card="${e(id)}">${e(t('dp.showText'))}</button>` : '') +
+      (done || shown ? ''
+        : (hide ? `<button type="button" class="btn-secondary dp-show dp-showtext" data-dp="text" data-card="${e(id)}">${e(t('dp.showText'))}</button>` : '') +
           `<button type="button" class="btn-secondary dp-show" data-dp="show" data-card="${e(id)}">${e(t('dp.show'))}</button>`) +
+      // One small check mark on every row (20261106r, maintainer): tap it
+      // when the card is mastered, tap it again to take that back. Its
+      // tooltip says what it means. There is no Keep practicing: a card not
+      // checked is still to practice.
+      `<button type="button" class="dp-check${done ? ' is-on' : ''}" data-dp="${done ? 'undo' : 'mastered'}" data-card="${e(id)}" aria-pressed="${done ? 'true' : 'false'}" aria-label="${e(t(done ? 'dp.checkOn' : 'dp.checkOff'))}" title="${e(t(done ? 'dp.checkOn' : 'dp.checkOff'))}">✓</button>` +
       `</div>`;
     if (shown) {
       h += `<div class="dp-answer">`;
@@ -13085,8 +13087,6 @@ function renderDriveScreen() {
       if (card.know && card.know.length) h += `<p class="dp-row"><strong>${e(t('dp.know'))}</strong></p>` + list(card.know, 'ul');
       if (card.do && card.do.length) h += `<p class="dp-row"><strong>${e(t('dp.do'))}</strong></p>` + list(card.do, 'ol');
       if (card.fail && card.fail.length) h += `<p class="dp-row dp-fail-h"><strong>${e(t('dp.fail'))}</strong></p>` + `<div class="dp-fail">` + list(card.fail, 'ul') + `</div>`;
-      h += `<div class="dp-actions"><button type="button" class="btn-secondary" data-dp="keep" data-card="${e(id)}">${e(t('dp.keep'))}</button>` +
-        `<button type="button" class="btn-primary" data-dp="mastered" data-card="${e(id)}">${e(t('dp.mastered'))}</button></div>`;
       h += `</div>`;
     }
     // Reviewer comments (20261104u, maintainer): one ⚑ for each card.
