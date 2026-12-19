@@ -275,11 +275,23 @@ def w(k):
     return esc(W[k][1 if EN else 0])
 
 
-def card_tex(c, data, figs):
+def card_tex(c, data, figs, seen):
     pair = lambda r: inline(r[0].replace(', the Italian auto club,', '') if EN else r[1])
     # Lines about the app's own screen, or written for a learner of Italian, are left out.
-    rows = lambda rs: [r for r in rs if not r[0].startswith(SKIP_LINES)]
-    lst = lambda rs, env: f'\\begin{{{env}}}\n' + ''.join(f'\\item {pair(r)}\n' for r in rows(rs)) + f'\\end{{{env}}}\n'
+    # A line of what to know, of the mistakes or of what ends the test is
+    # printed once in a topic: on paper the cards sit one under another, and
+    # the reader has just read it. The steps are never thinned, since their
+    # order is the point.
+    def rows(rs, once=True):
+        out = []
+        for r in rs:
+            if r[0].startswith(SKIP_LINES) or (once and r[0] in seen):
+                continue
+            if once:
+                seen.add(r[0])
+            out.append(r)
+        return out
+    lst = lambda rs, env: f'\\begin{{{env}}}\n' + ''.join(f'\\item {pair(r)}\n' for r in rs) + f'\\end{{{env}}}\n'
     pic = f'\\,\\raisebox{{-0.25\\height}}{{\\includegraphics[height=1.5em]{{{figs.path(c["img"])}}}}}' if c.get('img') else ''
     if c.get('sit'):
         h = f'\\textbf{{{esc(c["en"] if EN else c["q"])}}}{pic}\\par\\nopagebreak\n'
@@ -289,13 +301,15 @@ def card_tex(c, data, figs):
             h += f'\\emph{{{esc(c["en"])}}}\\par\n'
     if c.get('a'):
         h += f'\\cardlab{{{w("answer")}}} «{esc(c["a"])}»' + (f' \\emph{{{esc(c["aEn"])}}}' if EN and c.get('aEn') else '') + '\\par\n'
-    if c.get('know') and rows(c['know']):
-        h += f'\\cardhead{{{w("know")}}}\n' + lst(c['know'], 'itemize')
+    know = rows(c.get('know', []))
+    if know:
+        h += f'\\cardhead{{{w("know")}}}\n' + lst(know, 'itemize')
     if c.get('do'):
-        h += f'\\cardhead{{{w("do")}}}\n' + lst(c['do'], 'enumerate')
-    if c.get('fail'):
-        h += f'\\cardhead{{{w("fail")}}}\n' + lst(c['fail'], 'itemize')
-    ends = [data['ends'][k] for k in data['endsCards'].get(c['id'], [])]
+        h += f'\\cardhead{{{w("do")}}}\n' + lst(rows(c['do'], once=False), 'enumerate')
+    fail = rows(c.get('fail', []))
+    if fail:
+        h += f'\\cardhead{{{w("fail")}}}\n' + lst(fail, 'itemize')
+    ends = rows([data['ends'][k] for k in data['endsCards'].get(c['id'], [])])
     if ends:
         h += f'\\cardhead{{\\color{{endred}}{w("ends")}}}\n' + lst(ends, 'itemize')
     return '\\begin{card}\n' + h + '\\end{card}\n'
@@ -308,8 +322,9 @@ def ask(key):
 
 
 def topic_box(t, data, cards, figs):
+    seen = set()
     return ('\\begin{attest}{' + w('box') + '}\n' +
-            ''.join(card_tex(cards[i], data, figs) for i in t['cards'] if i not in SKIP_CARDS) + '\\end{attest}\n\n' + ask(t['id']))
+            ''.join(card_tex(cards[i], data, figs, seen) for i in t['cards'] if i not in SKIP_CARDS) + '\\end{attest}\n\n' + ask(t['id']))
 
 
 PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
@@ -396,6 +411,8 @@ def main():
                 for x in extra:
                     body.append(f'\\subsection{{{esc(x[L])}}}\n' + render(held.get(x['id'], ''), figs) + topic_box(x, data, cards, figs))
                     used.add(x['id'])
+            if head == data['sec']['summary'][L]:
+                continue          # the Summary repeats the body; the guide leaves it out
             body.append(f'\\section{{{inline(head)}}}\n' + render(text, figs) + (ask('how') if head.startswith(data['sec']['how'][L]) else ''))
         else:
             body.append(f'\\subsection{{{inline(head)}}}\n' + render(text, figs))

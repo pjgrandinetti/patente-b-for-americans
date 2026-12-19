@@ -7844,6 +7844,14 @@ to areas open to the public, and the two Reference rows whose only source was
       emergency stop, stalling, the roundabout figures, the theory
       questions, what is missing). `--clean` leaves them out, for the copy
       a student reads.
+      **Shortened without losing content (maintainer's option 3).** Each
+      figure sits beside the list it illustrates, the Summary is left out
+      since it repeats the body, and a line of What to know, Mistakes to
+      avoid or Ends the test is printed once per topic. The steps are
+      never thinned, their order being the point. 24 pages. Measured
+      before: 12,800 words, 56% in the cards, about 130 of 433 card lines
+      restating a notes bullet. Cutting the notes to what the cards do not
+      say (about 18 pages) was offered and not decided.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
