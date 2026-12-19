@@ -126,6 +126,15 @@ setTimeout(()=>{
   ok(!onDrive() && tiles().every(x=>x.classList.contains('dp-tile-done')),'Finish returns to the main page, with every tile mastered');
   panel().querySelector('[data-dp=restart]').click();
   ok(cards.every(c=>!w.driveCardMastered(c.id)) && /^(Begin|Inizia)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent),'Start every topic over puts every card back');
+  // Show all text and answers.
+  { tile(t0.id).querySelector('[data-dp=begin]').click();
+    const allBtn=()=>scr().querySelector('[data-dp=all]');
+    ok(allBtn() && allBtn().textContent===(IT?'Mostra tutto il testo e le risposte':'Show all text and answers') && !scr().querySelector('.dp-answer'),'the topic page offers Show all text and answers, with nothing open yet');
+    const n0=said.length; allBtn().click();
+    ok(items().every(i=>i.querySelector('.dp-q-it') && i.querySelector('.dp-answer')) && allBtn().textContent===(IT?'Nascondi tutto il testo e le risposte':'Hide all text and answers') && said.length===n0,'one tap opens the text and the answer of every row, and reads nothing aloud');
+    allBtn().click();
+    ok(!scr().querySelector('.dp-answer') && items().filter(i=>!isSit(i)).every(i=>i.querySelector('.dp-audio-only')),'a second tap closes them, and the spoken rows are audio only again');
+    scr().querySelector('#drive-exit').click(); }
   // An open answer shows its row's Italian.
   tile(t0.id).querySelector('[data-dp=begin]').click();
   P().querySelector('[data-dp=show]').click();

@@ -7537,6 +7537,13 @@ to areas open to the public, and the two Reference rows whose only source was
       whose text shows at once is a situation (21). The check enforces the
       form: a spoken card's `q` ends with a period or a question mark, a
       situation's does not.
+    - **Show all text and answers (20261106o, maintainer).** A link at
+      the top of a topic's practice page (`data-dp="all"`, `.dp-allrow`)
+      opens the text and the answer of every row not yet mastered, for
+      reading a topic through, and then reads "Hide all text and answers",
+      which closes them and puts the spoken rows back to audio only. It
+      reads nothing aloud and records nothing; Mastered and Keep practicing
+      work on each open row as before.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

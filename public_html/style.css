@@ -546,6 +546,7 @@ body {
 #drive-progress-label { flex: 1; text-align: center; color: var(--muted); font-size: .85rem; line-height: 1.3; min-width: 0; }
 #screen-drive .dp-group-row { display: flex; align-items: center; gap: .8rem; justify-content: space-between; margin: .2rem 0 .3rem; }
 #screen-drive .dp-group { margin: 0; font-size: 1.1rem; }
+#screen-drive .dp-allrow { margin: .2rem 0 .5rem; text-align: right; font-size: .9rem; }
 #screen-drive .dp-tag { margin: 0 0 .6rem; font-size: .85rem; color: var(--muted-text, var(--muted)); }
 #screen-drive .dp-sit { font-size: .88rem; color: var(--muted-text, var(--muted)); }
 /* One row per card of the group (20261105b). */

@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106n';
+const APP_VERSION     = '20261106o';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -478,6 +478,8 @@ const T = {
   'keypoints.notes': { en: 'Open the full notes', it: 'Apri le note complete' },
   'drivetest.title': { en: 'The road test', it: 'L\u2019esame di guida' },
   // Practice for the road test (20261104r): flashcards the learner judges.
+  'dp.showAll':  { en: 'Show all text and answers', it: 'Mostra tutto il testo e le risposte' },
+  'dp.hideAll':  { en: 'Hide all text and answers', it: 'Nascondi tutto il testo e le risposte' },
   'dp.after':    { en: 'After the topics', it: 'Dopo gli argomenti' },
   'dp.title':    { en: 'Practice by topic', it: 'Esercizi per argomento' },
   'dp.intro':    { en: 'Each card is something the examiner can say, or a situation the examiner watches, in Italian. Decide what it means and what you would do, then show the answer. Mark the card as mastered when you no longer need it.', it: 'Ogni scheda è qualcosa che l\u2019esaminatore può dire, o una situazione che l\u2019esaminatore osserva. Decidi che cosa significa e che cosa faresti, poi mostra la risposta. Segna la scheda come imparata quando non ti serve più.' },
@@ -12899,7 +12901,15 @@ function ensureDriveScreen() {
     if (act === 'notes') { openDriveNotes(b.dataset.topic); return; }
     if (act === 'stop') { leaveDriveScreen(); return; }
     if (!_dp) return;
-    if (act === 'text') _dp.text[id] = true;
+    // Show all text and answers (20261106o, maintainer): every row not yet
+    // mastered opens at once, for reading a topic through; a second tap
+    // closes them again.
+    if (act === 'all') {
+      const open = _dp.rows.filter(r => !driveCardMastered(r));
+      if (open.length && open.every(r => _dp.shown[r])) { _dp.shown = {}; _dp.text = {}; }
+      else open.forEach(r => { _dp.shown[r] = true; });
+    }
+    else if (act === 'text') _dp.text[id] = true;
     else if (act === 'show') _dp.shown[id] = true;
     else if (act === 'keep') { _dp.kept[id] = true; delete _dp.shown[id]; }
     else if (act === 'mastered') { setDriveCardMastered(id, true); delete _dp.shown[id]; delete _dp.kept[id]; }
@@ -13040,6 +13050,10 @@ function renderDriveScreen() {
     `<div class="dp-group-row"><h3 class="dp-group">${e(tp[L])}</h3>` +
     `<button type="button" class="topic-review-btn dp-notes" data-dp="notes" data-topic="${e(tp.id)}">${e(t('review.notes'))}</button></div>` +
     (tp.tag ? `<p class="dp-tag">${e(DRIVE_TAGS[tp.tag][it ? 1 : 0])}</p>` : '');
+  {
+    const open = _dp.rows.filter(r => !driveCardMastered(r, st));
+    if (open.length) h += `<p class="dp-allrow"><button type="button" class="link-btn" data-dp="all">${e(t(open.every(r => _dp.shown[r]) ? 'dp.hideAll' : 'dp.showAll'))}</button></p>`;
+  }
   for (const id of _dp.rows) {
     const card = DRIVE_CARDS.find(c => c.id === id);
     const done = driveCardMastered(id, st), shown = !done && !!_dp.shown[id], kept = !done && !!_dp.kept[id];
