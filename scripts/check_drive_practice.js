@@ -218,6 +218,7 @@ setTimeout(()=>{
   fb.click();
   const form=P().querySelector('.dp-flagrow > .dev-flag');
   ok(!!form && !!P().querySelector('.dp-item'),'the ⚑ opens the comment form and the card stays');
+  ok(JSON.stringify([...form.querySelectorAll('select option')].map(o=>o.value))===JSON.stringify(['cardsaid','cardwrong','cardadd','translation','question','other']),'a card\'s comment form offers choices written for a card');
   form.querySelector('.dev-flag-note').value='wrong step'; form.querySelector('.dev-flag-save').click();
   const rec=w.eval('loadFlags()').find(f=>f.number==='card: '+cid), cc=cards.find(c=>c.id===cid);
   ok(!!rec && rec.note==='wrong step' && rec.topic==='Road test practice' && rec.italian.startsWith(cc.q) && rec.english.startsWith(cc.en),'the saved comment carries the card\'s Italian and English');

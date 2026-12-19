@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106t';
+const APP_VERSION     = '20261106u';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -945,6 +945,9 @@ const T = {
   'stmt.warnTitle': { en: 'Ambiguously worded official question: tap for the note', it: 'Domanda ufficiale dalla formulazione ambigua: tocca per la nota' },
   'flag.cat.ambiguous':   { en: 'Ambiguous wording', it: 'Formulazione ambigua' },
   'flag.cat.entry':       { en: 'Entry is wrong or unclear', it: 'Voce errata o poco chiara' },
+  'flag.cat.cardsaid':    { en: 'The Italian is not what an examiner says', it: 'L\u2019italiano non è ciò che dice un esaminatore' },
+  'flag.cat.cardwrong':   { en: 'Answer or steps are wrong or unclear', it: 'Risposta o passaggi errati o poco chiari' },
+  'flag.cat.cardadd':     { en: 'Something is missing', it: 'Manca qualcosa' },
   'flag.cat.text':        { en: 'Wrong, out of date or unclear', it: 'Errato, superato o poco chiaro' },
   'flag.note':            { en: 'note (optional)', it: 'nota (facoltativa)' },
   'flag.save':            { en: 'Save', it: 'Salva' },
@@ -1832,7 +1835,7 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 ![!xl The tire size, on the sidewall and on the registration document](review_media/tire-size-en.svg)
 
 - Check the tread and the pressure by eye, and look for cuts or bulges on the sidewalls.
-- Know where the recommended pressure is given, and that the tire size must match the registration document.
+- The recommended pressure is given in the car's manual and on a label on the inside edge of the driver's door or on the door frame. On some cars the label is inside the fuel flap. The tire size must match the registration document.
 - The registration document (*carta di circolazione*) lists the sizes allowed under *ELENCO PNEUMATICI AMMESSI*. On a recent document that line is in panel 3.
 - Know whether the car carries a spare wheel, a compact spare (*ruotino*) or a repair kit.
 - The tread of a car tire must be at least 1.6 mm deep, and the pressure is checked with the tires cold.
@@ -1903,7 +1906,7 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 - If the car breaks down outside town, stop off the carriageway if you can and switch on the hazard lights.
 - Put on the reflective vest before you get out. Place the triangle at least 50 m behind the car, where it can be seen from 100 m.
-- Call roadside assistance. If someone is hurt, the emergency number is 112.
+- Call roadside assistance. It has no single national number. On the autostrada, use the nearest SOS column. Elsewhere, phone the assistance number of your insurance or your auto club. The number of ACI, the Italian auto club, is 803.116. If someone is hurt, the emergency number is 112.
 - When you drive you carry the license, the registration document and the insurance certificate. At the test you carry the foglio rosa in place of the license.
 
 ### New-driver rules
@@ -2296,7 +2299,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 ![!xl La misura dello pneumatico, sul fianco e sulla carta di circolazione](review_media/tire-size-it.svg)
 
 - Controlla a vista il battistrada e la pressione, e che sui fianchi non ci siano tagli o rigonfiamenti.
-- Sappi dove è indicata la pressione consigliata, e che la misura degli pneumatici deve corrispondere a quella della carta di circolazione.
+- La pressione consigliata è indicata nel libretto dell'auto e su un'etichetta sul bordo interno della porta del guidatore o sul montante. Su alcune auto l'etichetta è nello sportello del carburante. La misura degli pneumatici deve corrispondere a quella della carta di circolazione.
 - La carta di circolazione elenca le misure ammesse sotto *ELENCO PNEUMATICI AMMESSI*. Su un documento recente quella riga è nel riquadro 3.
 - Sappi se l'auto ha la ruota di scorta, il ruotino o il kit di riparazione.
 - Il battistrada di uno pneumatico per auto deve avere almeno 1,6 mm di profondità, e la pressione si controlla a pneumatici freddi.
@@ -2367,7 +2370,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 - Se l'auto ha un guasto fuori città, fermati fuori dalla carreggiata se puoi e accendi le luci di emergenza.
 - Indossa il giubbotto riflettente prima di scendere. Metti il triangolo ad almeno 50 m dietro l'auto, dove sia visibile da 100 m.
-- Chiama il soccorso stradale. Se c'è un ferito, il numero di emergenza è il 112.
+- Chiama il soccorso stradale. Non ha un numero unico nazionale. In autostrada, usa la colonnina SOS più vicina. Altrove, telefona al numero di assistenza della tua assicurazione o del tuo club automobilistico. Il numero dell'ACI è 803.116. Se c'è un ferito, il numero di emergenza è il 112.
 - Quando guidi porti con te la patente, la carta di circolazione e il certificato di assicurazione. All'esame porti il foglio rosa al posto della patente.
 
 ### Regole per i neopatentati
@@ -11689,7 +11692,7 @@ function bindEntryFlags(box) {
     const open = rowEl.querySelector(':scope > .dev-flag');
     if (open) { open.remove(); rowEl.classList.remove('has-flag-form'); return; }
     const number = btn.dataset.fnum;
-    const form = buildFlagForm(number, btn.dataset.ftopic ? PROSE_FLAG_CATS : ENTRY_FLAG_CATS, entryFlagFields(btn, rowEl), {
+    const form = buildFlagForm(number, /^card: /.test(number) ? CARD_FLAG_CATS : btn.dataset.ftopic ? PROSE_FLAG_CATS : ENTRY_FLAG_CATS, entryFlagFields(btn, rowEl), {
       bare: true,
       onDone: () => {
         form.remove();
@@ -11712,6 +11715,9 @@ function bindEntryFlags(box) {
 // Reversing ..."), and the record carries the passage's text in the language
 // shown, so a comment can be acted on even after the wording changes.
 const PROSE_FLAG_CATS = ['text', 'translation', 'question', 'other'];
+// A practice card has its own choices (20261106u, reviewer: the passage
+// choices did not fit a card).
+const CARD_FLAG_CATS = ['cardsaid', 'cardwrong', 'cardadd', 'translation', 'question', 'other'];
 function proseFlagText(host) {
   const c = host.cloneNode(true);
   c.querySelectorAll('.entry-flag, .dev-flag, .rb-it, .rb-itxt, .speak-btn, ul, ol').forEach(x => x.remove());
@@ -11960,14 +11966,14 @@ const DRIVE_CARDS = [
     know: [
       ['The size is printed on the sidewall of the tire.', 'La misura è stampata sul fianco dello pneumatico.'],
       ['On the registration document the sizes allowed are listed under ELENCO PNEUMATICI AMMESSI.', 'Sulla carta di circolazione le misure ammesse sono sotto ELENCO PNEUMATICI AMMESSI.'],
-      ['The notes for this topic show both in a figure.', 'Gli appunti di questo argomento mostrano entrambe in una figura.'],
+      ['Concepts, at the top of this page, shows an example of a registration document with that line marked, and a tire marking taken apart.', 'Concetti, in cima a questa pagina, mostra un esempio di carta di circolazione con quella riga evidenziata, e una marcatura di pneumatico spiegata.'],
     ],
     fail: [] },
   { id: 'p1-gomme-pressione', deck: 'p1', q: 'Dove trova la pressione di gonfiaggio consigliata?', en: 'Where do you find the recommended tire pressure?', sec: 'part1',
-    a: 'Nel libretto dell\u2019auto, o sull\u2019etichetta nella porta.',
-    aEn: 'In the car\u2019s manual, or on the label in the door opening.',
+    a: 'Nel libretto dell\u2019auto, o sull\u2019etichetta nella porta del guidatore.',
+    aEn: 'In the car\u2019s manual, or on the label in the driver\u2019s door.',
     know: [
-      ['On some cars the label is inside the fuel flap.', 'Su alcune auto l\u2019etichetta è nello sportello del carburante.'],
+      ['The label is on the inside edge of the driver\u2019s door or on the door frame. On some cars it is inside the fuel flap.', 'L\u2019etichetta è sul bordo interno della porta del guidatore o sul montante. Su alcune auto è nello sportello del carburante.'],
       ['The pressure is checked with the tires cold, and the spare wheel\u2019s is checked too.', 'La pressione si controlla a pneumatici freddi, e si controlla anche quella della ruota di scorta.'],
       ['Ask your instructor about the school\u2019s car before the test.', 'Chiedi all\u2019istruttore com\u2019è sull\u2019auto della scuola prima dell\u2019esame.'],
     ],

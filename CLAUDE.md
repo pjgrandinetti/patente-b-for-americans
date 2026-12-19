@@ -7593,6 +7593,20 @@ to areas open to the public, and the two Reference rows whose only source was
       that has one. Next already runs on from the open topic and comes
       round to the first topic with a card left. "Start every topic over"
       clears the key.
+    - **Card flags of 2026-12-19, second file (20261106u).** The
+      breakdown bullet of the notes says roadside assistance has no single
+      national number, then the SOS column, the insurer's or auto club's
+      number, ACI's 803.116 and 112, in both halves. The Tires notes state
+      where the recommended pressure is found instead of saying "know
+      where": the manual, a label on the inside edge of the driver's door
+      or on the door frame, on some cars inside the fuel flap (ordinary
+      knowledge of cars, no source). `p1-gomme-pressione` says the same and
+      `p1-gomme-misura` says Concepts shows an example registration
+      document. **A card's comment form has its own choices**
+      (`CARD_FLAG_CATS`: the Italian is not what an examiner says; answer
+      or steps wrong or unclear; something is missing; translation;
+      question; other), since the passage choices did not fit a card;
+      `submit-flags.php` explains the three new values.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
