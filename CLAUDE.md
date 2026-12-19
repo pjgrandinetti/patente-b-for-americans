@@ -7836,14 +7836,10 @@ to areas open to the public, and the two Reference rows whose only source was
       `SKIP_CARDS` and `SKIP_LINES` leave out the two limited-Italian
       cards and the card lines about the language; `EN_ONLY` trims the
       English notes to what the Italian ones say. Empty those lists to
-      put the material back. **Questions for the reviewing instructor**
-      are in `QUESTIONS`, keyed by topic id or by `how`, `q`, `end`, and
-      print as numbered orange boxes with dotted lines to answer on, where
-      each arises (thirteen, on what no written source settles: the
-      examiners' real sentences, the autostrada, the hill start and
-      emergency stop, stalling, the roundabout figures, the theory
-      questions, what is missing). `--clean` leaves them out, for the copy
-      a student reads.
+      put the material back.
+      Numbered question boxes for the reviewing instructor were added
+      and removed the same day (maintainer: he did not like them, and
+      wants to see first what the instructor sends back).
       **Shortened without losing content (maintainer's option 3).** Each
       figure sits beside the list it illustrates, the Summary is left out
       since it repeats the body, and a line of What to know, Mistakes to

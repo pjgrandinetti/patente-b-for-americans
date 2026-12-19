@@ -10,23 +10,20 @@ app, and a correction is made in the app, never in the PDF. The Italian
 edition is the one to hand to an instructor or a student; --en writes the
 English edition, for proofreading.
 
-    python3 scripts/build_road_test_book.py [--en] [--tex] [--clean] [OUT.pdf]
+    python3 scripts/build_road_test_book.py [--en] [--tex] [OUT.pdf]
 
 The default output is in private/, which is not part of the repository.
---tex also keeps the LaTeX source beside the PDF. The questions for the
-instructor who reviews the guide are printed in marked boxes; --clean leaves
-them out. It needs node, xelatex, and
+--tex also keeps the LaTeX source beside the PDF. It needs node, xelatex, and
 a Chromium binary to turn the SVG figures into PDF: CHROME=/path/to/chrome,
 or the Playwright headless shell in ~/Library/Caches/ms-playwright.
 """
 import glob, json, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FLAGS = {'--en', '--tex', '--clean'}
+FLAGS = {'--en', '--tex'}
 ARGS = [a for a in sys.argv[1:] if a not in FLAGS]
 EN = '--en' in sys.argv[1:]
 KEEP_TEX = '--tex' in sys.argv[1:]
-CLEAN = '--clean' in sys.argv[1:]
 L = 'en' if EN else 'it'
 OUT = ARGS[0] if ARGS else os.path.join(ROOT, 'private', 'road-test-guide-en.pdf' if EN else 'esame-di-guida-guida.pdf')
 PUB = os.path.join(ROOT, 'public_html')
@@ -39,8 +36,6 @@ W = {
     'box': ('All’esame', 'At the test'),
     'key': ('Sotto «All’esame», una frase tra virgolette è ciò che l’esaminatore può dire. Una riga senza virgolette è una situazione che l’esaminatore osserva.',
             'Under “At the test”, a sentence in quotation marks is what the examiner may say. A line without them is a situation the examiner watches.'),
-    'ask': ("Domanda per l'istruttore", 'Question for the instructor'),
-    'asknote': ("Le domande per l'istruttore sono nei riquadri arancioni, numerate. C'è spazio per rispondere sotto ognuna.", 'The questions for the instructor are in the orange boxes, numbered. There is room to answer under each one.'),
     'answer': ('Risposta', 'Answer'),
     'know': ('Da sapere', 'What to know'),
     'do': ('Che cosa fare, in ordine', 'What to do, in order'),
@@ -60,54 +55,6 @@ EN_ONLY = [(' and gives every direction in Italian', ' and gives every direction
            (' The examiner may also ask questions aloud, in Italian.', ' The examiner may also ask questions aloud.'),
            (' (PDF, in Italian)', ' (PDF)'),
            (', the Italian auto club,', '')]
-
-# Questions for the instructor who reviews the guide, printed in a marked box
-# where each one arises: (Italian, English). Keyed by a topic's id, or by
-# 'how' (after "How the test works"), 'q' (the questions chapter) and 'end'.
-# They are about what no written source settles. --clean leaves them out,
-# for the copy a student reads.
-QUESTIONS = {
-    'how': [
-        ("Le frasi tra virgolette in questa guida sono italiano corrente, non le parole esatte di un esaminatore. Quali frasi usano davvero gli esaminatori? Segni quelle che non ha mai sentito e aggiunga quelle che mancano.",
-         "The sentences in quotation marks in this guide are ordinary Italian, not an examiner's exact words. Which sentences do examiners really use? Mark the ones you have never heard and add the ones that are missing."),
-        ("Le manovre e la guida nel traffico si svolgono in due momenti distinti, o insieme nello stesso percorso? Dove si fanno di solito le manovre?",
-         "Are the maneuvers and the driving in traffic done at two separate times, or together in one drive? Where are the maneuvers usually done?"),
-        ("L'auto dell'esame è sempre quella usata per le guide?",
-         "Is the test car always the one used for the lessons?"),
-    ],
-    't-fluids': [
-        ("I controlli descritti nella prima fase (olio, liquido di raffreddamento, liquido dei freni, pedale del freno, gioco dello sterzo, pressione degli pneumatici) sono corretti per l'auto della scuola? L'esaminatore chiede di farli, o solo di descriverli?",
-         "Are the checks described in Part 1 (oil, coolant, brake fluid, brake pedal, steering play, tire pressure) correct for the school's car? Does the examiner ask the candidate to do them, or only to describe them?"),
-    ],
-    't-stop': [
-        ("La frenata di emergenza viene chiesta all'esame? Come vogliono che sia eseguita?",
-         "Is the emergency stop asked for at the test? How do examiners want it done?"),
-        ("La partenza in salita viene chiesta? Il metodo descritto qui è quello giusto per l'auto della scuola?",
-         "Is the hill start asked for? Is the method described here right for the school's car?"),
-        ("Spegnere il motore più volte può far concludere l'esame?",
-         "Can stalling the engine several times end the test?"),
-    ],
-    't-aut': [
-        ("Gli esaminatori di questa sede portano mai i candidati in autostrada? Se no, usano una strada extraurbana principale al suo posto? Lo ha visto accadere, o è possibile solo sulla carta?",
-         "Do examiners at this exam site ever take candidates onto the autostrada? If not, do they use a main extra-urban road in its place? Have you seen it happen, or is it possible only on paper?"),
-    ],
-    't-round': [
-        ("Le quattro figure delle rotatorie a due corsie corrispondono a ciò che insegna? In particolare il ritorno indietro, che la circolare del Ministero non descrive.",
-         "Do the four figures of two-lane roundabouts match what you teach? In particular going back the way you came, which the Ministry's circular does not describe."),
-    ],
-    'q': [
-        ("Gli esaminatori fanno davvero domande di teoria prima della guida? Quali? Una risposta sbagliata ha conseguenze?",
-         "Do examiners really ask theory questions before the drive? Which ones? Does a wrong answer have consequences?"),
-    ],
-    'end': [
-        ("Che cosa manca in questa guida? Che cosa viene chiesto o osservato all'esame e qui non c'è?",
-         "What is missing from this guide? What is asked or watched at the test and is not here?"),
-        ("Che cosa è sbagliato, o diverso da come lo insegna?",
-         "What is wrong, or different from how you teach it?"),
-        ("Quali sono gli errori che più spesso fanno concludere l'esame in questa sede?",
-         "Which mistakes most often end the test at this exam site?"),
-    ],
-}
 
 NODE = r"""
 const fs = require('fs');
@@ -315,16 +262,10 @@ def card_tex(c, data, figs, seen):
     return '\\begin{card}\n' + h + '\\end{card}\n'
 
 
-def ask(key):
-    if CLEAN:
-        return ''
-    return ''.join('\\begin{ask}{' + w('ask') + '}\n' + esc(q[1 if EN else 0]) + '\n\\end{ask}\n\n' for q in QUESTIONS.get(key, []))
-
-
 def topic_box(t, data, cards, figs):
     seen = set()
     return ('\\begin{attest}{' + w('box') + '}\n' +
-            ''.join(card_tex(cards[i], data, figs, seen) for i in t['cards'] if i not in SKIP_CARDS) + '\\end{attest}\n\n' + ask(t['id']))
+            ''.join(card_tex(cards[i], data, figs, seen) for i in t['cards'] if i not in SKIP_CARDS) + '\\end{attest}\n\n')
 
 
 PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
@@ -338,10 +279,6 @@ PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
 \usepackage{enumitem}
 \usepackage{multicol}
 \usepackage{titlesec}
-\usepackage[most]{tcolorbox}
-\definecolor{askc}{HTML}{C2570C}
-\newcounter{ask}
-\newenvironment{ask}[1]{\refstepcounter{ask}\begin{tcolorbox}[enhanced,breakable=false,colback=askc!7,colframe=askc,boxrule=0.5pt,leftrule=3pt,arc=1.5pt,left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=0.9em,after skip=0.9em]{\sffamily\footnotesize\bfseries\color{askc}\MakeUppercase{#1} \theask}\par\vspace{0.2em}}{\par\vspace{0.5em}{\color{askc!55}\dotfill\par\vspace{0.9em}\dotfill\par\vspace{0.9em}\dotfill}\end{tcolorbox}}
 \definecolor{accent}{HTML}{3F3A8C}
 \definecolor{endred}{HTML}{A3221C}
 \definecolor{rule}{HTML}{BBBBBB}
@@ -396,7 +333,7 @@ def main():
     for i, (level, head, text) in enumerate(secs):
         if level == 0:
             body.append(render(text, figs))
-            body.append('{\\small\\itshape ' + w('key') + ('' if CLEAN else ' ' + w('asknote')) + '\\par}\n\n')
+            body.append('{\\small\\itshape ' + w('key') + '\\par}\n\n')
             continue
         # A heading may carry more after the name the app looks up (an Italian
         # term in the English half), so match on how it begins, longest first.
@@ -407,13 +344,13 @@ def main():
         if level == 2:
             if head == data['sec']['summary'][L] and extra:
                 p = parts[extra[0]['part']]
-                body.append(f'\\section{{{esc(p[L])}}}\n' + inline(p['note'][0 if EN else 1]) + '\n\n' + ask('q'))
+                body.append(f'\\section{{{esc(p[L])}}}\n' + inline(p['note'][0 if EN else 1]) + '\n\n')
                 for x in extra:
                     body.append(f'\\subsection{{{esc(x[L])}}}\n' + render(held.get(x['id'], ''), figs) + topic_box(x, data, cards, figs))
                     used.add(x['id'])
             if head == data['sec']['summary'][L]:
                 continue          # the Summary repeats the body; the guide leaves it out
-            body.append(f'\\section{{{inline(head)}}}\n' + render(text, figs) + (ask('how') if head.startswith(data['sec']['how'][L]) else ''))
+            body.append(f'\\section{{{inline(head)}}}\n' + render(text, figs))
         else:
             body.append(f'\\subsection{{{inline(head)}}}\n' + render(text, figs))
         if t and t['id'] not in used:
@@ -422,7 +359,6 @@ def main():
             nxt = secs[i + 1][0] if i + 1 < len(secs) else 2
             if level == 3 or nxt != 3:
                 body.append(topic_box(t, data, cards, figs)); used.add(t['id'])
-    body.append(ask('end'))
     missing = [t['id'] for t in data['topics'] if t['id'] not in used]
     if missing:
         sys.exit('Topics with no place in the guide: ' + ', '.join(missing))
