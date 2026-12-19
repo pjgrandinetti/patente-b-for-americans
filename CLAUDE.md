@@ -7516,7 +7516,9 @@ cookie-free, and requires no account." Changed with it: the landing page's
 description line, index.html's meta description (150 characters), Open
 Graph description, JSON-LD description, audience, subject and feature
 list, the dashboard tagline in both faces, both manifests, and
-`pages/how-it-works.md`, which gained "## After the written test: the road
+(the English tagline names both tests in parallel since 20261105z: "For the
+written test, every official question ... For the road test, what the
+examiner asks and expects.") `pages/how-it-works.md`, which gained "## After the written test: the road
 test" and says that part is newer and still being checked. The browser
 title is unchanged.
 
