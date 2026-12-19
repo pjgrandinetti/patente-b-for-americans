@@ -7677,6 +7677,20 @@ to areas open to the public, and the two Reference rows whose only source was
       para. 8 gives the appeals (a ricorso gerarchico within thirty days,
       no lawyer needed). Neither is on the page; not re-checked against
       later amendments.
+    - **A theory question you cannot answer (20261107c, maintainer: tell
+      the learner such questions can occur, that a wrong answer alone is
+      not grounds for failing, and that it is fine to say you do not
+      remember).** The New-driver rules notes gained three bullets in both
+      halves (194 pills): these are written-test rules and the circular
+      says Part 1 is not an extension of that test; by those instructions
+      a wrong answer is not by itself a reason to fail; say *Non lo ricordo
+      con precisione* and give the next request your whole attention. A
+      situation card `p1-non-ricordo` closes that topic with the same
+      answer to say and three steps, the last being the check at the next
+      start. 107 cards. The wording is "by those instructions ... not by
+      itself", never "cannot": the circular leaves the final judgment to
+      the examiner, and it is the 2019 text, not re-checked for
+      amendments. No account of any candidate is on the page.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

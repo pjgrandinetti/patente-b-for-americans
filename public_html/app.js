@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107b';
+const APP_VERSION     = '20261107c';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1916,6 +1916,9 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 - For the first three years after the license, the limit is 100 km/h on the autostrada and 90 km/h on a main extra-urban road.
 - For the first three years the alcohol limit is zero.
+- These are rules from the written test. The Ministry's instructions to examiners say that Part 1 is not an extension of the written test. An examiner may ask about them all the same.
+- By those instructions, a wrong answer to such a question is not by itself a reason to fail the road test. The road test is judged on the checks, the maneuvers and your driving.
+- If you do not remember, it is fine to say so calmly: *Non lo ricordo con precisione.* Then give your whole attention to the next thing you are asked to do.
 
 ## Part 2: the maneuvers
 
@@ -2380,6 +2383,9 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 - Per i primi tre anni dalla patente, il limite è 100 km/h in autostrada e 90 km/h sulle strade extraurbane principali.
 - Per i primi tre anni il limite di alcol è zero.
+- Sono regole dell'esame di teoria. Le istruzioni del Ministero agli esaminatori dicono che la prima fase non è un'estensione dell'esame di teoria. Un esaminatore può chiederle lo stesso.
+- Secondo quelle istruzioni, una risposta sbagliata a una domanda del genere non è da sola un motivo per non superare l'esame di guida. L'esame di guida si valuta sui controlli, sulle manovre e sulla guida.
+- Se non ricordi, puoi dirlo con calma: *Non lo ricordo con precisione.* Poi dedica tutta l'attenzione alla prossima cosa che ti viene chiesta.
 
 ## Seconda fase: le manovre
 
@@ -12369,6 +12375,20 @@ const DRIVE_CARDS = [
       ['The zero limit lasts for the first three years.', 'Il limite zero vale per i primi tre anni.'],
       ['For other drivers the limit is 0.5 grams per liter.', 'Per gli altri conducenti il limite è 0,5 grammi per litro.']],
     fail: [] },
+  // A question the learner cannot answer (20261107c, maintainer).
+  { id: 'p1-non-ricordo', deck: 'p1', sit: true, q: 'Una domanda di teoria a cui non sai rispondere', en: 'A theory question you cannot answer', sec: 'part1',
+    a: 'Non lo ricordo con precisione.', aEn: 'I do not remember it exactly.',
+    know: [
+      ['An examiner may ask a rule from the written test, such as a new driver\u2019s speed limit.', 'Un esaminatore può chiedere una regola dell\u2019esame di teoria, come il limite di velocità di un neopatentato.'],
+      ['The Ministry\u2019s instructions to examiners say that Part 1 is not an extension of the written test.', 'Le istruzioni del Ministero agli esaminatori dicono che la prima fase non è un\u2019estensione dell\u2019esame di teoria.'],
+      ['By those instructions, a wrong answer is not by itself a reason to fail the road test. It is fine to say that you do not remember.', 'Secondo quelle istruzioni, una risposta sbagliata non è da sola un motivo per non superare l\u2019esame di guida. Puoi dire che non ricordi.'],
+    ],
+    do: [
+      ['Say calmly that you do not remember. Do not guess at length.', 'Di\u2019 con calma che non ricordi. Non tirare a indovinare a lungo.'],
+      ['Let the question go. Give your whole attention to the next thing you are asked to do.', 'Lascia andare la domanda. Dedica tutta l\u2019attenzione alla prossima cosa che ti viene chiesta.'],
+      ['When you are told to move off, make the check as always: the mirrors, then the turn of the head.', 'Quando ti dicono di partire, fai il controllo come sempre: gli specchi, poi la testa girata.'],
+    ],
+    fail: [['Letting a question you could not answer hurry your next check.', 'Lasciare che una domanda senza risposta ti faccia affrettare il controllo successivo.']] },
   // ── Part 2: the maneuvers ──
   // Moving off is not one of the circular's four maneuvers, but Part 2 begins
   // with the car standing still, so it is the first thing judged there. The
@@ -12853,7 +12873,7 @@ const DRIVE_TOPICS = [
   { id: 't-horn', part: '1', tag: 'random', sec: 'horn', en: 'Horn and wipers', it: 'Clacson e tergicristallo', cards: ['p1-clacson', 'p1-tergi'] },
   { id: 't-warn', part: '1', tag: 'aloud', sec: 'warn', en: 'Warning lights', it: 'Spie', cards: ['p1-spia-olio', 'p1-spia-temp', 'p1-spia-batt', 'p1-spia-cinture'] },
   { id: 't-break', part: '1', tag: 'aloud', sec: 'brk', en: 'Breakdowns and documents', it: 'Guasti e documenti', cards: ['p1-guasto', 'p1-chi-chiama', 'p1-giubbotto', 'p1-documenti'] },
-  { id: 't-neo', part: '1', tag: 'aloud', sec: 'neo', en: 'New-driver rules', it: 'Regole per i neopatentati', cards: ['p1-neo-aut', 'p1-neo-princ', 'p1-neo-tempo', 'p1-neo-alcol'] },
+  { id: 't-neo', part: '1', tag: 'aloud', sec: 'neo', en: 'New-driver rules', it: 'Regole per i neopatentati', cards: ['p1-neo-aut', 'p1-neo-princ', 'p1-neo-tempo', 'p1-neo-alcol', 'p1-non-ricordo'] },
   { id: 't-rev', part: '2', sec: 'rev', en: 'Reversing', it: 'Retromarcia', cards: ['p2-retro-linea', 'p2-retro-curva', 'p2-retro-sinistra'] },
   { id: 't-turn', part: '2', sec: 'turn', en: 'Turning around', it: 'Inversione di marcia', cards: ['p2-inversione'] },
   { id: 't-park', part: '2', sec: 'park', en: 'Parking', it: 'Parcheggio', cards: ['p2-park-linea', 'p2-park-pettine', 'p2-park-spina', 'p2-park-retro', 'p2-park-pendenza', 'p2-esca'] },
