@@ -89,7 +89,7 @@ KEEP_NOTES = {
     't-turns': [],
     't-aut': [0],            # only where an autostrada is near the exam site
     't-pass': [],
-    't-round': [0, 1, 4, 5, 6, 7, 8, 9],   # the lane cases go with the figures
+    't-round': [0, 1, 4],    # the four figures show the lane cases (maintainer: they need no explanation)
     't-special': [1],        # the Code's article on pedestrians
     't-out': [],
     't-corr-stop': [0, 3, 4],
@@ -190,8 +190,18 @@ def render(md, figs):
     out, para, lst, kind = [], [], [], None
     held = []    # a figure waiting for the list it illustrates
 
-    def alone(fig):
-        return '\\begin{center}\\begin{minipage}{0.5\\linewidth}\\centering\n' + fig + '\\end{minipage}\\end{center}\n'
+    def alone():
+        # one figure centered; several in rows of two
+        figs_, rows = list(held), []
+        held.clear()
+        if len(figs_) == 1:
+            return '\\begin{center}\\begin{minipage}{0.5\\linewidth}\\centering\n' + figs_[0] + '\\end{minipage}\\end{center}\n'
+        for k in range(0, len(figs_), 2):
+            pair = figs_[k:k + 2]
+            rows.append('\\par\\medskip\\noindent' + '\\hfill'.join(
+                '\\begin{minipage}[t]{0.485\\linewidth}\\centering\n' + f + '\\end{minipage}' for f in pair) +
+                ('\\hfill\\mbox{}' if len(pair) == 1 else '') + '\\par\n')
+        return ''.join(rows) + '\\medskip\n\n'
 
     def flush_para():
         if para:
@@ -203,6 +213,8 @@ def render(md, figs):
         if lst:
             env = 'itemize' if kind == 'ul' else 'enumerate'
             body = f'\\begin{{{env}}}\n' + ''.join(f'\\item {x}\n' for x in lst) + f'\\end{{{env}}}\n'
+            if len(held) > 1:
+                out.append(alone())
             if held:   # the figure on the left, its list on the right
                 out.append('\\par\\medskip\\noindent\\begin{minipage}[c]{0.43\\linewidth}\\centering\n' + held.pop() +
                            '\\end{minipage}\\hfill\\begin{minipage}[c]{0.54\\linewidth}\\raggedright\n' + body + '\\end{minipage}\\par\\medskip\n\n')
@@ -220,8 +232,6 @@ def render(md, figs):
             flush_para(); flush_list()
             f = figure_line(line, figs)
             if isinstance(f, tuple):
-                if held:
-                    out.append(alone(held.pop()))
                 held.append(f[1])
             else:
                 out.append(f)
@@ -240,11 +250,11 @@ def render(md, figs):
             continue
         flush_list()
         if held:
-            out.append(alone(held.pop()))
+            out.append(alone())
         para.append(line.strip())
     flush_para(); flush_list()
     if held:
-        out.append(alone(held.pop()))
+        out.append(alone())
     return ''.join(out)
 
 
