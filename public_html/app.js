@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105v';
+const APP_VERSION     = '20261105w';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -5538,6 +5538,7 @@ function paintTopicHeading() {
 // DRIVING_TEST_MD; the tiles follow its "## " headings, in the reader's
 // language, the English pairing with the Italian by position (the English
 // closes with a section the Italian does not have).
+let _driveEarlyOpen = false;
 function paintDriveTestBox() {
   const ref = document.getElementById('dash-topics-box');
   let box = document.getElementById('dash-drivetest-box');
@@ -5549,11 +5550,28 @@ function paintDriveTestBox() {
     if (!box) { box = document.createElement('section'); box.id = 'dash-drivetest-box'; box.className = 'dash-drive'; }
     box.classList.remove('hidden');
     box.classList.add('is-early');
-    if (grid.nextElementSibling !== box) grid.parentNode.insertBefore(box, grid.nextSibling);
+    // Inside a closed disclosure (20261105w, maintainer), as the theory
+    // topics are once the road test stage begins: the stage the learner is
+    // in stands open, the other folds. The open state lasts the session.
+    let wrap = document.getElementById('dash-drive-early');
+    if (!wrap) {
+      wrap = document.createElement('details');
+      wrap.id = 'dash-drive-early';
+      wrap.className = 'rules-note dash-drive-early';
+      wrap.appendChild(document.createElement('summary'));
+      wrap.addEventListener('toggle', () => { _driveEarlyOpen = wrap.open; if (wrap.open) { try { redrawTopicBars(); } catch { } } });
+    }
+    wrap.querySelector('summary').textContent = t('drivetest.title');
+    wrap.classList.remove('hidden');
+    wrap.open = _driveEarlyOpen;
+    if (grid.nextElementSibling !== wrap) grid.parentNode.insertBefore(wrap, grid.nextSibling);
+    if (box.parentNode !== wrap) wrap.appendChild(box);
     paintDrivePractice(box);
     return;
   }
   box?.classList.remove('is-early');
+  const early = document.getElementById('dash-drive-early');
+  if (early) { if (box && box.parentNode === early) early.parentNode.insertBefore(box, early); early.classList.add('hidden'); }
   if (!passed || !ref) {
     box?.classList.add('hidden');
     // Back where they were before the pass.

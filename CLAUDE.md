@@ -7455,7 +7455,13 @@ to areas open to the public, and the two Reference rows whose only source was
     dashboard in the road test stage. An `ext` pass gets the plain heading
     "Your road test", no journey line and no confetti, and Change my answer
     removes it WITHOUT setting an exam date, since there was none.
-    `scripts/check_drive_early.js`, 18 checks in each face.
+    **Shown early, the section is a CLOSED disclosure (20261105w,
+    maintainer)**, `details#dash-drive-early.rules-note` titled "The road
+    test", as the theory topics fold once the road test stage begins: the
+    stage the learner is in stands open and the other folds. The open state
+    lasts the session (`_driveEarlyOpen`). After a pass the section is
+    moved out of it and the disclosure is hidden.
+    `scripts/check_drive_early.js`, 19 checks in each face.
   `scripts/check_drive_practice.js`, 56 checks in English, 53 in Italian.
 
 ## To do (the maintainer's list of larger work set aside)

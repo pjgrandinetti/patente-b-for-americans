@@ -28,7 +28,10 @@ setTimeout(()=>{
   ok(order.indexOf('set-drive-early')===order.indexOf('set-mock-early')+1 && order.indexOf('btn-theory-passed')===order.indexOf('set-drive-early')+1,'in order after the early mock option: '+order.join(', '));
   sw.checked=true; sw.dispatchEvent(new w.Event('change'));
   const box=$('dash-drivetest-box'), grid=$('topic-progress-grid');
-  ok(shown(box) && box.classList.contains('is-early') && grid.nextElementSibling===box,'switched on: the section stands right below the theory topics');
+  const wrap=$('dash-drive-early');
+  ok(shown(box) && wrap && wrap.tagName==='DETAILS' && !wrap.open && grid.nextElementSibling===wrap && box.parentNode===wrap && wrap.querySelector('summary').textContent===(IT?'L’esame di guida':'The road test'),'switched on: the section is a closed disclosure right below the theory topics');
+  wrap.open=true; wrap.dispatchEvent(new w.Event('toggle')); w.renderDashboard();
+  ok($('dash-drive-early').open,'once opened it stays open across a repaint');
   ok(box.querySelectorAll('.topic-card[data-topic]').length===w.eval('DRIVE_TOPICS').length && box.querySelectorAll('.dp-about').length===(IT?2:4),'with every topic tile and the About tiles');
   ok(!w.theoryPassed() && !shown($('dash-topics-box')) && grid.parentNode.id!=='dash-topics-box','nothing else moves: no pass recorded, the theory topics not folded away');
   ok(w.eval('buildProgressBundle().settings.driveEarly')==='1','the choice travels in the sync bundle');
@@ -41,7 +44,7 @@ setTimeout(()=>{
   const ed=$('exam-date-box'), txt=ed.textContent;
   ok(w.theoryPassed() && w.examAttempts().slice(-1)[0].ext===true,'the line records a pass marked as made elsewhere');
   ok($('settings-overlay').classList.contains('hidden'),'Settings closes');
-  ok(shown($('dash-drivetest-box')) && !$('dash-drivetest-box').classList.contains('is-early'),'the app is in the road test stage');
+  ok(shown($('dash-drivetest-box')) && !$('dash-drivetest-box').closest('details') && !shown($('dash-drive-early')),'the app is in the road test stage, the section out of its disclosure');
   ok(!/Congratulations|Complimenti/.test(txt) && !/prepared for|Hai studiato/.test(txt) && !w.document.querySelector('.confetti-layer'),'no congratulation, no journey, no confetti');
   ok(new RegExp(IT?'Il tuo esame di guida':'Your road test').test(txt) && /foglio rosa/.test(txt),'the box is headed for the road test and asks for the foglio rosa');
   w.updateSettingsGroups();
