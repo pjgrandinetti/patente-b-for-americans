@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107n';
+const APP_VERSION     = '20261107o';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -11860,7 +11860,6 @@ const DP_MOVE_OFF = [
 const DP_MOVE_OFF_FAIL = [
   ['Moving off after looking in the mirrors only, without turning your head.', 'Partire dopo aver guardato solo negli specchi, senza girare la testa.'],
   ['Skipping the check because the space ahead is empty. The check is judged, not the result.', 'Saltare il controllo perché davanti non c\u2019è nessuno. Si valuta il controllo, non il risultato.'],
-  ['Making the same mistake again when asked to repeat. A second mistake ends the test.', 'Rifare lo stesso errore quando ti viene chiesto di ripetere. Un secondo errore conclude l\u2019esame.'],
 ];
 const DRIVE_CARDS = [
   // ── Part 1: the examiner's requests and questions before driving ──
@@ -11870,7 +11869,7 @@ const DRIVE_CARDS = [
       ['Set its height, if the car allows it, so that it crosses your shoulder and not your neck.', 'Regolane l\u2019altezza, se l\u2019auto lo consente, in modo che passi sulla spalla e non sul collo.'],
       ['Check that your passengers have fastened theirs.', 'Controlla che i passeggeri abbiano allacciato le loro.'],
     ],
-    fail: [['Driving without the seat belt ends the test at once.', 'Guidare senza cintura conclude subito l\u2019esame.']] },
+    fail: [] },
   { id: 'p1-sedile', deck: 'p1', sit: true, q: 'Il sedile e gli specchi, prima di partire', en: 'The seat and the mirrors, before you start', sec: 'part1',
     do: [
       ['Set the seat\u2019s distance from the pedals and the wheel.', 'Regola la distanza del sedile dai pedali e dal volante.'],
@@ -12203,7 +12202,6 @@ const DRIVE_CARDS = [
     ],
     fail: [
       ['Accelerating to get through.', 'Accelerare per passare.'],
-      ['Passing a red light. It ends the test at once.', 'Passare con il rosso. Conclude subito l\u2019esame.'],
     ] },
   { id: 'sit-sorpasso', deck: '3', sit: true, q: 'Sorpasso di un veicolo più lento', en: 'Passing a slower vehicle', sec: 'part3',
     do: [
@@ -12214,7 +12212,6 @@ const DRIVE_CARDS = [
     ],
     fail: [
       ['Passing across a continuous line, near a curve or a hump, or at a junction.', 'Sorpassare oltre una linea continua, vicino a una curva o a un dosso, o a un incrocio.'],
-      ['A dangerous pass. It ends the test at once.', 'Un sorpasso pericoloso. Conclude subito l\u2019esame.'],
     ] },
   { id: 'sit-ostacolo', deck: '3', sit: true, q: 'Superamento di auto in sosta o di un ostacolo', en: 'Getting past parked cars or an obstacle', sec: 'part3',
     do: [
@@ -12256,7 +12253,7 @@ const DRIVE_CARDS = [
       ['Where there is no crossing, let a pedestrian who has started to cross reach the other side.', 'Dove non c\u2019è un attraversamento, lascia che il pedone che ha già iniziato ad attraversare raggiunga l\u2019altro lato.'],
     ],
     fail: [
-      ['Failing to yield to a pedestrian. It ends the test at once.', 'Non dare la precedenza a un pedone. Conclude subito l\u2019esame.'],
+      ['Failing to yield to a pedestrian.', 'Non dare la precedenza a un pedone.'],
       ['Passing a vehicle that has stopped to let pedestrians cross.', 'Sorpassare un veicolo che si è fermato per far attraversare i pedoni.'],
     ] },
   { id: 'sit-pl', deck: '3', sit: true, q: 'Passaggio a livello', en: 'A railroad crossing', sec: 'part3',
@@ -12781,7 +12778,7 @@ const DRIVE_CARDS = [
   { id: 'corr-errore', deck: 'corr', q: 'Ha commesso un errore.', en: 'You made a mistake.', sec: 'how',
     a: 'Che errore ho fatto?', aEn: 'What mistake did I make?',
     know: [
-      ['This sentence is a warning. The next mistake of the same kind ends the test.', 'Questa frase è un avvertimento. Il prossimo errore dello stesso tipo conclude l\u2019esame.'],
+      ['This sentence is a warning, not the end of the test.', 'Questa frase è un avvertimento, non la fine dell\u2019esame.'],
       ['The examiner may say only that you made a mistake, without saying which. The Ministry\u2019s instructions do not oblige the examiner to name it before you repeat.', 'L\u2019esaminatore può dire solo che hai commesso un errore, senza dire quale. Le istruzioni del Ministero non lo obbligano a indicarlo prima che tu ripeta.'],
       ['Asking is not a mistake. Repeating without knowing what to change is the risk.', 'Chiedere non è un errore. Il rischio è ripetere senza sapere che cosa cambiare.'],
     ],
@@ -12793,7 +12790,7 @@ const DRIVE_CARDS = [
       ['Only then repeat, and correct that mistake.', 'Solo allora ripeti, e correggi quell\u2019errore.'],
     ],
     fail: [
-      ['Repeating the maneuver without knowing what the mistake was. A second mistake in the same maneuver ends the test.', 'Ripetere la manovra senza sapere qual era l\u2019errore. Un secondo errore nella stessa manovra conclude l\u2019esame.'],
+      ['Repeating the maneuver without knowing what the mistake was.', 'Ripetere la manovra senza sapere qual era l\u2019errore.'],
     ] },
   { id: 'corr-sinistra', deck: 'corr', q: 'Non ha guardato a sinistra.', en: 'You did not look to the left.', sec: 'part1',
     do: [
@@ -12825,9 +12822,7 @@ const DRIVE_CARDS = [
       ['Begin again from the start, with every check and every signal.', 'Ricomincia dall\u2019inizio, con ogni controllo e ogni segnalazione.'],
       ['If you do not know what was wrong the first time, ask before you begin.', 'Se non sai che cosa era sbagliato la prima volta, chiedilo prima di cominciare.'],
     ],
-    fail: [
-      ['A second mistake in the same maneuver. It ends the test.', 'Un secondo errore nella stessa manovra. Conclude l\u2019esame.'],
-    ] },
+    fail: [] },
   { id: 'corr-riprovi', deck: 'corr', q: 'Riprovi.', en: 'Try again.', sec: 'how',
     do: [
       ['Do the same maneuver again from the start, with the mistake corrected.', 'Rifai la stessa manovra dall\u2019inizio, correggendo l\u2019errore.'],
@@ -12842,7 +12837,6 @@ const DRIVE_CARDS = [
     ],
     fail: [
       ['Continuing at the same speed.', 'Continuare alla stessa velocità.'],
-      ['Going more than 40 km/h over the limit ends the test at once.', 'Superare il limite di oltre 40 km/h conclude subito l\u2019esame.'],
     ] },
   { id: 'corr-precedenza', deck: 'corr', q: 'Non ha dato la precedenza.', en: 'You did not yield.', sec: 'ends',
     do: [
@@ -12850,9 +12844,7 @@ const DRIVE_CARDS = [
       ['Yield as the signs require, and to the right where there is no sign.', 'Dai la precedenza come richiedono i segnali, e a destra dove non c\u2019è segnale.'],
       ['Yield to pedestrians on a crossing.', 'Dai la precedenza ai pedoni sull\u2019attraversamento.'],
     ],
-    fail: [
-      ['Failing to yield at a junction ends the test at once.', 'Non dare la precedenza a un incrocio conclude subito l\u2019esame.'],
-    ] },
+    fail: [] },
   { id: 'corr-non-superato', deck: 'corr', q: 'L\u2019esame non è superato.', en: 'You did not pass the test.', sec: 'how',
     a: 'Può dirmi che errore ho fatto?', aEn: 'Can you tell me what mistake I made?',
     do: [
@@ -12969,6 +12961,7 @@ function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id =
 // here: which other mistakes an examiner forgives is in no source.
 const DRIVE_ENDS = {
   danger:  ['Any mistake that puts someone in danger, so that the instructor has to use the dual controls or the car\u2019s controls.', 'Qualsiasi errore che mette qualcuno in pericolo, tanto che l\u2019istruttore deve usare i doppi comandi o i comandi dell\u2019auto.'],
+  speed:   ['Going more than 40 km/h over the limit.', 'Superare il limite di velocità di oltre 40 km/h.'],
   second:  ['The same mistake made a second time, after the examiner has let you repeat.', 'Lo stesso errore commesso una seconda volta, dopo che l\u2019esaminatore ti ha fatto ripetere.'],
   yield:   ['Failing to yield at a junction.', 'La mancata precedenza a un\u2019intersezione.'],
   side:    ['Pulling out of a side road without yielding.', 'L\u2019immissione da una strada laterale senza dare la precedenza.'],
@@ -12987,7 +12980,7 @@ const DRIVE_ENDS_CARDS = {
   'sit-giallo': ['red'], 'dir-semaforo': ['red', 'yield'], 'dir-sinistra': ['yield'],
   'sit-curva': ['wrong'], 'sit-sorpasso': ['passAt', 'passBad'], 'sit-pl': ['rail'],
   'dir-entri': ['ramps'], 'dir-esca': ['ramps'],
-  'corr-ripeta': ['second'], 'corr-riprovi': ['second'], 'corr-errore': ['second'], 'corr-non-capisco': ['second'],
+  'corr-ripeta': ['second'], 'corr-riprovi': ['second'], 'corr-errore': ['second'], 'corr-non-capisco': ['second'], 'corr-piano': ['speed'],
   'corr-sinistra': ['second'], 'corr-testa': ['second'], 'corr-freccia': ['second'], 'corr-precedenza': ['yield', 'second'],
 };
 // What kind of thing the examiner says on a spoken card, for the label

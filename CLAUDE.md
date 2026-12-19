@@ -7793,6 +7793,13 @@ to areas open to the public, and the two Reference rows whose only source was
       The spoken lines to say are four, 54 lines in all; 109 cards. Do not
       answer this problem by adding more example sentences, which repeats
       the weakness, or by a graded listening test, which he ruled out.
+    - **The gray list does not repeat the red one (20261107o, maintainer:
+      "this is redundant").** Eight "Mistakes to avoid" lines said that
+      something ends the test, which the red label under them now says.
+      They were removed or cut to the mistake alone, and the 40 km/h case
+      moved to the red list (`DRIVE_ENDS.speed`, on `corr-piano`). A
+      card's `fail` lines name mistakes; what ends the test goes in
+      `DRIVE_ENDS` only. The check fails on a `fail` line that says so.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
