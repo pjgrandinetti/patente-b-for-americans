@@ -7922,6 +7922,25 @@ a two-year deadline, unverified; the text is on EUR-Lex
 (`data.europa.eu/eli/dir/2025/2205/oj`). It bears on the exam itself and
 on the new-driver rules of topics 11 and 22.
 
+### 3. Senate bill A.S. 1543: the exams in English
+
+Read in the bill itself and in the Senate research service's Nota breve
+n. 103 of March 2026 on 2026-12-19 (both in `private/`). Presented 18 June
+2025 by senators Irto and others; the 8th Committee began examining it on
+4 August 2025, and the note reports nothing later. One article adds two
+paragraphs to art. 116. 2-bis: EU citizens and regularly resident non-EU
+citizens may ask to take "gli esami di idoneità per il conseguimento della
+patente di guida" in English, at their own cost. 2-ter: a Ministry decree
+within 90 days sets how. The text says "esami", plural, with no limit to
+the theory part. The explanatory report says "l'esame teorico di guida e,
+ove necessario, quello pratico in lingua inglese", and the Senate note says
+"l'esame teorico o pratico". So the bill is meant to reach the road test
+too, "where necessary", with the detail left to the decree. Still a bill in
+committee: nothing in the app changes, and nothing in the app mentions it.
+If it passes, the app's whole premise shifts (an official English bank, the
+How-to's "never in English", the landing page's "the exam in Italian
+only"), so re-check it with the other two.
+
 D.M. 294 of 17 November 2025 (8 hours of lessons) is a third pending
 item, recorded under "The How-to says 6 hours"; its status was not
 rechecked on this date.
