@@ -7473,6 +7473,17 @@ to areas open to the public, and the two Reference rows whose only source was
       (`openDrivingTest`), which nothing links; a rule that must reach the
       learner goes into a topic's section or into this one, not into a
       part opening. 181 pills.
+    - **Parts 2 and 3 are not said to be separate in time (20261106h,
+      maintainer: they "did not appear to be separable in time").** The
+      circular lists the maneuvers before the driving and admits a
+      candidate to each phase only after the one before, and the page had
+      turned that into "taken in order" and "you must pass each part to go
+      on to the next". The Three parts paragraph and Summary point 1 now
+      say Part 1 comes first, before the car moves, that the Ministry lists
+      the maneuvers before the driving but the two may run together in one
+      drive, and that a failure in any part ends the test. "May", since it
+      is one account against the circular's wording. This supersedes "the
+      page does not say" in the public-streets bullet above.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

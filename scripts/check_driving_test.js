@@ -46,9 +46,9 @@ setTimeout(()=>{
       if(fp) fp.click();
       const host=fear&&fear.closest('li');
       ok(!!fp && fear.classList.contains('li-cont') && host && /acceleration lane/.test(host.firstChild.textContent||host.textContent) && !heads.includes('If the autostrada frightens you') && /^Molti allievi hanno paura/.test(fp.nextElementSibling.textContent.trim()),'the autostrada-fear text is a second paragraph inside the autostrada bullet (20261031m), with its own pill'); }
-    { const sum=lis.find(e=>/^The test has three parts, in order/.test(e.textContent)), sp=sum&&sum.querySelector(':scope > .rb-it');
+    { const sum=lis.find(e=>/^The test has three parts: preparing the car/.test(e.textContent)), sp=sum&&sum.querySelector(':scope > .rb-it');
       if(sp) sp.click();
-      ok(!!sp && /^L'esame ha tre fasi, in ordine/.test(sp.nextElementSibling.textContent.trim()) && heads.indexOf('Summary')===6,'the summary (20261031b) comes before the American section, and its first point pairs with its Italian twin'); }
+      ok(!!sp && /^L'esame ha tre fasi: la preparazione/.test(sp.nextElementSibling.textContent.trim()) && heads.indexOf('Summary')===6,'the summary (20261031b) comes before the American section, and its first point pairs with its Italian twin'); }
     { const car=lis.find(e=>/^The car\. You take the test in a car with dual controls/.test(e.textContent)), cp=car&&car.querySelector(':scope > .rb-it');
       if(cp) cp.click();
       ok(!!cp && /^L'auto\. Sostieni l'esame su un'auto con i doppi comandi/.test(cp.nextElementSibling.textContent.trim()),'the test car paragraph (20261031f) pairs with its Italian twin'); }
