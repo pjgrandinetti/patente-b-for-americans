@@ -7553,6 +7553,14 @@ to areas open to the public, and the two Reference rows whose only source was
       is what the examiner points at and so is the question itself. A new
       card with a picture takes `imgQ` only when its question cannot be
       understood without the picture.
+    - **The road test cards use the theory card's text sizes (20261106q,
+      maintainer: the fonts looked larger, and they were).** The line asked
+      was 1.12rem bold against the theory statement's .95rem regular, and
+      the answer 1rem against the explanation's .85rem. `#screen-drive
+      .dp-q` is now .95rem at normal weight and `.dp-answer` .85rem with a
+      1.55 line height, the theory card's own figures; the topic heading,
+      the speaker and the Show buttons came down with them. A new style on
+      this screen takes its size from the theory card's, not a fresh one.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

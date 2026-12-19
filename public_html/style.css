@@ -545,7 +545,7 @@ body {
    reuses .study-header, .study-progress-bar, .card, .topic-badge and .study-nav. */
 #drive-progress-label { flex: 1; text-align: center; color: var(--muted); font-size: .85rem; line-height: 1.3; min-width: 0; }
 #screen-drive .dp-group-row { display: flex; align-items: center; gap: .8rem; justify-content: space-between; margin: .2rem 0 .3rem; }
-#screen-drive .dp-group { margin: 0; font-size: 1.1rem; }
+#screen-drive .dp-group { margin: 0; font-size: 1rem; }
 #screen-drive .dp-allrow { margin: .2rem 0 .5rem; text-align: right; font-size: .9rem; }
 #screen-drive .dp-tag { margin: 0 0 .6rem; font-size: .85rem; color: var(--muted-text, var(--muted)); }
 #screen-drive .dp-sit { font-size: .88rem; color: var(--muted-text, var(--muted)); }
@@ -554,16 +554,18 @@ body {
 #screen-drive .dp-item-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
 #screen-drive .dp-item-head .dp-q { flex: 1 1 14rem; margin: 0; }
 #screen-drive .dp-item-head .dp-img { flex: 0 0 auto; }
-#screen-drive .dp-show { padding: .4rem .9rem; font-size: .92rem; }
+#screen-drive .dp-show { padding: .35rem .8rem; font-size: .85rem; }
 #screen-drive .dp-chip { font-size: .85rem; color: var(--muted-text, var(--muted)); }
 #screen-drive .dp-chip-done { color: var(--correct, #2e7d32); font-weight: 600; }
 #screen-drive .dp-item.is-mastered .dp-q-it { color: var(--muted-text, var(--muted)); }
 #screen-drive .dp-actions { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; margin-top: .6rem; }
-#screen-drive .dp-q { font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
-#screen-drive .dp-speak { font-size: 1.15rem; }
+/* The theory card's own sizes (20261106q, maintainer: the road test cards
+   read larger): .95rem for the line asked, .85rem for what follows it. */
+#screen-drive .dp-q { font-size: .95rem; font-weight: 400; line-height: 1.5; }
+#screen-drive .dp-speak { font-size: 1rem; }
 #screen-drive .dp-img { width: auto; max-width: 72px; max-height: 72px; background: #fff; border-radius: 8px; padding: .3rem; }
-#screen-drive .dp-audio-only { font-size: .95rem; font-weight: 400; color: var(--muted-text, var(--muted)); }
-#screen-drive .dp-answer { margin-top: .5rem; padding: .1rem 0 0 .2rem; }
+#screen-drive .dp-audio-only { font-size: .9rem; font-weight: 400; color: var(--muted-text, var(--muted)); }
+#screen-drive .dp-answer { margin-top: .5rem; padding: .1rem 0 0 .2rem; font-size: .85rem; line-height: 1.55; }
 #screen-drive .dp-row { margin: .6rem 0 .2rem; }
 #screen-drive .dp-a-it { font-weight: 600; }
 #screen-drive .dp-a-en { color: var(--muted-text, var(--muted)); }
