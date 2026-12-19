@@ -156,6 +156,11 @@ setTimeout(()=>{
     ok(!un || !un.querySelector('.dp-ends'),'a card outside the list carries no such label');
     ok(!scr().querySelector('.dp-item-head .dp-ends, .dp-item-head .dp-ends-h'),'nothing marks a card on its front');
     scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click(); }
+  // Italian words inside an English line are in italics, never as asterisks.
+  { tile('t-steer').querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=all]').click();
+    const ems=[...scr().querySelectorAll('.dp-answer em[lang=it]')].map(x=>x.textContent);
+    ok(!/\*/.test(scr().querySelector('#drive-card').textContent) && (IT ? ems.length===0 : ['clacson','frecce','luci','tergicristalli'].every(x=>ems.includes(x))),'an Italian word in an English card line is drawn in italics, with no asterisk on screen');
+    scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');

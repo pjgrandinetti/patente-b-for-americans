@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106w';
+const APP_VERSION     = '20261106x';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -11992,7 +11992,7 @@ const DRIVE_CARDS = [
       ['Point to each control on the wheel and beside it, and name it.', 'Indica ogni comando sul volante e accanto, e nominalo.'],
     ],
     know: [
-      ['The names are clacson for the horn, frecce for the turn signals, luci for the lights and tergicristalli for the wipers.', 'I nomi sono clacson, frecce, luci e tergicristalli.'],
+      ['The names are *clacson* for the horn, *frecce* for the turn signals, *luci* for the lights and *tergicristalli* for the wipers.', 'I nomi sono clacson, frecce, luci e tergicristalli.'],
       ['Which controls are on the wheel depends on the car. Look at the school\u2019s car before the test.', 'Quali comandi sono sul volante dipende dall\u2019auto. Guarda l\u2019auto della scuola prima dell\u2019esame.'],
     ],
     fail: [] },
@@ -12013,7 +12013,7 @@ const DRIVE_CARDS = [
       ['Apply it, and release it again when asked.', 'Inseriscilo, e disinseriscilo di nuovo quando ti viene chiesto.'],
     ],
     know: [
-      ['The freno di stazionamento is also called the freno a mano.', 'Il freno di stazionamento si chiama anche freno a mano.'],
+      ['The *freno di stazionamento* is also called the *freno a mano*.', 'Il freno di stazionamento si chiama anche freno a mano.'],
     ],
     fail: [] },
   { id: 'p1-olio-rabbocco', deck: 'p1', q: 'Dove si aggiunge l\u2019olio del motore?', en: 'Where do you add the engine oil?', sec: 'part1',
@@ -12479,7 +12479,7 @@ const DRIVE_CARDS = [
     ] },
   { id: 'p2-precisione', deck: 'p2', q: 'Si fermi all\u2019altezza del cartello.', en: 'Stop level with the sign.', sec: 'stop',
     know: [
-      ['This is the frenata di precisione. The examiner names a point, and you stop exactly there.', 'È la frenata di precisione. L\u2019esaminatore indica un punto, e ti fermi esattamente lì.'],
+      ['This is the *frenata di precisione*. The examiner names a point, and you stop exactly there.', 'È la frenata di precisione. L\u2019esaminatore indica un punto, e ti fermi esattamente lì.'],
     ],
     do: [
       ['Look in the mirrors, and signal right if you are pulling over to the edge.', 'Guarda negli specchi, e metti la freccia a destra se accosti al margine.'],
@@ -13086,7 +13086,10 @@ function renderDriveScreen() {
   scr.querySelector('#drive-progress-label').textContent = t('dp.progress', cleared, total);
   drawCardSegments(scr.querySelector('#drive-progress-bar'), total, cleared, 'study-progress-seg');
   const speak = (text, cls = '') => `<button type="button" class="speak-btn gr-speak dp-speak ${cls}" data-dp="speak" data-speak="${e(text)}" aria-label="${e(vt('stmt.listen'))}" title="${e(vt('stmt.listen'))}">🔊</button>`;
-  const list = (rows, tag) => `<${tag}>` + rows.map(r => `<li>${e(r[it ? 1 : 0])}</li>`).join('') + `</${tag}>`;
+  // An Italian word inside an English line is written *so* and drawn in
+  // italics, as the notes draw it (20261106x, maintainer).
+  const rich = str => e(str).replace(/\*([^*]+)\*/g, '<em lang="it">$1</em>');
+  const list = (rows, tag) => `<${tag}>` + rows.map(r => `<li>${rich(r[it ? 1 : 0])}</li>`).join('') + `</${tag}>`;
   const fset = entryFlagSet();
   let h = `<div class="topic-badge">${e(part[L])}</div>` +
     `<div class="dp-group-row"><h3 class="dp-group">${e(tp[L])}</h3>` +

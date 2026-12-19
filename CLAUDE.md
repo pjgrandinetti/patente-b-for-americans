@@ -7632,6 +7632,17 @@ to areas open to the public, and the two Reference rows whose only source was
       own list changed from "What would fail it" to "Mistakes to avoid" /
       "Errori da evitare", since one such mistake does not by itself fail
       the test, and its red rule became gray.
+    - **Italian words in an English card line are in italics (20261106x,
+      maintainer's question: quotes or italics?).** Italics, as the notes
+      write them. A card's list lines (What to know, the steps, the
+      mistakes) now pass through `rich`, which draws `*word*` as
+      `<em lang="it">` after escaping, so "Card text is escaped, so it
+      takes no asterisks" no longer holds for those lists; `q`, `en`, `a`
+      and `aEn` are still plain. Three lines were marked: the control
+      names, *freno di stazionamento* and *freno a mano*, *frenata di
+      precisione*. Left plain on purpose: autostrada and foglio rosa, which
+      the app uses as its own terms, and ELENCO PNEUMATICI AMMESSI, shown
+      in capitals as printed on the document.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
