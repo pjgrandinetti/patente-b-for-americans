@@ -41,7 +41,7 @@ setTimeout(()=>{
     const withPill=lis.filter(e=>e.querySelector(':scope > .rb-it')).length;
     { const a=[...body.querySelectorAll('a')].find(x=>/files\/scheda-esame-pratico-guida-b\.pdf$/.test(x.getAttribute('href'))); ok(a && a.target==='_blank' && fs.existsSync(root+'/files/scheda-esame-pratico-guida-b.pdf') && /(suspended, so you will not be given one|sospeso, quindi non te ne verrà consegnata una)/.test(a.closest('p').textContent),'the Ministry\'s sheet is linked, the file is in the app, and the page says no sheet is handed over'); }
     { const en=[...body.querySelectorAll('a')].find(x=>/files\/road-test-sheet-english\.pdf$/.test(x.getAttribute('href'))); ok(IT ? !en : (en && fs.existsSync(root+'/files/road-test-sheet-english.pdf')),'the English translation of the sheet is linked for an English reader only, and the file is in the app'); }
-    ok(withPill===195,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
+    ok(withPill===196,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
     { const fear=lis.find(e=>/^Many learners dread driving on the autostrada/.test(e.textContent)), fp=fear&&fear.querySelector(':scope > .rb-it');
       if(fp) fp.click();
       const host=fear&&fear.closest('li');
@@ -56,13 +56,13 @@ setTimeout(()=>{
     if(pp) pp.click();
     ok(!!pp && /permesso di\s+soggiorno in corso di validità/.test(pp.nextElementSibling.textContent) && /41095/.test(permit.innerHTML),'the residence permit paragraph (20261031a) cites 41095 and its pill opens its own Italian twin');
     const habits=heads.indexOf('For American drivers');
-    ok(habits===8 && (body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'),body.innerHTML.indexOf('Directions the examiner gives')).match(/<li/g)||[]).length===4 && !/STOP sign/.test(body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'),body.innerHTML.indexOf('Directions the examiner gives'))) && !/parallel parking[\s\S]*rb-it/.test(body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'))),'the American section closes the page with its four points (20261102z) and no pill');
+    ok(habits===8 && (body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'),body.innerHTML.indexOf('Directions the examiner gives')).match(/<li/g)||[]).length===8 && !/STOP sign/.test(body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'),body.innerHTML.indexOf('Directions the examiner gives'))) && !/parallel parking[\s\S]*rb-it/.test(body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'))),'the American section closes the page with its eight points (20261102z) and no pill');
     { const dh=heads.indexOf('Directions the examiner gives');
       const sp=[...body.querySelectorAll('.dt-speak')], said=[];
       w.speakItalian=t=>said.push(t);
       const accosti=sp.find(b=>b.dataset.speak==='Accosti a destra.'); if(accosti) accosti.click();
       const tail=body.innerHTML.slice(body.innerHTML.indexOf('Directions the examiner gives'));
-      ok(dh===9 && sp.length===52 && !/rb-it/.test(tail) && said[0]==='Accosti a destra.','the examiner\'s directions (20261031e): last, 53 lines each with a 🔊 that reads its Italian, and no pill'); }
+      ok(dh===9 && sp.length===54 && !/rb-it/.test(tail) && said[0]==='Accosti a destra.','the examiner\'s directions (20261031e): last, 54 lines each with a 🔊 that reads its Italian, and no pill'); }
     const first=body.querySelector('.rb-it'); first.click();
     ok(/circolare 28819/.test(first.nextElementSibling.textContent),'the first pill opens its own Italian twin');
     ok(['Reversing (retromarcia)','Turning around (inversione di marcia)','Parking (parcheggio)','Stopping at a given point (frenata di precisione)'].every(h=>[...body.querySelectorAll('h4')].some(e=>e.textContent===h)) && /a pettine/.test(txt) && /a spina di pesce/.test(txt),'each maneuver carries the Italian name the examiner uses (20261030n)');

@@ -7773,6 +7773,26 @@ to areas open to the public, and the two Reference rows whose only source was
       (195 pills). The remark cards (`corr-errore`, `corr-sinistra`,
       `corr-testa`, `corr-freccia`, `corr-precedenza`) carry the red
       repeated-mistake line.
+    - **Limited Italian must not turn one mistake into two (20261107n,
+      maintainer: how do we keep a learner with poor Italian from failing
+      as he did?).** The practice taught particular sentences, which works
+      only if the examiner says them. A learner needs something that works
+      when they do NOT understand. Four additions. (1) The rule: anything
+      the examiner says that you did not follow is a possible correction,
+      so the car stays still and you ask. It leads "For American drivers",
+      is point 8 of the Summary in both halves (196 pills), and is the
+      situation card `corr-non-capisco`, with the answer *Mi scusi, non ho
+      capito. Più lentamente, per favore.* (2) The warning words
+      (*errore*, *sbagliato*, *no*, *attenzione*, *fermo*, *si fermi*,
+      *non ha*, *deve*, *di nuovo*, *ripeta*, *riprovi*): a bullet there
+      and the card `corr-parole`. (3) A sentence to say before the test,
+      *Il mio italiano non è perfetto. Se non capisco, chiedo di ripetere.*
+      (twelve words), with "ask your instructor whether this is wise",
+      there being no source for how examiners take it. (4) At the lessons,
+      ask for every direction and correction in Italian at normal speed.
+      The spoken lines to say are four, 54 lines in all; 109 cards. Do not
+      answer this problem by adding more example sentences, which repeats
+      the weakness, or by a graded listening test, which he ruled out.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

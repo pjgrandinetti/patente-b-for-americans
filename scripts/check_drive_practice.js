@@ -149,7 +149,7 @@ setTimeout(()=>{
     Object.defineProperty(w.navigator,'userAgent',{value:ua,configurable:true}); }
   // "Ends the test at once", on the cards the circular's list covers.
   { const EC=w.eval('DRIVE_ENDS_CARDS'), EN=w.eval('DRIVE_ENDS');
-    ok(Object.keys(EC).length===20 && Object.keys(EC).every(id=>cards.some(c=>c.id===id)) && Object.values(EC).every(ks=>ks.length && ks.every(k=>EN[k] && EN[k].length===2)),'twenty cards name a case that ends the test at once, each an existing card and a listed case');
+    ok(Object.keys(EC).length===21 && Object.keys(EC).every(id=>cards.some(c=>c.id===id)) && Object.values(EC).every(ks=>ks.length && ks.every(k=>EN[k] && EN[k].length===2)),'twenty-one cards name a case that ends the test at once, each an existing card and a listed case');
     tile('t-junction').querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=all]').click();
     const st=item('sit-stop'), un=items().find(i=>!EC[i.dataset.card]);
     ok(st && st.querySelector('.dp-ends-h').textContent===(IT?'Conclude subito l\u2019esame':'Ends the test at once') && st.querySelectorAll('.dp-ends li').length===2 && st.querySelector('.dp-fail-h').textContent===(IT?'Errori da evitare':'Mistakes to avoid'),'the label sits inside the answer, after the mistakes to avoid');
@@ -268,8 +268,8 @@ setTimeout(()=>{
     closeIt(); b=open('a-sum');
     ok($('review-title').textContent===(IT?'Riepilogo':'Summary') && b.querySelectorAll('ol > li, li').length>=7,'the Summary is a page of its own');
     closeIt();
-    if(!IT){ b=open('a-us'); ok($('review-title').textContent==='For American drivers' && b.querySelector('ul').querySelectorAll(':scope > li').length===4 && !b.querySelector('.rb-it') && $('review-lang').classList.contains('hidden'),'For American drivers is English only, with no language switch, and opens at Italiano too');
-      ok(b.querySelectorAll('.dt-speak').length===52 && [...b.querySelectorAll('h3')].some(h=>h.textContent.trim()==='Directions the examiner gives' && !h.classList.contains('hidden')),'and closes with Directions the examiner gives, under its own heading, with its 53 spoken lines'); ok(!w.eval('DRIVE_ABOUT').some(a=>a.id==='a-dir'),'no fourth tile'); closeIt(); } }
+    if(!IT){ b=open('a-us'); ok($('review-title').textContent==='For American drivers' && b.querySelector('ul').querySelectorAll(':scope > li').length===8 && !b.querySelector('.rb-it') && $('review-lang').classList.contains('hidden'),'For American drivers is English only, with no language switch, and opens at Italiano too');
+      ok(b.querySelectorAll('.dt-speak').length===54 && [...b.querySelectorAll('h3')].some(h=>h.textContent.trim()==='Directions the examiner gives' && !h.classList.contains('hidden')),'and closes with Directions the examiner gives, under its own heading, with its 54 spoken lines'); ok(!w.eval('DRIVE_ABOUT').some(a=>a.id==='a-dir'),'no fourth tile'); closeIt(); } }
   // Sync: card by card, the later choice wins, and both devices' cards are kept.
   const a=cards[0].id, b=cards[1].id, c=cards[2].id;
   w.localStorage.setItem('patente_drive_cards',JSON.stringify({[a]:{m:1,t:100},[b]:{m:1,t:300}}));

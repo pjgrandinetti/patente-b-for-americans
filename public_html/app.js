@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107m';
+const APP_VERSION     = '20261107n';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -2178,12 +2178,17 @@ Stalling the engine several times can also fail the test. The circular does not 
 5. At a roundabout, yield on entering where the sign says so. On a single-lane roundabout, you do not need to signal left. Signal right before your exit.
 6. The examiner judges how you control the car, observe, yield, keep your position, distance and speed, and obey signs and signal. Above all, the examiner judges your care for pedestrians and cyclists.
 7. Anything that puts someone in danger fails the test. That includes the instructor using the dual controls, a red light, failing to yield, unsafe passing, and driving without a seat belt or with a phone.
+8. If the examiner says something you do not understand, keep the car still and ask before you do anything. The same mistake made twice ends the test.
 
 ## For American drivers
 
 These points are not in the circular. They are what an American driver is most
 likely to miss.
 
+- If the examiner says anything you do not understand, keep the car still and ask. Treat every sentence you did not follow as a possible correction. Acting on a guess is how one mistake becomes two, and the same mistake made twice ends the test.
+- Learn the words that mean something is wrong: *errore*, *sbagliato*, *no*, *attenzione*, *fermo*, *si fermi*, *non ha*, *deve*, *di nuovo*, *ripeta* and *riprovi*. When you hear one of them, stop and ask what to change.
+- Before the test starts, you can tell the examiner that your Italian is limited: *Il mio italiano non è perfetto. Se non capisco, chiedo di ripetere.* A later request to repeat is then expected. Ask your instructor whether this is wise with your examiners.
+- At your lessons, ask the instructor to give every direction in Italian at normal speed, and to correct you in Italian as an examiner would. It is the only practice in listening you can get before the test.
 - If you have driven only automatics, you have two choices. You can take the lessons and the test in an automatic, if the school has one, and accept a license with code 78, which does not let you drive a manual. Or you can learn the manual gearbox, and then plan on more lessons and more time before the test than the 6 hours required.
 - Newer manual cars may behave differently on a hill from the ones you learned on. Many hold the brakes for about 2 seconds after you lift your foot from the brake pedal, so the car does not roll back while you move your foot. Some also move off as you slowly lift the clutch, with little or no gas. Ask your instructor how the school's car behaves, and start lifting the clutch promptly, since the hold ends after those seconds. The words to know are *frizione* (clutch), *acceleratore* (gas pedal), *freno* (brake), *freno a mano* (parking brake) and *prima marcia* (first gear).
 - In the US you usually take the road test in your own car. Here you take it in the school's car, which you may first drive at your lessons. Ask to take your last lessons in the car you will be tested in, so that its clutch, brakes and size are familiar.
@@ -2197,8 +2202,10 @@ which ones your examiners use. Tap 🔊 to hear each one.
 
 ### If you do not understand, or the examiner stops you
 
-Say the first two lines yourself. A correction you do not understand cannot be put right, and the examiner may allow only one repeat.
+Say the first four lines yourself. A correction you do not understand cannot be put right, and the examiner may allow only one repeat.
 
+- *Il mio italiano non è perfetto. Se non capisco, chiedo di ripetere.* My Italian is not perfect. If I do not understand, I will ask you to repeat.
+- *Più lentamente, per favore.* More slowly, please.
 - *Mi scusi, non ho capito. Può ripetere, per favore?* Excuse me, I did not understand. Could you repeat that, please?
 - *Che errore ho fatto?* What mistake did I make?
 - *Si fermi.* Stop.
@@ -2642,7 +2649,8 @@ Anche far spegnere il motore più volte può far fallire l'esame. La circolare n
 4. Fai l'inversione di marcia in più manovre anche su una strada larga, e parcheggia senza toccare nulla e senza intralciare il traffico.
 5. In rotatoria dai la precedenza all'ingresso dove il segnale lo indica. In una rotatoria a una corsia non è necessario segnalare a sinistra. Metti la freccia a destra prima dell'uscita.
 6. L'esaminatore valuta come controlli l'auto, osservi, dai la precedenza, mantieni posizione, distanza e velocità, rispetti i segnali e segnali le manovre. Soprattutto, valuta la tua attenzione per pedoni e ciclisti.
-7. Tutto ciò che mette qualcuno in pericolo fa fallire l'esame. Questo comprende l'intervento dell'istruttore sui doppi comandi, il passaggio con il rosso, una precedenza non data, un sorpasso pericoloso, e la guida senza cintura o con il telefono.`,
+7. Tutto ciò che mette qualcuno in pericolo fa fallire l'esame. Questo comprende l'intervento dell'istruttore sui doppi comandi, il passaggio con il rosso, una precedenza non data, un sorpasso pericoloso, e la guida senza cintura o con il telefono.
+8. Se l'esaminatore dice qualcosa che non capisci, tieni l'auto ferma e chiedi prima di fare qualsiasi cosa. Lo stesso errore commesso due volte conclude l'esame.`,
 };
 let _drivingTest = null;
 function drivingTestEntry() {
@@ -12725,6 +12733,34 @@ const DRIVE_CARDS = [
       ['Leaving the car without the parking brake applied.', 'Lasciare l\u2019auto senza il freno a mano inserito.'],
     ] },
   // ── Corrections ──
+  // Not understanding the examiner (20261107n, maintainer).
+  { id: 'corr-non-capisco', deck: 'corr', sit: true, q: 'Non capisci che cosa ha detto l\u2019esaminatore', en: 'You do not understand what the examiner said', sec: 'how',
+    a: 'Mi scusi, non ho capito. Più lentamente, per favore.', aEn: 'Excuse me, I did not understand. More slowly, please.',
+    know: [
+      ['Treat every sentence you did not follow as a possible correction.', 'Tratta ogni frase che non hai capito come una possibile correzione.'],
+      ['Acting on a guess is how one mistake becomes two.', 'Agire tirando a indovinare è il modo in cui un errore diventa due.'],
+      ['If Italian is not your language, you can say so before the test starts: *Il mio italiano non è perfetto. Se non capisco, chiedo di ripetere.*', 'Se l\u2019italiano non è la tua lingua, puoi dirlo prima che l\u2019esame cominci: *Il mio italiano non è perfetto. Se non capisco, chiedo di ripetere.*'],
+    ],
+    do: [
+      ['Keep the car still.', 'Tieni l\u2019auto ferma.'],
+      ['Say that you did not understand, and ask the examiner to repeat more slowly.', 'Di\u2019 che non hai capito, e chiedi all\u2019esaminatore di ripetere più lentamente.'],
+      ['Move only when you know what was asked.', 'Muoviti solo quando sai che cosa ti è stato chiesto.'],
+    ],
+    fail: [['Doing what you think was said.', 'Fare ciò che pensi sia stato detto.']] },
+  { id: 'corr-parole', deck: 'corr', sit: true, q: 'Parole che segnalano un errore', en: 'Words that signal a mistake', sec: 'how',
+    know: [
+      ['*errore*, *sbagliato*: a mistake, wrong.', '*errore*, *sbagliato*: hai sbagliato qualcosa.'],
+      ['*no*, *attenzione*: no, watch out.', '*no*, *attenzione*: fermati e ascolta.'],
+      ['*fermo*, *si fermi*: stop.', '*fermo*, *si fermi*: ferma l\u2019auto.'],
+      ['*non ha ...*: you did not do something.', '*non ha ...*: non hai fatto qualcosa.'],
+      ['*deve ...*: you must do something.', '*deve ...*: devi fare qualcosa.'],
+      ['*di nuovo*, *ripeta*, *riprovi*: again, repeat, try again.', '*di nuovo*, *ripeta*, *riprovi*: devi rifare la manovra.'],
+    ],
+    do: [
+      ['When you hear one of these words, keep the car still.', 'Quando senti una di queste parole, tieni l\u2019auto ferma.'],
+      ['Ask what to change before you try again.', 'Chiedi che cosa cambiare prima di riprovare.'],
+    ],
+    fail: [] },
   { id: 'corr-capito', deck: 'corr', q: 'Ha capito?', en: 'Did you understand?', sec: 'how',
     a: 'No, mi scusi. Può ripetere, per favore?', aEn: 'No, excuse me. Could you repeat that, please?',
     do: [
@@ -12913,7 +12949,7 @@ const DRIVE_TOPICS = [
   { id: 't-round', part: '3', sec: 'round', en: 'Roundabouts', it: 'Rotatorie', cards: ['dir-rot1', 'dir-rot2', 'dir-rot3'] },
   { id: 't-special', part: '3', sec: 'special', en: 'Crossings, stops, hills and tunnels', it: 'Attraversamenti, fermate, pendenze e gallerie', cards: ['sit-pedoni', 'sit-pl', 'sit-tram', 'sit-discesa', 'sit-galleria'] },
   { id: 't-out', part: '3', sec: 'out', en: 'Stopping and getting out', it: 'Fermarsi e scendere', cards: ['dir-accosti', 'dir-fermi-qui', 'dir-spenga'] },
-  { id: 't-corr-stop', part: 'x', sec: 'stopped', enOnly: 'If you do not understand, or the examiner stops you', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
+  { id: 't-corr-stop', part: 'x', sec: 'stopped', enOnly: 'If you do not understand, or the examiner stops you', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-non-capisco', 'corr-parole', 'corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
   { id: 't-corr-what', part: 'x', sec: 'judges', en: 'What the examiner corrects', it: 'Che cosa corregge l\u2019esaminatore', cards: ['corr-sinistra', 'corr-testa', 'corr-freccia', 'corr-piano', 'corr-precedenza'] },
   // Questions outside the Ministry's sheet (20261107d): last, and not counted.
   { id: 't-warn', part: 'q', tag: 'aloud', sec: 'warn', en: 'Warning lights', it: 'Spie', cards: ['p1-spia-olio', 'p1-spia-temp', 'p1-spia-batt', 'p1-spia-cinture'] },
@@ -12951,7 +12987,7 @@ const DRIVE_ENDS_CARDS = {
   'sit-giallo': ['red'], 'dir-semaforo': ['red', 'yield'], 'dir-sinistra': ['yield'],
   'sit-curva': ['wrong'], 'sit-sorpasso': ['passAt', 'passBad'], 'sit-pl': ['rail'],
   'dir-entri': ['ramps'], 'dir-esca': ['ramps'],
-  'corr-ripeta': ['second'], 'corr-riprovi': ['second'], 'corr-errore': ['second'],
+  'corr-ripeta': ['second'], 'corr-riprovi': ['second'], 'corr-errore': ['second'], 'corr-non-capisco': ['second'],
   'corr-sinistra': ['second'], 'corr-testa': ['second'], 'corr-freccia': ['second'], 'corr-precedenza': ['yield', 'second'],
 };
 // What kind of thing the examiner says on a spoken card, for the label
