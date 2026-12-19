@@ -7746,6 +7746,9 @@ to areas open to the public, and the two Reference rows whose only source was
       commands (46). "Audio only" and `dp.audioOnly` are gone. A new
       spoken card that fits none of the three openings but is a remark
       needs the pattern widened; the check counts the three kinds.
+      **The button follows since 20261107k** (maintainer): "Show Text"
+      became "Show command", "Show question" or "Show remark" (`dp.showCmd`,
+      `dp.showAsk`, `dp.showSay`), by the same function.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

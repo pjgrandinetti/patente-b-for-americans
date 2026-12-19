@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107j';
+const APP_VERSION     = '20261107k';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -493,7 +493,9 @@ const T = {
   'dp.audioCmd': { en: 'Audio command', it: 'Comando a voce' },
   'dp.audioAsk': { en: 'Audio question', it: 'Domanda a voce' },
   'dp.audioSay': { en: 'Audio remark', it: 'Osservazione a voce' },
-  'dp.showText': { en: 'Show Text', it: 'Mostra il testo' },
+  'dp.showCmd':  { en: 'Show command', it: 'Mostra il comando' },
+  'dp.showAsk':  { en: 'Show question', it: 'Mostra la domanda' },
+  'dp.showSay':  { en: 'Show remark', it: 'Mostra l\u2019osservazione' },
   'dp.show':     { en: 'Show the answer', it: 'Mostra la risposta' },
   'dp.means':    { en: 'It means:', it: 'Significa:' },
   'dp.answer':   { en: 'Say:', it: 'Rispondi:' },
@@ -13201,7 +13203,7 @@ function renderDriveScreen() {
       `<p class="dp-q">${speak(card.q, 'dp-speak-q')} ` +
       (hide ? `<span class="dp-audio-only">${e(t(driveSaidKind(card)))}</span>` : `<span class="dp-q-it" lang="it">${e(card.q)}</span>`) + `</p>` +
       (done || shown ? ''
-        : (hide ? `<button type="button" class="btn-secondary dp-show dp-showtext" data-dp="text" data-card="${e(id)}">${e(t('dp.showText'))}</button>` : '') +
+        : (hide ? `<button type="button" class="btn-secondary dp-show dp-showtext" data-dp="text" data-card="${e(id)}">${e(t(driveSaidKind(card).replace('audio', 'show')))}</button>` : '') +
           `<button type="button" class="btn-secondary dp-show" data-dp="show" data-card="${e(id)}">${e(t('dp.show'))}</button>`) +
       // One small check mark on every row (20261106r, maintainer): tap it
       // when the card is mastered, tap it again to take that back. Its

@@ -34,7 +34,7 @@ setTimeout(()=>{
   { ok(!panel().querySelector('input[type=checkbox]') && !/Hide the Italian|Nascondi il testo/.test(panel().textContent),'there is no option: the text of a spoken card is always hidden first (20261105l)');
     const tp=topics.find(t=>!cards.find(c=>c.id===t.cards[0]).sit); panel().querySelector('.dp-tile[data-topic="'+tp.id+'"] [data-dp=begin]').click();
     const row=()=>scr().querySelector('.dp-item');
-    ok(!row().querySelector('.dp-q-it') && !!row().querySelector('.dp-speak-q') && /^(Show Text|Mostra il testo)$/.test(row().querySelector('[data-dp=text]').textContent) && !!row().querySelector('[data-dp=show]'),'a spoken row opens with its 🔊, '+row().querySelector('[data-dp=text]').textContent+' and Show the answer, and no text');
+    ok(!row().querySelector('.dp-q-it') && !!row().querySelector('.dp-speak-q') && /^(Show (command|question|remark)|Mostra (il comando|la domanda|l\u2019osservazione))$/.test(row().querySelector('[data-dp=text]').textContent) && !!row().querySelector('[data-dp=show]'),'a spoken row opens with its 🔊, '+row().querySelector('[data-dp=text]').textContent+' and Show the answer, and no text');
     row().querySelector('[data-dp=text]').click();
     ok(!!row().querySelector('.dp-q-it') && !row().querySelector('.dp-answer') && !row().querySelector('[data-dp=text]') && !!row().querySelector('[data-dp=show]') && !scr().querySelectorAll('.dp-item')[1].querySelector('.dp-q-it'),'Show Text reveals that row\'s text alone, with the answer still hidden');
     scr().querySelector('[data-dp=stop]').click();
@@ -216,7 +216,7 @@ setTimeout(()=>{
   { const kinds=cards.filter(c=>!c.sit).map(c=>w.driveSaidKind(c)), n=k=>kinds.filter(x=>x===k).length;
     ok(n('dp.audioAsk')===29 && n('dp.audioSay')===6 && n('dp.audioCmd')===46 && w.driveSaidKind(cards.find(c=>c.id==='corr-non-superato'))==='dp.audioSay','the spoken cards sort into 29 questions, 6 remarks and 46 commands');
     tile('t-lights').querySelector('[data-dp=begin]').click();
-    ok(item('p1-anabb').querySelector('.dp-audio-only').textContent===(IT?'Comando a voce':'Audio command') && item('p1-spia-abb').querySelector('.dp-audio-only').textContent===(IT?'Domanda a voce':'Audio question'),'a hidden command reads Audio command, and a hidden question Audio question');
+    ok(item('p1-anabb').querySelector('.dp-audio-only').textContent===(IT?'Comando a voce':'Audio command') && item('p1-spia-abb').querySelector('.dp-audio-only').textContent===(IT?'Domanda a voce':'Audio question') && item('p1-anabb').querySelector('[data-dp=text]').textContent===(IT?'Mostra il comando':'Show command') && item('p1-spia-abb').querySelector('[data-dp=text]').textContent===(IT?'Mostra la domanda':'Show question'),'a hidden command reads Audio command, and a hidden question Audio question');
     scr().querySelector('#drive-exit').click(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
