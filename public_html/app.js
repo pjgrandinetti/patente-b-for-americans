@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105f';
+const APP_VERSION     = '20261105g';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -483,7 +483,7 @@ const T = {
   'dp.resume':   { en: 'Resume', it: 'Riprendi' },
   'dp.all':      { en: 'All mastered', it: 'Tutte imparate' },
   'dp.left':     { en: '{0} left', it: '{0} rimaste' },
-  'dp.audioOnly': { en: 'Audio only. Tap 🔊 to hear it again.', it: 'Solo audio. Tocca 🔊 per riascoltare.' },
+  'dp.audioOnly': { en: 'Audio only', it: 'Solo audio' },
   'dp.show':     { en: 'Show the answer', it: 'Mostra la risposta' },
   'dp.means':    { en: 'It means:', it: 'Significa:' },
   'dp.answer':   { en: 'Say:', it: 'Rispondi:' },
