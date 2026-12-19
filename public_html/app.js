@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106z';
+const APP_VERSION     = '20261107a';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1891,7 +1891,7 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 ![!small Coolant temperature: thermometer over waves](domandeb_images/4588.jpeg)
 
-- The temperature light shows that the engine is overheating. Stop as soon as you safely can and let the engine cool.
+- The temperature light measures the temperature of the coolant, not its level. When it is on, the engine is overheating. Stop as soon as you safely can and let the engine cool.
 
 ![!small Battery: charging fault](domandeb_images/4589.jpeg)
 
@@ -2213,7 +2213,7 @@ An examiner may ask questions like these before you drive. Each question is foll
 - *Che cosa indica questa spia?* What does this warning light mean?
 - *È la spia dei freni.* It is the brake warning light.
 - *È la spia dell'olio.* It is the oil warning light.
-- *È la spia della temperatura del motore.* It is the engine temperature warning light.
+- *È la temperatura del liquido di raffreddamento. Il motore è troppo caldo.* It is the temperature of the coolant. The engine is too hot.
 - *È la spia della batteria.* It is the battery warning light.
 - *Come si controlla il livello dell'olio?* How do you check the oil level?
 - *A motore spento, con l'astina. L'olio deve essere tra minimo e massimo.* With the engine off, with the dipstick. The oil must be between minimum and maximum.
@@ -2355,7 +2355,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 ![!small Temperatura liquido di raffreddamento](domandeb_images/4588.jpeg)
 
-- La spia della temperatura indica che il motore si sta surriscaldando. Fermati appena puoi farlo in sicurezza e lascia raffreddare il motore.
+- La spia della temperatura misura la temperatura del liquido di raffreddamento, non il suo livello. Accesa, indica che il motore si sta surriscaldando. Fermati appena puoi farlo in sicurezza e lascia raffreddare il motore.
 
 ![!small Batteria: avaria di ricarica](domandeb_images/4589.jpeg)
 
@@ -12293,10 +12293,11 @@ const DRIVE_CARDS = [
     ],
     fail: [['Saying that you would drive on to a garage.', 'Dire che proseguiresti fino a un\u2019officina.']] },
   { id: 'p1-spia-temp', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['temperature', 'temperatura'], sec: 'part1', img: 'domandeb_images/4588.jpeg', imgQ: true,
-    a: 'È la spia della temperatura. Il motore è troppo caldo.', aEn: 'It is the temperature light. The engine is too hot.',
+    a: 'È la temperatura del liquido di raffreddamento. Il motore è troppo caldo.', aEn: 'It is the temperature of the coolant. The engine is too hot.',
     know: [
       ['It is red.', 'È rossa.'],
-      ['The coolant is hotter than the limit the maker sets.', 'Il liquido di raffreddamento supera la temperatura stabilita dal costruttore.'],
+      ['The light measures the temperature of the coolant, the liquid that circulates through the engine and the radiator. It comes on when the coolant is hotter than the limit the maker sets.', 'La spia misura la temperatura del liquido di raffreddamento, che circola nel motore e nel radiatore. Si accende quando il liquido supera la temperatura stabilita dal costruttore.'],
+      ['It does not show the level of the coolant, and it does not show the temperature of the oil.', 'Non indica il livello del liquido di raffreddamento, e non indica la temperatura dell\u2019olio.'],
       ['Stop as soon as you safely can and let the engine cool. Do not open the coolant tank while it is hot.', 'Fermati appena puoi farlo in sicurezza e lascia raffreddare il motore. Non aprire la vaschetta finché è caldo.'],
     ],
     fail: [] },

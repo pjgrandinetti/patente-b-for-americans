@@ -7655,6 +7655,16 @@ to areas open to the public, and the two Reference rows whose only source was
       not, from the vocabulary's own dictionary-checked aids), and to ask
       for a repeat before touching the switch. The device's voice was not
       slowed for these cards.
+    - **The temperature light measures the coolant (20261107a,
+      maintainer's question, checked against card 4588).** 24275, 24276
+      and 24277 are VERO: the light shows the temperature of the engine's
+      coolant over the maker's limit. 24274 is VERO too: an engine too
+      hot. 24279 (the coolant's LEVEL) and 24280 to 24282 (the oil's
+      temperature) are FALSO. The card's answer said only "the temperature
+      light"; it now says *È la temperatura del liquido di raffreddamento.
+      Il motore è troppo caldo.* (twelve words), with a line saying it is
+      neither the level nor the oil. The notes bullet and the page's
+      spoken answer follow in both halves.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
