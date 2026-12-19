@@ -7418,7 +7418,15 @@ to areas open to the public, and the two Reference rows whose only source was
       each check even on an empty street), and the Three parts paragraph
       says "on public streets". Whether an examiner may ask for a maneuver
       during the drive is stated by no source, so the page does not say.
-      179 pills.
+      179 pills. **Corrected the same day (20261106b, one candidate's
+      account: a test that began and ended in a large empty parking lot).**
+      "On public streets, not in an area closed to traffic" was too narrow.
+      The paragraph now says the maneuvers are done where the public
+      drives, on a street or in a parking lot, with no area set aside, that
+      the examiner judges whether each check was made and not whether
+      anyone was there, and to make every check, the turn of the head
+      included, even in an empty parking lot. The Three parts paragraph
+      lost "on public streets".
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
