@@ -19,7 +19,7 @@ setTimeout(()=>{
   ok(['set-sound','set-vibrate','set-tts-rate','set-expl-correct','set-autoscroll'].every(id=>inG(id,'sg-answer')),'answering rows grouped');
   ok(['set-abridged','set-english-only','set-review-note','set-mock-early'].every(id=>inG(id,'sg-levels')),'level rows grouped, the topic-notes note among them');
   const lvOrder=[...$('sg-levels').querySelectorAll('input')].map(i=>i.id);
-  ok(JSON.stringify(lvOrder)===JSON.stringify(['set-abridged','set-english-only','set-review-note','set-mock-early']),'levels group in order: abridged, English only, notes note, early mock: '+lvOrder.join(', '));
+  ok(JSON.stringify(lvOrder)===JSON.stringify(['set-abridged','set-english-only','set-review-note','set-mock-early','set-drive-early']),'levels group in order: abridged, English only, notes note, early mock: '+lvOrder.join(', '));
   ok(inG('set-dash-full','sg-after') && inG('set-exam-mix','sg-after'),'after-Italiano rows grouped');
   ok(inG('set-review-expl','sg-review'),'the review row grouped');
   ok($('settings-sync').closest('.settings-group')?.id==='sg-data' && $('settings-backup').closest('.settings-group')?.id==='sg-data','sync and backup under Your data');

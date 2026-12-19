@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105t';
+const APP_VERSION     = '20261105u';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -321,6 +321,10 @@ const STATIC_IT = {
   'settings.grpReview': 'Prima dell\u2019esame',
   'settings.grpData': 'I tuoi dati',
   'settings.grpReviewer': 'Revisori',
+  'settings.driveEarly': '🚗 Mostra subito gli esercizi per l\u2019esame di guida',
+  'settings.driveEarlyDesc': 'Aggiunge gli esercizi per l\u2019esame di guida alla pagina principale, sotto gli argomenti di teoria. Dopo l\u2019esame di teoria ci sono sempre.',
+  'settings.theoryPassedDesc': 'Hai già superato l\u2019esame di teoria studiando altrove? L\u2019app passa all\u2019esame di guida.',
+  'settings.theoryPassed': 'Ho già superato l\u2019esame di teoria',
   'settings.mockEarly': '📝 Mostra la simulazione d\u2019esame prima di completare i livelli',
   'settings.mockEarlyDesc': 'Aggiunge la scheda della simulazione alla pagina principale mentre stai ancora lavorando sui livelli. Quando tutti i livelli sono completati c\u2019è sempre.',
   'settings.dashFullDesc': 'Quando tutti i livelli sono completati, la pagina principale nasconde i pulsanti dei livelli e i progressi di ogni argomento, e mostra in alto i punti deboli e la simulazione d\u2019esame. Attiva questa opzione per vederli di nuovo.',
@@ -5537,7 +5541,20 @@ function paintTopicHeading() {
 function paintDriveTestBox() {
   const ref = document.getElementById('dash-topics-box');
   let box = document.getElementById('dash-drivetest-box');
-  if (!theoryPassed() || !ref) {
+  const passed = theoryPassed();
+  // Before the pass the section shows only by the Settings option, below
+  // the theory topics, and nothing else on the dashboard moves.
+  const grid = document.getElementById('topic-progress-grid');
+  if (!passed && driveEarlyOn() && grid) {
+    if (!box) { box = document.createElement('section'); box.id = 'dash-drivetest-box'; box.className = 'dash-drive'; }
+    box.classList.remove('hidden');
+    box.classList.add('is-early');
+    if (grid.nextElementSibling !== box) grid.parentNode.insertBefore(box, grid.nextSibling);
+    paintDrivePractice(box);
+    return;
+  }
+  box?.classList.remove('is-early');
+  if (!passed || !ref) {
     box?.classList.add('hidden');
     // Back where they were before the pass.
     for (const k of ['next.summary', 'rules.summary']) {
@@ -5791,7 +5808,7 @@ const SETTINGS_GROUPS = [
   // of the topic notes governs the Concepts, study material rather than
   // answering; the early-mock option bridges to the next stage, so it closes.
   { id: 'sg-levels',   key: 'settings.grpLevels',   en: 'Studying the levels',
-    rows: ['set-abridged', 'set-english-only', 'set-review-note', 'set-mock-early'] },
+    rows: ['set-abridged', 'set-english-only', 'set-review-note', 'set-mock-early', 'set-drive-early', 'btn-theory-passed'] },
   { id: 'sg-after',    key: 'settings.grpAfter',    en: 'Weak spots and mock exams',
     rows: ['set-dash-full', 'set-exam-mix'] },
   { id: 'sg-review',   key: 'settings.grpReview',   en: 'Before your exam',
@@ -5826,6 +5843,9 @@ function updateSettingsGroups() {
   // go (20261030g).
   let passed = false; try { passed = theoryPassed(); } catch { }
   if (passed) { after = false; review = false; }
+  // The early road test option and the already-passed line serve only
+  // someone who has not passed the theory exam.
+  for (const id of ['set-drive-early', 'btn-theory-passed']) document.getElementById(id)?.closest('.settings-row')?.classList.toggle('hidden', passed);
   document.getElementById('sg-after')?.classList.toggle('hidden', !after);
   document.getElementById('sg-review')?.classList.toggle('hidden', !review);
 }
@@ -5847,6 +5867,19 @@ function ensureDashFullRow() {
       'In the daily review the explanation and the English translation open after every answer, right or wrong. It applies to the review only.');
   add('set-mock-early', 'set-dash-full', 'settings.mockEarly', '📝 Show the mock exam before the levels are cleared',
       'Adds the mock exam card to the main page while you are still working through the levels. Once every level is cleared it is always there.');
+  add('set-drive-early', 'set-mock-early', 'settings.driveEarly', '🚗 Show the road test practice now',
+      'Adds the road test practice to the main page, below the theory topics. After the written test it is always there.');
+  if (!document.getElementById('btn-theory-passed')) {
+    const after = document.getElementById('set-drive-early')?.closest('label');
+    if (after) {
+      const row = document.createElement('div');
+      row.className = 'settings-row settings-row-plain';
+      row.innerHTML = '<span class="settings-row-text"><span class="settings-row-desc" data-i18n="settings.theoryPassedDesc">' +
+        'Already passed the written test by studying elsewhere? The app moves on to the road test.</span>' +
+        '<button type="button" class="btn-secondary" id="btn-theory-passed" data-i18n="settings.theoryPassed">I have already passed the written test</button></span>';
+      after.after(row);
+    }
+  }
 }
 
 // A number of days in words: "one day", "12 days", "6 weeks", "9 months".
@@ -8970,6 +9003,27 @@ function examDate() {
 // The outcome of each theory exam taken (20261029l, maintainer,
 // 2026-10-29): a list of {d: exam date, r: 'pass' | 'fail'}, synced like
 // the date. A date that has passed with no outcome asks how it went.
+// The road test practice before the theory exam is passed (20261105u,
+// maintainer, 2026-12-19): off by default, since for the months of theory
+// study the tiles are nothing the learner can use. A setting like the early
+// mock exam, for the curious and for someone weighing the app.
+const DRIVE_EARLY_KEY = 'patente_drive_early';
+function driveEarlyOn() {
+  try { return localStorage.getItem(DRIVE_EARLY_KEY) === '1'; } catch { return false; }
+}
+function setDriveEarlyOn(on) {
+  try { localStorage.setItem(DRIVE_EARLY_KEY, on ? '1' : '0'); } catch { }
+  stampSettings();
+}
+// "I have already passed the written test": a pass recorded with no exam
+// date in the app, for someone who studied elsewhere and comes for the road
+// test. Marked `ext`, so the box neither congratulates nor counts a journey
+// the app never saw. Change my answer in the pass box undoes it.
+function recordTheoryPassedElsewhere() {
+  if (theoryPassed()) return;
+  saveExamAttempts([...examAttempts(), { d: dayKey(), r: 'pass', ext: true }]);
+  setExamDate(null);
+}
 const EXAM_OUTCOME_KEY = 'patente_exam_outcome';
 function examAttempts() {
   try { const a = JSON.parse(localStorage.getItem(EXAM_OUTCOME_KEY) || '[]'); return Array.isArray(a) ? a.filter(x => x && x.d && (x.r === 'pass' || x.r === 'fail')) : []; } catch { return []; }
@@ -9319,7 +9373,8 @@ function renderExamDate(atBar) {
       }
       else if (act === 'undo') {
         const a = examAttempts(); const last = a.pop();
-        if (last) { saveExamAttempts(a); setExamDate(last.d); }
+        // A pass recorded as made elsewhere had no exam date to go back to.
+        if (last) { saveExamAttempts(a); if (!last.ext) setExamDate(last.d); }
       }
       renderExamDate(box._atBar);
       banner.classList.toggle('hidden', !banner.textContent || (box._atBar && !!examDate()) || !!examAfterState());
@@ -9345,16 +9400,17 @@ function renderExamDate(atBar) {
     return;
   }
   if (after === 'pass') {
-    celebratePass();
+    const ext = !!(examAttempts().find(x => x.r === 'pass') || {}).ext;
+    if (!ext) celebratePass();
     // Once a road test date is entered or an attempt is recorded, the
     // box is about the road test, so the theory congratulation, its
     // journey line and its Change my answer give way to a plain heading
     // (20261105c, maintainer, 2026-12-19: it still congratulated him after
     // a failed road test). Removing the date brings them back.
     const dt0 = driveTest(), driving = !!dt0.d || dt0.a.length > 0;
-    const j = driving ? '' : passJourney();
+    const j = driving || ext ? '' : passJourney();
     box.innerHTML = `<div class="exam-date-text exam-date-pass${driving ? ' is-driving' : ''}">` +
-      (driving ? (drivePassed() ? '' : `<strong>${escHtml(t('dt.head'))}</strong>`) : `<strong>${escHtml(t('examdate.passHead'))}</strong>`) +
+      (driving ? (drivePassed() ? '' : `<strong>${escHtml(t('dt.head'))}</strong>`) : `<strong>${escHtml(t(ext ? 'dt.head' : 'examdate.passHead'))}</strong>`) +
       (j ? `<p class="exam-date-journey">${escHtml(j)}</p>` : '') +
       // The road test has its own box on the dashboard (20261030s); the
       // key points are not linked here either (20261030l). Change my answer
@@ -10229,6 +10285,7 @@ function buildProgressBundle() {
       reviewNote:   localStorage.getItem(REVIEW_NOTE_KEY),
       dashFull:     localStorage.getItem(DASH_FULL_KEY),
       mockEarly:    localStorage.getItem(MOCK_EARLY_KEY),
+      driveEarly:   localStorage.getItem(DRIVE_EARLY_KEY),
       examDate:     localStorage.getItem(EXAM_DATE_KEY),
       examDateProv: localStorage.getItem(EXAM_DATE_PROV_KEY),
       examOutcome:  localStorage.getItem(EXAM_OUTCOME_KEY),
@@ -10971,6 +11028,8 @@ function syncSettings() {
   if (df) df.checked = dashFullOn();
   const me = document.getElementById('set-mock-early');
   if (me) me.checked = mockEarlyOn();
+  const de = document.getElementById('set-drive-early');
+  if (de) de.checked = driveEarlyOn();
   const ec = document.getElementById('set-expl-correct');
   if (ec) ec.checked = explainOnCorrect();
   const re = document.getElementById('set-review-expl');
@@ -11177,6 +11236,16 @@ function bindSettings() {
   if (df) df.addEventListener('change', () => { setDashFullOn(df.checked); renderDashboard(); });
   const me = document.getElementById('set-mock-early');
   if (me) me.addEventListener('change', () => { setMockEarlyOn(me.checked); renderDashboard(); updateSettingsGroups(); });
+  const de = document.getElementById('set-drive-early');
+  if (de) de.addEventListener('change', () => { setDriveEarlyOn(de.checked); renderDashboard(); });
+  const tp = document.getElementById('btn-theory-passed');
+  if (tp) tp.addEventListener('click', () => {
+    recordTheoryPassedElsewhere();
+    closeSettings();
+    showScreen('dashboard');
+    renderDashboard(); updateSettingsGroups(); updateResumeButton();
+    window.scrollTo(0, 0);
+  });
   const ec = document.getElementById('set-expl-correct');
   if (ec) ec.addEventListener('change', () => setExplainOnCorrect(ec.checked));
   const rex = document.getElementById('set-review-expl');
@@ -13310,6 +13379,7 @@ function mergeSyncSettings(s) {
   if (s.reviewNote !== undefined) set(REVIEW_NOTE_KEY, s.reviewNote);
   if (s.dashFull   !== undefined) set(DASH_FULL_KEY, s.dashFull);
   if (s.mockEarly  !== undefined) set(MOCK_EARLY_KEY, s.mockEarly);
+  if (s.driveEarly !== undefined) set(DRIVE_EARLY_KEY, s.driveEarly);
   // The exam date, its outcome, the foglio rosa and the road test are NOT
   // set here: mergeSyncRecords has already decided each on its own clock.
   if (s.missMin    !== undefined) set(MISS_MIN_KEY, s.missMin);

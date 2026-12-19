@@ -7433,6 +7433,21 @@ to areas open to the public, and the two Reference rows whose only source was
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
+  - **The road test before the theory pass (20261105u, maintainer,
+    2026-12-19).** Hidden by default: the theory takes months and the
+    tiles are nothing the learner can use meanwhile. Two rows close the
+    Settings group "Studying the levels", both hidden once the theory is
+    passed. **"Show the road test practice now"** (`set-drive-early`,
+    `DRIVE_EARLY_KEY`, `driveEarlyOn`, synced as `driveEarly`) puts the
+    section right below the theory topic grid (`.dash-drive.is-early`) and
+    moves nothing else; Begin and Resume stay the theory's. **"I have
+    already passed the written test"** (`btn-theory-passed`,
+    `recordTheoryPassedElsewhere`) records `{d: today, r: 'pass', ext:
+    true}` for someone who studied elsewhere, closes Settings and shows the
+    dashboard in the road test stage. An `ext` pass gets the plain heading
+    "Your road test", no journey line and no confetti, and Change my answer
+    removes it WITHOUT setting an exam date, since there was none.
+    `scripts/check_drive_early.js`, 18 checks in each face.
   `scripts/check_drive_practice.js`, 56 checks in English, 53 in Italian.
 
 ## To do (the maintainer's list of larger work set aside)

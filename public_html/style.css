@@ -525,6 +525,9 @@ body {
 /* Practice for the driving test (20261104r): the decks, in the driving test box. */
 /* A plain section on the dashboard since 20261105o: the tiles are not inside a disclosure. */
 .dash-drive { margin: 0 0 1.5rem; }
+.dash-drive.is-early { margin-top: 1.5rem; }
+.settings-row-plain { cursor: default; }
+.settings-row-plain .btn-secondary { align-self: flex-start; margin-top: .3rem; }
 .dash-drive > .drive-practice { margin-bottom: 1rem; }
 .drive-practice .dp-head { margin: 1.2rem 0 .6rem; }
 .drive-practice .dp-head:first-child { margin-top: 0; }
