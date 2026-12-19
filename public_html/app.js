@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105b';
+const APP_VERSION     = '20261105c';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -454,6 +454,7 @@ const T = {
   'dt.page':     { en: 'Open the driving test page', it: 'Apri la pagina sull\u2019esame di guida' },
   'dt.taken':    { en: 'Already taken it? Tell the app how it went.', it: 'L\u2019hai gi\u00e0 fatto? Di\u2019 all\u2019app com\u2019\u00e8 andato.' },
   'dt.howWent':  { en: 'How did your driving test on {0} go?', it: 'Com\u2019\u00e8 andato l\u2019esame di guida di {0}?' },
+  'dt.head': { en: 'Your driving test', it: 'Il tuo esame di guida' },
   'dt.passHead': { en: '\ud83c\udf89 Congratulations, you passed the driving test!', it: '\ud83c\udf89 Complimenti, hai superato l\u2019esame di guida!' },
   'dt.passNext': { en: 'You are now a new driver (neopatentato). For the first three years you have additional restrictions, such as a cap on vehicle power, a stricter alcohol limit, and lower speed limits on the autostrada and on main extra-urban roads.', it: 'Ora sei un neopatentato. Per i primi tre anni hai limiti aggiuntivi, come un tetto alla potenza del veicolo, un limite di alcol pi\u00f9 severo e limiti di velocit\u00e0 pi\u00f9 bassi in autostrada e sulle strade extraurbane principali.' },
   'dt.failNext': { en: 'You did not pass the driving test on {0}. You may take it again from {1}. That was attempt {2} of 3, and your foglio rosa is valid until {3}.', it: 'Non hai superato l\u2019esame di guida del {0}. Puoi ripeterlo dal {1}. Era il tentativo {2} di 3, e il tuo foglio rosa \u00e8 valido fino al {3}.' },
@@ -9129,14 +9130,21 @@ function renderExamDate(atBar) {
   }
   if (after === 'pass') {
     celebratePass();
-    const j = passJourney();
-    box.innerHTML = `<div class="exam-date-text exam-date-pass"><strong>${escHtml(t('examdate.passHead'))}</strong>` +
+    // Once a driving test date is entered or an attempt is recorded, the
+    // box is about the driving test, so the theory congratulation, its
+    // journey line and its Change my answer give way to a plain heading
+    // (20261105c, maintainer, 2026-12-19: it still congratulated him after
+    // a failed driving test). Removing the date brings them back.
+    const dt0 = driveTest(), driving = !!dt0.d || dt0.a.length > 0;
+    const j = driving ? '' : passJourney();
+    box.innerHTML = `<div class="exam-date-text exam-date-pass${driving ? ' is-driving' : ''}">` +
+      (driving ? (drivePassed() ? '' : `<strong>${escHtml(t('dt.head'))}</strong>`) : `<strong>${escHtml(t('examdate.passHead'))}</strong>`) +
       (j ? `<p class="exam-date-journey">${escHtml(j)}</p>` : '') +
       // The driving test has its own box on the dashboard (20261030s); the
       // key points are not linked here either (20261030l). Change my answer
       // is a small line under the message it undoes (20261030t; above the
       // foglio rosa since 20261030w, maintainer).
-      `<p class="exam-date-undo"><button type="button" class="link-btn" data-ed="undo">${escHtml(t('examdate.undo'))}</button></p>` +
+      (driving ? '' : `<p class="exam-date-undo"><button type="button" class="link-btn" data-ed="undo">${escHtml(t('examdate.undo'))}</button></p>`) +
       (foglioRosa() && !_foglioEdit ? '' : `<p class="exam-date-advice">${escHtml(t('examdate.passNext'))}</p>`) +
       // Once the driving test is passed the foglio rosa has done its work,
       // so only the result is shown; before that, the driving test date

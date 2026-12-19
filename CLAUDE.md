@@ -6973,6 +6973,19 @@ to areas open to the public, and the two Reference rows whose only source was
   date" (`drive.change`, a key of its own, since `examdate.change` also
   serves the theory exam's box). 29 checks in each face.
 
+- **The theory congratulation gives way once the driving stage begins
+  (20261105c, maintainer, 2026-12-19: the box still said "Congratulations,
+  you passed the theory exam!" after a failed driving test).** With a
+  driving test date entered or an attempt recorded, the pass box opens with
+  a plain heading, "Your driving test" (`dt.head`), and leaves out the
+  congratulation, the journey line and the theory exam's Change my answer.
+  A passed driving test keeps its own congratulation and gets no second
+  heading. Removing the date brings the theory congratulation back. He
+  offered a few days or the date as the trigger; the date was taken, since
+  it is the moment the learner's attention moves on, and a timer would
+  have changed the box for no reason the learner could see.
+  `check_drive_test.js` asserts the three states, 32 checks in each face.
+
 - **The foglio rosa box does not track the lessons at all (20261104f,
   maintainer, 2026-11-20: "I don't see the point of the popup menu with
   certified hours").** The hours choice of 20261104e lasted one release.
