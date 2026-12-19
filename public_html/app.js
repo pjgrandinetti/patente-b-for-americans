@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107p';
+const APP_VERSION     = '20261107q';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1802,6 +1802,15 @@ the B road test ([circular 28819 of 19 September 2019](https://mit.gov.it/normat
 
 ## How the test works
 
+**Mistakes to guard against.** A candidate who handles the car well can still fail. The test is not failed on skill at the wheel alone. It is failed on a check left out, a signal left out, or a rule not obeyed. Guard against these mistakes from the first minute.
+
+- **A check not made.** The mirrors alone are not enough. Before every start, every lane change and every maneuver, look in the mirrors and then turn your head. A move that was safe still counts as a mistake if the examiner did not see the check.
+- **A signal left out.** Signal before you move off from the edge of the road, turn, change lanes, pull over or leave a roundabout.
+- **A failure to yield.** Yield at junctions and to pedestrians at a crossing. Yield to everyone when you pull out of a parking space or reverse.
+- **The same mistake twice.** After a correction, keep the car still until you know what the mistake was. A second mistake in the same maneuver ends the test.
+- **Hurry.** A question you could not answer, or a correction, must not hurry your next check.
+- **Less care where the road is empty.** The test can end in the first minutes, in an empty parking lot. Every check counts there as it does on a busy road.
+
 **Three parts.** The test has three parts. Part 1 comes first, before the car moves: you prepare the car and answer the examiner's questions. The Ministry's instructions to examiners say that Part 1 is neither a supplement to nor an extension of the written test. An examiner may still ask questions aloud, so prepare for them. Part 2 is the maneuvers. The Ministry's instructions call for at least two, one of them in reverse. Part 3 is driving in traffic. The Ministry lists the maneuvers before the driving, but the two may run together in one drive, so be ready for a maneuver at any point. A failure in any part ends the test, and that can happen in the first minutes.
 
 **Who is in the car.** You drive. Your instructor sits beside you with the dual controls. The examiner sits behind and gives every direction in Italian. If you do not understand a direction, ask the examiner to repeat it before you act.
@@ -2276,6 +2285,15 @@ An examiner may ask questions like these before you drive. Each question is foll
 per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](https://mit.gov.it/normativa/circolare-protocollo-28819-del-19092019)).
 
 ## Come si svolge l'esame
+
+**Gli errori da cui guardarsi.** Anche chi guida bene può non superare l'esame. L'esame non si perde solo per come si conduce l'auto. Si perde per un controllo saltato, una freccia non messa o una regola non rispettata. Guardati da questi errori fin dal primo minuto.
+
+- **Un controllo non fatto.** Gli specchi da soli non bastano. Prima di ogni partenza, di ogni cambio di corsia e di ogni manovra, guarda negli specchi e poi gira la testa. Una mossa sicura conta comunque come errore se l'esaminatore non ha visto il controllo.
+- **Una freccia non messa.** Metti la freccia prima di lasciare il margine della strada, svoltare, cambiare corsia, accostare o uscire da una rotatoria.
+- **Una precedenza non data.** Dai la precedenza agli incroci e ai pedoni sugli attraversamenti. Dai la precedenza a tutti quando esci da un parcheggio o fai retromarcia.
+- **Lo stesso errore due volte.** Dopo una correzione, tieni l'auto ferma finché non sai qual era l'errore. Un secondo errore nella stessa manovra conclude l'esame.
+- **La fretta.** Una domanda a cui non hai saputo rispondere, o una correzione, non deve farti affrettare il controllo successivo.
+- **Meno attenzione dove la strada è vuota.** L'esame può concludersi nei primi minuti, in un parcheggio vuoto. Lì ogni controllo conta come su una strada trafficata.
 
 **Tre fasi.** L'esame ha tre fasi. La prima viene per prima, ad auto ferma: prepari l'auto e rispondi alle domande dell'esaminatore. Le istruzioni del Ministero agli esaminatori dicono che la prima fase non è né un'integrazione né un'estensione dell'esame di teoria. Un esaminatore può comunque fare domande a voce, quindi preparati. La seconda sono le manovre. Le istruzioni del Ministero ne prevedono almeno due, una delle quali in retromarcia. La terza è la guida nel traffico. Il Ministero elenca le manovre prima della guida, ma le due possono svolgersi insieme durante lo stesso percorso, quindi aspettati una manovra in qualsiasi momento. Non superare una fase conclude l'esame, e può succedere nei primi minuti.
 

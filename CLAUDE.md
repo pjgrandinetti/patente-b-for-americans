@@ -7810,6 +7810,16 @@ to areas open to the public, and the two Reference rows whose only source was
       headless Chromium as `build_sheet_en.py` is. The output goes to
       `private/` by default and is not part of the repository or the app.
       Corrections that come back go into `DRIVE_CARDS`.
+    - **"How the test works" opens on the mistakes to guard against
+      (20261107q, maintainer: the opening should caution about the general
+      mistakes that lead to a failed test).** A labelled paragraph and six
+      bullets lead the section in both halves: a check not made, a signal
+      left out, a failure to yield, the same mistake twice, hurry, and
+      less care where the road is empty. Each restates what the page and
+      the circular already say; nothing claims how often a mistake is
+      made, there being no source for frequency. 203 pills. The check's
+      bound on that page's length went from 1,800 to 2,200 words (900 to
+      1,100 in Italian).
     - **The turning-around card carries the circular's fine points
       (20261107p, maintainer).** `p2-inversione` went from seven steps to
       eleven: stop about a meter from the wall or the parked cars where
