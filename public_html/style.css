@@ -573,7 +573,9 @@ body {
 #screen-drive .dp-a-en { color: var(--muted-text, var(--muted)); }
 #screen-drive .dp-answer ol, #screen-drive .dp-answer ul { margin: .2rem 0 .7rem; padding-left: 1.3rem; }
 #screen-drive .dp-answer li { margin: .3rem 0; }
-#screen-drive .dp-fail { border-left: 3px solid var(--wrong, #c0392b); padding-left: .3rem; }
+#screen-drive .dp-fail { border-left: 3px solid var(--border); padding-left: .3rem; }
+#screen-drive .dp-ends-h strong { color: var(--wrong, #c0392b); }
+#screen-drive .dp-ends { border-left: 3px solid var(--wrong, #c0392b); padding-left: .3rem; }
 #screen-drive .dp-flagrow { margin-top: .5rem; text-align: right; }
 #screen-drive .dp-flagrow .dev-flag { text-align: left; }
 #screen-drive .study-nav .dp-right { margin-left: auto; }

@@ -147,6 +147,15 @@ setTimeout(()=>{
     ok(/(ringer on|suoneria attiva)/.test((scr().querySelector('.dp-silent')||{}).textContent||''),'on an iPhone a page with spoken cards says the audio needs the ringer on');
     scr().querySelector('#drive-exit').click();
     Object.defineProperty(w.navigator,'userAgent',{value:ua,configurable:true}); }
+  // "Ends the test at once", on the cards the circular's list covers.
+  { const EC=w.eval('DRIVE_ENDS_CARDS'), EN=w.eval('DRIVE_ENDS');
+    ok(Object.keys(EC).length===15 && Object.keys(EC).every(id=>cards.some(c=>c.id===id)) && Object.values(EC).every(ks=>ks.length && ks.every(k=>EN[k] && EN[k].length===2)),'fifteen cards name a case that ends the test at once, each an existing card and a listed case');
+    tile('t-junction').querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=all]').click();
+    const st=item('sit-stop'), un=items().find(i=>!EC[i.dataset.card]);
+    ok(st && st.querySelector('.dp-ends-h').textContent===(IT?'Conclude subito l\u2019esame':'Ends the test at once') && st.querySelectorAll('.dp-ends li').length===1 && st.querySelector('.dp-fail-h').textContent===(IT?'Errori da evitare':'Mistakes to avoid'),'the label sits inside the answer, after the mistakes to avoid');
+    ok(!un || !un.querySelector('.dp-ends'),'a card outside the list carries no such label');
+    ok(!scr().querySelector('.dp-item-head .dp-ends, .dp-item-head .dp-ends-h'),'nothing marks a card on its front');
+    scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');

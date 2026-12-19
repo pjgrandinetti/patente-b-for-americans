@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106v';
+const APP_VERSION     = '20261106w';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -496,7 +496,8 @@ const T = {
   'dp.answer':   { en: 'Say:', it: 'Rispondi:' },
   'dp.do':       { en: 'What to do, in order', it: 'Che cosa fare, in ordine' },
   'dp.know':     { en: 'What to know', it: 'Da sapere' },
-  'dp.fail':     { en: 'What would fail it', it: 'Che cosa è un errore' },
+  'dp.fail':     { en: 'Mistakes to avoid', it: 'Errori da evitare' },
+  'dp.ends':     { en: 'Ends the test at once', it: 'Conclude subito l\u2019esame' },
   'dp.page':     { en: 'Read this part of the road test page', it: 'Leggi questa parte della pagina sull\u2019esame di guida' },
   'dp.next':     { en: 'Next', it: 'Avanti' },
   'dp.finish':   { en: 'Finish', it: 'Fine' },
@@ -12865,6 +12866,31 @@ function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id =
 // The topic last opened is remembered on the device (20261106t, maintainer:
 // after a relaunch Resume went back to the first topic with a card left,
 // although he had read well past it). Resume continues from it.
+// "Ends the test at once" (20261106w, maintainer). The cases are the page's
+// own closed list, "What ends the test at once", from circular 28819; a card
+// names the ones its situation can bring. Nothing outside that list goes
+// here: which other mistakes an examiner forgives is in no source.
+const DRIVE_ENDS = {
+  second:  ['A second mistake in the same maneuver.', 'Un secondo errore nella stessa manovra.'],
+  yield:   ['Failing to yield at a junction.', 'La mancata precedenza a un\u2019intersezione.'],
+  side:    ['Pulling out of a side road without yielding.', 'L\u2019immissione da una strada laterale senza dare la precedenza.'],
+  red:     ['Going through a red light.', 'Il passaggio con il semaforo rosso.'],
+  wrong:   ['Driving on the wrong side of the road in a bend, over a crest or where you cannot see far enough.', 'La circolazione contromano in curva, su un dosso o dove la visibilità è insufficiente.'],
+  passAt:  ['Passing in a bend, over a crest, where you cannot see, at a junction or at a level crossing.', 'Il sorpasso in curva, su un dosso, dove non c\u2019è visibilità, a un\u2019intersezione o a un passaggio a livello.'],
+  passBad: ['Passing badly, that is, too slowly, too close to the side, or without moving back to the right as soon as you can.', 'Il sorpasso eseguito male, cioè troppo lento, troppo vicino di lato, o senza rientrare a destra appena possibile.'],
+  ramps:   ['Misusing the emergency lane or the acceleration and deceleration lanes of the autostrada.', 'L\u2019uso scorretto della corsia di emergenza o delle corsie di accelerazione e decelerazione in autostrada.'],
+  rail:    ['Not taking the greatest care at a level crossing.', 'La mancanza della massima prudenza a un passaggio a livello.'],
+  clear:   ['Entering a junction you cannot clear.', 'L\u2019ingresso in un\u2019intersezione che non puoi liberare.'],
+  belt:    ['Driving without your seat belt.', 'La guida senza cintura di sicurezza.'],
+};
+const DRIVE_ENDS_CARDS = {
+  'p1-cintura': ['belt'],
+  'sit-secondaria': ['side'], 'sit-incrocio': ['yield', 'clear'], 'sit-stop': ['yield'], 'sit-precedenza': ['yield'],
+  'sit-giallo': ['red'], 'dir-semaforo': ['red', 'yield'], 'dir-sinistra': ['yield'],
+  'sit-curva': ['wrong'], 'sit-sorpasso': ['passAt', 'passBad'], 'sit-pl': ['rail'],
+  'dir-entri': ['ramps'], 'dir-esca': ['ramps'],
+  'corr-ripeta': ['second'], 'corr-riprovi': ['second'],
+};
 const DRIVE_LAST_KEY = 'patente_drive_last';
 function driveOnIOS() {
   const ua = navigator.userAgent || '';
@@ -13107,6 +13133,8 @@ function renderDriveScreen() {
       if (card.know && card.know.length) h += `<p class="dp-row"><strong>${e(t('dp.know'))}</strong></p>` + list(card.know, 'ul');
       if (card.do && card.do.length) h += `<p class="dp-row"><strong>${e(t('dp.do'))}</strong></p>` + list(card.do, 'ol');
       if (card.fail && card.fail.length) h += `<p class="dp-row dp-fail-h"><strong>${e(t('dp.fail'))}</strong></p>` + `<div class="dp-fail">` + list(card.fail, 'ul') + `</div>`;
+      const ends = (DRIVE_ENDS_CARDS[id] || []).map(k => DRIVE_ENDS[k]);
+      if (ends.length) h += `<p class="dp-row dp-ends-h"><strong>${e(t('dp.ends'))}</strong></p>` + `<div class="dp-ends">` + list(ends, 'ul') + `</div>`;
       h += `</div>`;
     }
     // Reviewer comments (20261104u, maintainer): one ⚑ for each card.

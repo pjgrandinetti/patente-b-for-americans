@@ -7615,6 +7615,23 @@ to areas open to the public, and the two Reference rows whose only source was
       carries one muted line under the heading, `dp.silent`: "No sound?
       The audio needs the ringer on. Check the silent switch." Nothing on
       other devices.
+    - **"Ends the test at once" inside the answer (20261106w,
+      maintainer).** He asked for a marker on cards that could lead to a
+      failed exam. A marker on the front was advised against and not
+      built: 76 of 106 cards list a mistake, nearly any card can fail a
+      test through a repeated mistake, and no source says which mistakes
+      an examiner forgives. What shipped is narrower. `DRIVE_ENDS` holds
+      eleven cases taken from the page's closed list "What ends the test
+      at once" (circular 28819), and `DRIVE_ENDS_CARDS` names them for
+      fifteen cards (seat belt, side road, junction, STOP, yield, yellow
+      light, the turn at a light, the left turn, curve, passing, railroad
+      crossing, entering and leaving the autostrada, and the two "repeat
+      the maneuver" corrections). The answer shows them under a red label
+      after the card's own mistakes, never on the front. A case not on the
+      page's list does not go into `DRIVE_ENDS`. The label over a card's
+      own list changed from "What would fail it" to "Mistakes to avoid" /
+      "Errori da evitare", since one such mistake does not by itself fail
+      the test, and its red rule became gray.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
