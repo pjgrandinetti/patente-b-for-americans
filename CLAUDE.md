@@ -7522,6 +7522,16 @@ to areas open to the public, and the two Reference rows whose only source was
       a second mistake, and after a start the check is the first thing to
       correct. The English page still ends with the lines to say and to
       recognize. 191 pills.
+    - **The mandatory checks are watched, not asked for (20261106n,
+      maintainer: the examiner will not say "Regoli il sedile e gli
+      specchi", he watches that you do it).** Four cards of the first
+      topic became situation cards (`sit: true`), each naming the thing
+      and no longer a command: the seat and mirrors, the head restraint,
+      the seat belt, the doors and trunk. Their ids are unchanged. The
+      child lock question and "Apra il cofano" stay spoken, since nobody
+      does those unprompted. "Allacci la cintura" left the spoken
+      directions, now 52 lines. Before writing a card as a command, ask
+      whether the examiner says it or only watches for it.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

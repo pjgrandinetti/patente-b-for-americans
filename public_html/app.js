@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106m';
+const APP_VERSION     = '20261106n';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -2218,7 +2218,6 @@ An examiner may ask questions like these before you drive. Each question is foll
 
 ### Getting ready
 
-- *Allacci la cintura.* Fasten your seat belt.
 - *Accenda gli anabbaglianti.* Switch on the low beams.
 - *Accenda gli abbaglianti.* Switch on the high beams.
 - *Metta le quattro frecce.* Switch on the hazard lights.
@@ -11832,14 +11831,14 @@ const DP_MOVE_OFF_FAIL = [
 ];
 const DRIVE_CARDS = [
   // ── Part 1: the examiner's requests and questions before driving ──
-  { id: 'p1-cintura', deck: 'p1', q: 'Allacci la cintura.', en: 'Fasten your seat belt.', sec: 'part1',
+  { id: 'p1-cintura', deck: 'p1', sit: true, q: 'La cintura di sicurezza', en: 'The seat belt', sec: 'part1',
     do: [
       ['Fasten the belt before you start the engine.', 'Allaccia la cintura prima di avviare il motore.'],
       ['Set its height, if the car allows it, so that it crosses your shoulder and not your neck.', 'Regolane l\u2019altezza, se l\u2019auto lo consente, in modo che passi sulla spalla e non sul collo.'],
       ['Check that your passengers have fastened theirs.', 'Controlla che i passeggeri abbiano allacciato le loro.'],
     ],
     fail: [['Driving without the seat belt ends the test at once.', 'Guidare senza cintura conclude subito l\u2019esame.']] },
-  { id: 'p1-sedile', deck: 'p1', q: 'Regoli il sedile e gli specchi.', en: 'Adjust the seat and the mirrors.', sec: 'part1',
+  { id: 'p1-sedile', deck: 'p1', sit: true, q: 'Il sedile e gli specchi, prima di partire', en: 'The seat and the mirrors, before you start', sec: 'part1',
     do: [
       ['Set the seat\u2019s distance from the pedals and the wheel.', 'Regola la distanza del sedile dai pedali e dal volante.'],
       ['Set its height and the angle of the backrest, then the head restraint.', 'Regola l\u2019altezza e l\u2019inclinazione dello schienale, poi il poggiatesta.'],
@@ -11849,7 +11848,7 @@ const DRIVE_CARDS = [
       ['Adjusting the mirrors before the seat.', 'Regolare gli specchi prima del sedile.'],
       ['Adjusting a mirror or the seat while the car is moving.', 'Regolare uno specchio o il sedile mentre l\u2019auto è in movimento.'],
     ] },
-  { id: 'p1-porte', deck: 'p1', q: 'Controlli che le porte siano chiuse.', en: 'Check that the doors are closed.', sec: 'part1',
+  { id: 'p1-porte', deck: 'p1', sit: true, q: 'Le porte e il bagagliaio', en: 'The doors and the trunk', sec: 'part1',
     do: [
       ['Look at the dashboard for the open-door warning light.', 'Guarda sul cruscotto la spia delle porte aperte.'],
       ['Check the doors and the trunk, and close any that is open.', 'Controlla le porte e il bagagliaio, e chiudi ciò che è aperto.'],
@@ -11945,7 +11944,7 @@ const DRIVE_CARDS = [
     aEn: 'With the small lever on the rear door. It does not open from inside.',
     know: [['The door still opens from the outside.', 'La porta si apre comunque dall\u2019esterno.']],
     fail: [] },
-  { id: 'p1-poggiatesta', deck: 'p1', q: 'Regoli il poggiatesta.', en: 'Adjust the head restraint.', sec: 'part1',
+  { id: 'p1-poggiatesta', deck: 'p1', sit: true, q: 'Il poggiatesta', en: 'The head restraint', sec: 'part1',
     do: [
       ['Set its height and, if the car allows it, its angle, to suit your height.', 'Regolane l\u2019altezza e, se l\u2019auto lo consente, l\u2019inclinazione, secondo la tua statura.'],
     ],

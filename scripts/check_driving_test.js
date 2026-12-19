@@ -62,7 +62,7 @@ setTimeout(()=>{
       w.speakItalian=t=>said.push(t);
       const accosti=sp.find(b=>b.dataset.speak==='Accosti a destra.'); if(accosti) accosti.click();
       const tail=body.innerHTML.slice(body.innerHTML.indexOf('Directions the examiner gives'));
-      ok(dh===9 && sp.length===53 && !/rb-it/.test(tail) && said[0]==='Accosti a destra.','the examiner\'s directions (20261031e): last, 53 lines each with a 🔊 that reads its Italian, and no pill'); }
+      ok(dh===9 && sp.length===52 && !/rb-it/.test(tail) && said[0]==='Accosti a destra.','the examiner\'s directions (20261031e): last, 53 lines each with a 🔊 that reads its Italian, and no pill'); }
     const first=body.querySelector('.rb-it'); first.click();
     ok(/circolare 28819/.test(first.nextElementSibling.textContent),'the first pill opens its own Italian twin');
     ok(['Reversing (retromarcia)','Turning around (inversione di marcia)','Parking (parcheggio)','Stopping at a given point (frenata di precisione)'].every(h=>[...body.querySelectorAll('h4')].some(e=>e.textContent===h)) && /a pettine/.test(txt) && /a spina di pesce/.test(txt),'each maneuver carries the Italian name the examiner uses (20261030n)');
