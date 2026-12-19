@@ -7428,6 +7428,14 @@ to areas open to the public, and the two Reference rows whose only source was
       practice with no source: the curve, engine braking uphill, low beams
       before a tunnel, watching for a bus pulling out. All drafts until the
       instructor's written instructions arrive.
+  - **Card flags of 2026-12-19 (20261105v).** `p1-neo-princ` asked "E
+    sulle strade extraurbane principali?", which leaned on the card before
+    it; a card is read alone, so it now asks the whole question, and the
+    page's spoken line follows. `sit-stop` and the STOP bullet of the notes
+    say that the traffic on the other road does not stop, so the driver
+    waits until the road is clear in both directions; the card's English
+    adds "Italy has no all-way stop", which topic 25's note for US drivers
+    already states. Write every card's question so it stands alone.
   - **Reviewers can comment on a card (20261104u, maintainer).** In
     reviewer mode each card carries one ⚑ at its foot (`.dp-flagrow`),
     numbered `card: <id>`, with the passage categories. The record

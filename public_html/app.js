@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105u';
+const APP_VERSION     = '20261105v';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1996,7 +1996,7 @@ The Ministry's examination sheet lists moving off first among the items of drivi
 ### Junctions
 
 - At a junction with no signs, slow down, look both ways and yield to vehicles from the right.
-- At a STOP sign, stop completely at the line even when no one is coming, and yield to both sides.
+- At a STOP sign, stop completely at the line even when no one is coming, and yield to both sides. The traffic on the other road does not stop, so wait until the road is clear in both directions.
 - At a yield sign, slow down and yield to both sides. Stop only when yielding requires it.
 - When the light turns yellow, stop before the line if you can do so without danger.
 
@@ -2157,7 +2157,7 @@ An examiner may ask questions like these before you drive. Each question is foll
 
 - *Qual è il limite di velocità in autostrada per un neopatentato?* What is the speed limit on the autostrada for a new driver?
 - *Cento chilometri all'ora.* 100 km/h.
-- *E sulle strade extraurbane principali?* And on main extra-urban roads?
+- *Qual è il limite di velocità sulle strade extraurbane principali per un neopatentato?* What is the speed limit on main extra-urban roads for a new driver?
 - *Novanta chilometri all'ora.* 90 km/h.
 - *Per quanto tempo valgono i limiti per i neopatentati?* How long do the new-driver limits apply?
 - *Per i primi tre anni dalla patente.* For the first three years after the license.
@@ -2418,7 +2418,7 @@ La scheda d'esame del Ministero mette la partenza da fermo al primo posto tra le
 ### Incroci
 
 - A un incrocio senza segnali, rallenta, guarda da entrambi i lati e dai la precedenza ai veicoli da destra.
-- Allo STOP, fermati completamente alla linea anche se non arriva nessuno, e dai la precedenza da entrambi i lati.
+- Allo STOP, fermati completamente alla linea anche se non arriva nessuno, e dai la precedenza da entrambi i lati. Chi arriva dall'altra strada non si ferma, quindi aspetta finché la strada è libera in entrambe le direzioni.
 - Al segnale di dare precedenza, rallenta e dai la precedenza da entrambi i lati. Fermati solo quando la precedenza lo richiede.
 - Quando il semaforo diventa giallo, fermati prima della linea se puoi farlo senza creare pericolo.
 
@@ -12034,6 +12034,10 @@ const DRIVE_CARDS = [
       ['Yield to vehicles from both the right and the left.', 'Dai la precedenza ai veicoli sia da destra sia da sinistra.'],
       ['Move off with the mirror check and the turn of the head.', 'Riparti con il controllo degli specchi e girando la testa.'],
     ],
+    know: [
+      ['Italy has no all-way stop. The traffic on the other road does not stop.', 'Chi arriva dall\u2019altra strada non ha lo STOP e non si ferma.'],
+      ['Wait until the road is clear in both directions, however long that takes.', 'Aspetta finché la strada è libera in entrambe le direzioni, per tutto il tempo che serve.'],
+    ],
     fail: [
       ['Slowing down without coming to a complete stop.', 'Rallentare senza fermarti del tutto.'],
       ['Stopping past the line.', 'Fermarti oltre la linea.'],
@@ -12224,7 +12228,7 @@ const DRIVE_CARDS = [
     a: 'Cento chilometri all\u2019ora.', aEn: '100 km/h.',
     know: [['For other drivers it is 130 km/h.', 'Per gli altri conducenti è 130 km/h.']],
     fail: [['Answering 110 or 130.', 'Rispondere 110 o 130.']] },
-  { id: 'p1-neo-princ', deck: 'p1', q: 'E sulle strade extraurbane principali?', en: 'And on main extra-urban roads?', sec: 'part3',
+  { id: 'p1-neo-princ', deck: 'p1', q: 'Qual è il limite di velocità sulle strade extraurbane principali per un neopatentato?', en: 'What is the speed limit on main extra-urban roads for a new driver?', sec: 'part3',
     a: 'Novanta chilometri all\u2019ora.', aEn: '90 km/h.',
     know: [['For other drivers it is 110 km/h.', 'Per gli altri conducenti è 110 km/h.']],
     fail: [['Answering 100 or 110.', 'Rispondere 100 o 110.']] },
