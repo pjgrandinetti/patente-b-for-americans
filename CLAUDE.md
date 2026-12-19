@@ -7691,6 +7691,25 @@ to areas open to the public, and the two Reference rows whose only source was
       itself", never "cannot": the circular leaves the final judgment to
       the examiner, and it is the 2019 text, not re-checked for
       amendments. No account of any candidate is on the page.
+    - **Questions an examiner may ask: a last group that does not count
+      (20261107d, maintainer: such questions should not rank with what can
+      fail the test, and a learner who has mastered what decides the test
+      must not see topics left).** A fifth part, `q`, `extra: true`,
+      "Questions an examiner may ask", holds Warning lights, Breakdowns
+      and documents and New-driver rules, moved out of Part 1 to the end
+      of `DRIVE_TOPICS`. The line is the Ministry's sheet: Part 1 now
+      holds only the five checks made in every test and the six groups
+      picked at random. The part's `note` shows under its heading on the
+      dashboard and on each of its topic pages. **Extra topics are outside
+      everything that counts** (`driveExtra`, `driveCoreCards`): the nav's
+      Begin and Resume and its hiding, `nextDriveTopic` from a core topic,
+      `resumeDrivePractice` (never an extra topic, even when one was
+      opened last) and Finish read the core cards only. From an extra
+      topic Next runs to the next extra topic and the last reads Finish;
+      `prevDriveTopic` does not cross between the two kinds. The tiles
+      still open, count and fill as any topic's. The brake warning light
+      stays in Brakes, since the circular names it. A new topic of
+      questions outside the sheet goes into part `q`.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

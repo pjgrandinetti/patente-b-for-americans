@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107c';
+const APP_VERSION     = '20261107d';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -7686,11 +7686,12 @@ function updateResumeButton() {
   // hidden once every card is mastered or the road test is passed.
   if (theoryPassed()) {
     const st = driveCardState();
-    const left = DRIVE_CARDS.filter(c => !driveCardMastered(c.id, st)).length;
+    const core = driveCoreCards();
+    const left = core.filter(id => !driveCardMastered(id, st)).length;
     const show = left > 0 && !drivePassed();
     btn.classList.toggle('hidden', !show);
     if (!show) return;
-    const resume = !!_dp || left < DRIVE_CARDS.length;
+    const resume = !!_dp || left < core.length;
     const lab = document.getElementById('nav-resume-label');
     if (lab) lab.textContent = t(resume ? 'nav.resume' : 'nav.begin');
     btn.title = t(resume ? 'nav.resumeDriveTip' : 'nav.beginDriveTip');
@@ -12857,7 +12858,17 @@ const DRIVE_PARTS = [
   { id: '2', en: 'Part 2: the maneuvers', it: 'Seconda fase: le manovre' },
   { id: '3', en: 'Part 3: driving in traffic', it: 'Terza fase: la guida nel traffico' },
   { id: 'x', en: 'Understanding the examiner', it: 'Capire l\u2019esaminatore' },
+  // Questions an examiner may ask that the Ministry's sheet does not list
+  // (20261107d, maintainer). `extra`: these topics stand apart from what
+  // decides the test. They do not count toward Begin, Resume, Next or
+  // Finish, so a learner who has mastered everything else is done.
+  { id: 'q', extra: true, en: 'Questions an examiner may ask', it: 'Domande che un esaminatore può fare',
+    note: ['The Ministry\u2019s instructions do not list these among the checks of the road test, and an examiner may ask them all the same. A wrong answer is not by itself a reason to fail, and it is fine to say that you do not remember. These topics do not count toward your progress.',
+           'Le istruzioni del Ministero non le elencano tra i controlli dell\u2019esame di guida, e un esaminatore può farle lo stesso. Una risposta sbagliata non è da sola un motivo per non superare l\u2019esame, e puoi dire che non ricordi. Questi argomenti non contano per i tuoi progressi.'] },
 ];
+function driveExtra(tp) { const p = tp && DRIVE_PARTS.find(x => x.id === tp.part); return !!(p && p.extra); }
+// The cards that decide the test: every topic outside the extra part.
+function driveCoreCards() { return DRIVE_TOPICS.filter(tp => !driveExtra(tp)).flatMap(tp => tp.cards); }
 const DRIVE_TAGS = {
   every:  ['Checked in every test', 'Controllato a ogni esame'],
   random: ['One of six groups picked at random', 'Uno dei sei gruppi scelti a caso'],
@@ -12871,9 +12882,6 @@ const DRIVE_TOPICS = [
   { id: 't-fluids', part: '1', tag: 'random', sec: 'fluids', en: 'Fluid levels', it: 'Livelli', cards: ['p1-olio', 'p1-olio-rabbocco', 'p1-raffr', 'p1-liq-freni', 'p1-lavavetri'] },
   { id: 't-lights', part: '1', tag: 'random', sec: 'lights', en: 'Lights', it: 'Luci', cards: ['p1-anabb', 'p1-abb', 'p1-spia-abb', 'p1-freccia', 'p1-quattro', 'p1-fendi', 'p1-retronebbia', 'p1-fari-stato', 'p1-fari-assetto'] },
   { id: 't-horn', part: '1', tag: 'random', sec: 'horn', en: 'Horn and wipers', it: 'Clacson e tergicristallo', cards: ['p1-clacson', 'p1-tergi'] },
-  { id: 't-warn', part: '1', tag: 'aloud', sec: 'warn', en: 'Warning lights', it: 'Spie', cards: ['p1-spia-olio', 'p1-spia-temp', 'p1-spia-batt', 'p1-spia-cinture'] },
-  { id: 't-break', part: '1', tag: 'aloud', sec: 'brk', en: 'Breakdowns and documents', it: 'Guasti e documenti', cards: ['p1-guasto', 'p1-chi-chiama', 'p1-giubbotto', 'p1-documenti'] },
-  { id: 't-neo', part: '1', tag: 'aloud', sec: 'neo', en: 'New-driver rules', it: 'Regole per i neopatentati', cards: ['p1-neo-aut', 'p1-neo-princ', 'p1-neo-tempo', 'p1-neo-alcol', 'p1-non-ricordo'] },
   { id: 't-rev', part: '2', sec: 'rev', en: 'Reversing', it: 'Retromarcia', cards: ['p2-retro-linea', 'p2-retro-curva', 'p2-retro-sinistra'] },
   { id: 't-turn', part: '2', sec: 'turn', en: 'Turning around', it: 'Inversione di marcia', cards: ['p2-inversione'] },
   { id: 't-park', part: '2', sec: 'park', en: 'Parking', it: 'Parcheggio', cards: ['p2-park-linea', 'p2-park-pettine', 'p2-park-spina', 'p2-park-retro', 'p2-park-pendenza', 'p2-esca'] },
@@ -12890,6 +12898,10 @@ const DRIVE_TOPICS = [
   { id: 't-out', part: '3', sec: 'out', en: 'Stopping and getting out', it: 'Fermarsi e scendere', cards: ['dir-accosti', 'dir-fermi-qui', 'dir-spenga'] },
   { id: 't-corr-stop', part: 'x', sec: 'stopped', enOnly: 'If you do not understand, or the examiner stops you', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
   { id: 't-corr-what', part: 'x', sec: 'judges', en: 'What the examiner corrects', it: 'Che cosa corregge l\u2019esaminatore', cards: ['corr-sinistra', 'corr-testa', 'corr-freccia', 'corr-piano', 'corr-precedenza'] },
+  // Questions outside the Ministry's sheet (20261107d): last, and not counted.
+  { id: 't-warn', part: 'q', tag: 'aloud', sec: 'warn', en: 'Warning lights', it: 'Spie', cards: ['p1-spia-olio', 'p1-spia-temp', 'p1-spia-batt', 'p1-spia-cinture'] },
+  { id: 't-break', part: 'q', tag: 'aloud', sec: 'brk', en: 'Breakdowns and documents', it: 'Guasti e documenti', cards: ['p1-guasto', 'p1-chi-chiama', 'p1-giubbotto', 'p1-documenti'] },
+  { id: 't-neo', part: 'q', tag: 'aloud', sec: 'neo', en: 'New-driver rules', it: 'Regole per i neopatentati', cards: ['p1-neo-aut', 'p1-neo-princ', 'p1-neo-tempo', 'p1-neo-alcol', 'p1-non-ricordo'] },
 ];
 function driveTopic(id) { return DRIVE_TOPICS.find(x => x.id === id); }
 function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id => !driveCardMastered(id, st)); }
@@ -12937,12 +12949,24 @@ function openDriveGroup(tp) {
 // it again; null when no topic has one.
 function nextDriveTopic(from) {
   const st = driveCardState();
-  const at = DRIVE_TOPICS.findIndex(x => x.id === from);
-  for (let i = 1; i <= DRIVE_TOPICS.length; i++) {
-    const tp = DRIVE_TOPICS[(at + i) % DRIVE_TOPICS.length];
+  // From an extra topic, Next is simply the extra topic after it, and none
+  // after the last. Everywhere else the cycle runs over the core topics.
+  const cur = driveTopic(from);
+  if (driveExtra(cur)) return DRIVE_TOPICS.slice(DRIVE_TOPICS.indexOf(cur) + 1).find(driveExtra) || null;
+  const core = DRIVE_TOPICS.filter(tp => !driveExtra(tp));
+  const at = core.findIndex(x => x.id === from);
+  for (let i = 1; i <= core.length; i++) {
+    const tp = core[(at + i) % core.length];
     if (driveTopicLeft(tp, st).length) return tp;
   }
   return null;
+}
+// The topic just before, within the same kind: an extra topic does not lead
+// back into the core ones.
+function prevDriveTopic(from) {
+  const at = DRIVE_TOPICS.findIndex(x => x.id === from);
+  const pv = at > 0 ? DRIVE_TOPICS[at - 1] : null;
+  return pv && driveExtra(pv) === driveExtra(DRIVE_TOPICS[at]) ? pv : null;
 }
 function startDriveDrill(topicId) {
   const tp = driveTopic(topicId);
@@ -12989,8 +13013,8 @@ function ensureDriveScreen() {
     else if (act === 'mastered') { setDriveCardMastered(id, true); delete _dp.shown[id]; }
     else if (act === 'undo') setDriveCardMastered(id, false);
     else if (act === 'prev') {
-      const at = DRIVE_TOPICS.findIndex(x => x.id === _dp.topic);
-      if (at > 0) { openDriveGroup(DRIVE_TOPICS[at - 1]); window.scrollTo(0, 0); }
+      const pv = prevDriveTopic(_dp.topic);
+      if (pv) { openDriveGroup(pv); window.scrollTo(0, 0); }
     }
     else if (act === 'next') {
       const tp = nextDriveTopic(_dp.topic);
@@ -13130,7 +13154,8 @@ function renderDriveScreen() {
   let h = `<div class="topic-badge">${e(part[L])}</div>` +
     `<div class="dp-group-row"><h3 class="dp-group">${e(tp[L])}</h3>` +
     `<button type="button" class="topic-review-btn dp-notes" data-dp="notes" data-topic="${e(tp.id)}">${e(t('review.notes'))}</button></div>` +
-    (tp.tag ? `<p class="dp-tag">${e(DRIVE_TAGS[tp.tag][it ? 1 : 0])}</p>` : '');
+    (tp.tag ? `<p class="dp-tag">${e(DRIVE_TAGS[tp.tag][it ? 1 : 0])}</p>` : '') +
+    (part.note ? `<p class="dp-tag dp-extra-note">${e(part.note[it ? 1 : 0])}</p>` : '');
   {
     const open = _dp.rows.filter(r => !driveCardMastered(r, st));
     if (open.length) h += `<p class="dp-allrow"><button type="button" class="link-btn" data-dp="all">${e(t(open.every(r => _dp.shown[r]) ? 'dp.hideAll' : 'dp.showAll'))}</button></p>`;
@@ -13185,13 +13210,13 @@ function renderDriveScreen() {
   box.className = 'card dp-card';
   box.innerHTML = h;
   // Finish when no card of any topic is left to master.
-  const more = DRIVE_CARDS.some(c => !driveCardMastered(c.id, st));
+  const more = driveExtra(tp) ? !!nextDriveTopic(tp.id) : driveCoreCards().some(id => !driveCardMastered(id, st));
   scr.querySelector('#drive-actions').innerHTML =
     // Previous is the topic just before this one in the list, mastered or
     // not (20261106y, maintainer: there was only Next). Next skips topics
     // with nothing left; Previous does not, so a card just checked can be
     // reached again.
-    (DRIVE_TOPICS.indexOf(tp) > 0 ? `<button type="button" class="btn-ghost" data-dp="prev">${e(t('dp.prev'))}</button>` : '') +
+    (prevDriveTopic(tp.id) ? `<button type="button" class="btn-ghost" data-dp="prev">${e(t('dp.prev'))}</button>` : '') +
     `<button type="button" class="btn-primary dp-right" data-dp="next">${e(t(more ? 'dp.next' : 'dp.finish'))}</button>`;
   try { syncNavProgress(); } catch { }
 }
@@ -13232,7 +13257,7 @@ function drivePracticeHtml() {
   for (const a of driveAboutPages()) if (!a.last) h += aboutTile(a);
   h += `</div><h2 class="section-title dp-head">${e(t('dp.title'))}</h2><p class="dp-intro">${e(t('dp.intro'))}</p>`;
   for (const p of DRIVE_PARTS) {
-    h += `<h4 class="dp-part">${e(p[L])}</h4><div class="topic-grid dp-grid">`;
+    h += `<h4 class="dp-part">${e(p[L])}</h4>` + (p.note ? `<p class="dp-note dp-extra-note">${e(p.note[it ? 1 : 0])}</p>` : '') + `<div class="topic-grid dp-grid">`;
     for (const tp of DRIVE_TOPICS.filter(x => x.part === p.id)) {
       const n = tp.cards.length, done = n - driveTopicLeft(tp, st).length;
       const live = _dp && _dp.topic === tp.id;
@@ -13265,7 +13290,8 @@ function resumeDrivePractice() {
   // Where the learner left off: the topic last opened while it still has a
   // card to master, else the next one after it, coming round to the first.
   const last = driveTopic(localStorage.getItem(DRIVE_LAST_KEY));
-  const tp = last && driveTopicLeft(last, driveCardState()).length ? last : nextDriveTopic(last ? last.id : null);
+  const core = last && !driveExtra(last) ? last : null;   // an extra topic is never where Resume goes
+  const tp = core && driveTopicLeft(core, driveCardState()).length ? core : nextDriveTopic(core ? core.id : null);
   if (tp) openDriveDeck(tp.id);
 }
 function paintDrivePractice(box) {

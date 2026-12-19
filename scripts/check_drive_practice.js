@@ -172,6 +172,27 @@ setTimeout(()=>{
     pb.click();
     ok(grp()===T[1].id,'Previous opens the topic just before, even when every card in it is mastered');
     w.setDriveCardMastered(was,false); scr().querySelector('#drive-exit').click(); }
+  // The questions outside the Ministry's sheet: a last group that does not count.
+  { const T=w.eval('DRIVE_TOPICS'), X=T.filter(tp=>w.driveExtra(tp)), C=T.filter(tp=>!w.driveExtra(tp)), grp=()=>scr().querySelector('#drive-card').dataset.group;
+    const nb=$('nav-resume'), heads=[...w.document.querySelectorAll('.drive-practice h4.dp-part')].map(h=>h.textContent);
+    ok(X.map(x=>x.id).join()==='t-warn,t-break,t-neo' && T.slice(-3).every(tp=>w.driveExtra(tp)) && heads.indexOf(IT?'Domande che un esaminatore può fare':'Questions an examiner may ask')===4 && /(do not count toward your progress|non contano per i tuoi progressi)/.test(w.document.querySelector('.drive-practice .dp-extra-note').textContent),'the three question topics form a last group, with a line saying they are not counted');
+    const was=cards.filter(c=>w.driveCardMastered(c.id)).map(c=>c.id);
+    w.setDriveCardMastered(cards.map(c=>c.id),false); w.setDriveCardMastered(C.flatMap(tp=>tp.cards),true);
+    w.eval('_dp=null; _dpVer++'); w.renderDashboard(); w.updateResumeButton();
+    ok(nb.classList.contains('hidden') && X.every(tp=>tp.cards.some(c=>!w.driveCardMastered(c))),'with every counted card mastered the nav button is gone, although the question cards are not mastered');
+    tile(C[C.length-1].id).querySelector('[data-dp=begin]').click();
+    ok(/^(Finish|Fine)$/.test(scr().querySelector('[data-dp=next]').textContent),'and the last counted topic reads Finish');
+    scr().querySelector('#drive-exit').click();
+    w.setDriveCardMastered(C[0].cards,false); w.localStorage.setItem('patente_drive_last',X[0].id); w.eval('_dp=null; _dpVer++'); w.resumeDrivePractice();
+    ok(grp()===C[0].id,'Resume never opens a question topic, even when one was opened last');
+    scr().querySelector('#drive-exit').click(); tile(C[C.length-1].id).querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=next]').click();
+    ok(grp()===C[0].id,'Next from the last counted topic comes round to the first, not into the questions');
+    scr().querySelector('#drive-exit').click(); tile(X[0].id).querySelector('[data-dp=begin]').click();
+    ok(!scr().querySelector('[data-dp=prev]') && /^(Next|Avanti)$/.test(scr().querySelector('[data-dp=next]').textContent) && !!scr().querySelector('.dp-extra-note'),'a question topic opens from its tile, with the note, Next and no Previous into the counted topics');
+    scr().querySelector('[data-dp=next]').click(); scr().querySelector('[data-dp=next]').click();
+    ok(grp()===X[2].id && /^(Finish|Fine)$/.test(scr().querySelector('[data-dp=next]').textContent) && !!scr().querySelector('[data-dp=prev]'),'Next runs through the question topics, and the last reads Finish');
+    scr().querySelector('#drive-exit').click();
+    w.setDriveCardMastered(cards.map(c=>c.id),false); w.setDriveCardMastered(was,true); w.localStorage.removeItem('patente_drive_last'); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   // Show all text and answers.
   { tile(t0.id).querySelector('[data-dp=begin]').click();
     const allBtn=()=>scr().querySelector('[data-dp=all]');
