@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106h';
+const APP_VERSION     = '20261106i';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1789,7 +1789,7 @@ the B road test ([circular 28819 of 19 September 2019](https://mit.gov.it/normat
 
 ## How the test works
 
-**Three parts.** The test has three parts. Part 1 comes first, before the car moves: you prepare the car and answer the examiner's questions. Part 2 is at least two maneuvers, one of them in reverse. Part 3 is driving in traffic. The Ministry lists the maneuvers before the driving, but the two may run together in one drive, so be ready for a maneuver at any point. A failure in any part ends the test, and that can happen in the first minutes.
+**Three parts.** The test has three parts. Part 1 comes first, before the car moves: you prepare the car and answer the examiner's questions. Part 2 is the maneuvers. The Ministry's instructions call for at least two, one of them in reverse. Part 3 is driving in traffic. The Ministry lists the maneuvers before the driving, but the two may run together in one drive, so be ready for a maneuver at any point. A failure in any part ends the test, and that can happen in the first minutes.
 
 **Who is in the car.** You drive. Your instructor sits beside you with the dual controls. The examiner sits behind and gives every direction in Italian. If you do not understand a direction, ask the examiner to repeat it before you act.
 
@@ -2220,7 +2220,7 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 ## Come si svolge l'esame
 
-**Tre fasi.** L'esame ha tre fasi. La prima viene per prima, ad auto ferma: prepari l'auto e rispondi alle domande dell'esaminatore. La seconda sono almeno due manovre, una delle quali in retromarcia. La terza è la guida nel traffico. Il Ministero elenca le manovre prima della guida, ma le due possono svolgersi insieme durante lo stesso percorso, quindi aspettati una manovra in qualsiasi momento. Non superare una fase conclude l'esame, e può succedere nei primi minuti.
+**Tre fasi.** L'esame ha tre fasi. La prima viene per prima, ad auto ferma: prepari l'auto e rispondi alle domande dell'esaminatore. La seconda sono le manovre. Le istruzioni del Ministero ne prevedono almeno due, una delle quali in retromarcia. La terza è la guida nel traffico. Il Ministero elenca le manovre prima della guida, ma le due possono svolgersi insieme durante lo stesso percorso, quindi aspettati una manovra in qualsiasi momento. Non superare una fase conclude l'esame, e può succedere nei primi minuti.
 
 **Chi c'è in auto.** Guidi tu. L'istruttore siede al tuo fianco con i doppi comandi. L'esaminatore siede dietro e dà tutte le indicazioni. Se non capisci un'indicazione, chiedi all'esaminatore di ripeterla prima di agire.
 

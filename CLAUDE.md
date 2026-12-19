@@ -7482,7 +7482,11 @@ to areas open to the public, and the two Reference rows whose only source was
       say Part 1 comes first, before the car moves, that the Ministry lists
       the maneuvers before the driving but the two may run together in one
       drive, and that a failure in any part ends the test. "May", since it
-      is one account against the circular's wording. This supersedes "the
+      is one account against the circular's wording. Since 20261106i the
+      paragraph attributes "at least two, one of them in reverse" to the
+      Ministry's instructions (circular 28819, II fase: "almeno due manovre
+      ... di cui almeno una a marcia indietro"), and does not state it as
+      what happens in every test. This supersedes "the
       page does not say" in the public-streets bullet above.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
