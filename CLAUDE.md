@@ -7810,6 +7810,15 @@ to areas open to the public, and the two Reference rows whose only source was
       headless Chromium as `build_sheet_en.py` is. The output goes to
       `private/` by default and is not part of the repository or the app.
       Corrections that come back go into `DRIVE_CARDS`.
+    - **The turning-around card carries the circular's fine points
+      (20261107p, maintainer).** `p2-inversione` went from seven steps to
+      eleven: stop about a meter from the wall or the parked cars where
+      there is no sidewalk, steer right just before stopping, the left
+      hand on top of the wheel with the right arm on the passenger
+      seat's back in reverse, steer left before the end of the reverse.
+      All from circular 28819 para. b, as the notes already stated. They
+      were found missing from the card when the printed guide dropped the
+      notes' steps beside the figures.
     - **A printed guide to the road test, typeset from the app (2026-12-19,
       maintainer: a short textbook to hand to an instructor, who checks
       what is missing or wrong and could pass it to another student).**

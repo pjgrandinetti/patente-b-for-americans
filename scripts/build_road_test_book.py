@@ -144,10 +144,6 @@ def inline(t):
 # A sentence the guide adds to a figure's caption, taken from the bullet the
 # figure stood beside before the notes were trimmed: (Italian, English).
 CAPTION_ADD = {
-    'turnaround-1': ('Se il marciapiede manca, fermati a circa un metro dal muro o dalle auto parcheggiate. Poco prima di quel punto, sterza rapidamente a destra.',
-                     'If there is no sidewalk, stop about a meter from the wall or the parked cars. Just before you reach that point, steer quickly to the right.'),
-    'turnaround-2': ('Tieni, se possibile, il braccio destro sullo schienale del sedile del passeggero. Prima della fine sterza rapidamente a sinistra.',
-                     'If possible, keep your right arm on the back of the passenger seat. Steer quickly to the left before the end.'),
     'roundabout-uturn': ('La circolare non descrive questo caso, che segue dalla sua regola per l’uscita a sinistra.',
                          'The circular does not describe this case, which follows from its rule for a left exit.'),
 }

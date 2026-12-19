@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107o';
+const APP_VERSION     = '20261107p';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -12449,9 +12449,13 @@ const DRIVE_CARDS = [
     do: [
       ['Start at the right edge, in first gear. Look ahead, behind and to both sides, and turn your head to the left.', 'Parti dal margine destro, in prima. Guarda avanti, dietro e ai lati, e gira la testa a sinistra.'],
       ['When nothing is coming, signal left and check the left mirror again.', 'Quando non arriva nessuno, metti la freccia a sinistra e ricontrolla lo specchio sinistro.'],
-      ['Move forward at walking pace, steering quickly to the left, and stop before the left edge.', 'Avanza a passo d\u2019uomo, sterzando rapidamente a sinistra, e fermati prima del margine sinistro.'],
-      ['Signal right and select reverse. Look back through the rear window, then glance ahead, right and left.', 'Metti la freccia a destra e inserisci la retromarcia. Guarda indietro dal lunotto, poi dai un\u2019occhiata avanti, a destra e a sinistra.'],
-      ['Reverse far enough to leave room for the last move.', 'Fai retromarcia quanto basta per lasciare spazio all\u2019ultima manovra.'],
+      ['Move forward at walking pace, steering quickly to the left.', 'Avanza a passo d\u2019uomo, sterzando rapidamente a sinistra.'],
+      ['Stop before the left edge. If there is no sidewalk, stop about a meter from the wall or the parked cars.', 'Fermati prima del margine sinistro. Se il marciapiede manca, fermati a circa un metro dal muro o dalle auto parcheggiate.'],
+      ['Just before you reach that point, steer quickly to the right.', 'Poco prima di quel punto, sterza rapidamente a destra.'],
+      ['Signal right and select reverse.', 'Metti la freccia a destra e inserisci la retromarcia.'],
+      ['Keep your left hand on top of the wheel and, if possible, your right arm on the back of the passenger seat.', 'Tieni la mano sinistra sulla parte alta del volante e, se possibile, il braccio destro sullo schienale del sedile del passeggero.'],
+      ['Look back through the rear window, then glance ahead, right and left.', 'Guarda indietro dal lunotto, poi dai un\u2019occhiata avanti, a destra e a sinistra.'],
+      ['Reverse far enough to leave room for the last move. Steer quickly to the left before the end.', 'Fai retromarcia quanto basta per lasciare spazio all\u2019ultima manovra. Prima della fine sterza rapidamente a sinistra.'],
       ['Select first gear and signal left. Look right and left, and yield to any vehicle that is coming.', 'Inserisci la prima e metti la freccia a sinistra. Guarda a destra e a sinistra, e dai la precedenza a chi arriva.'],
       ['Move promptly into the right lane.', 'Portati prontamente nella corsia di destra.'],
     ],
