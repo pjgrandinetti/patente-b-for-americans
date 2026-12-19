@@ -7847,7 +7847,20 @@ to areas open to the public, and the two Reference rows whose only source was
       never thinned, their order being the point. 24 pages. Measured
       before: 12,800 words, 56% in the cards, about 130 of 433 card lines
       restating a notes bullet. Cutting the notes to what the cards do not
-      say (about 18 pages) was offered and not decided.
+      say was then done (maintainer: one topic first, then the rest):
+      `KEEP_NOTES` names, per topic id, the bullets of its notes that are
+      KEPT, by position, the two languages carrying the same bullets in
+      the same order. A bullet goes only when every fact in it is in a
+      card of the same topic, judged by reading, not by a rule. Kept in
+      full: Turning around (its eleven steps say more than its card), the
+      roundabout lane cases with their figures, What the examiner judges,
+      and every section without cards. A row of dashboard symbols goes
+      with its bullet, the cards showing the same symbols. 20 pages,
+      10,200 words. **A new bullet in a topic's notes shifts the
+      positions**, so re-read that topic's entry in `KEEP_NOTES` after
+      editing its notes. `EN_LINES` gives the English edition a
+      translation of the Italian where the app's English line glosses an
+      Italian word and the Italian line says something else.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

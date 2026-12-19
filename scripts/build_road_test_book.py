@@ -49,12 +49,56 @@ W = {
 # with one of these.
 SKIP_CARDS = {'corr-non-capisco', 'corr-parole'}
 SKIP_LINES = ('Concepts,', 'The two words differ', '*Abbagliante* means', 'If you are not sure which you heard',
-              'The names are', 'Neopatentato is the word', 'Italy has no all-way stop')
+              'The names are')
+# English card lines that gloss an Italian word, where the Italian line says
+# something else: the English edition prints a translation of the Italian.
+EN_LINES = {
+    'Italy has no all-way stop. The traffic on the other road does not stop.': 'The traffic on the other road has no STOP sign and does not stop.',
+    'Neopatentato is the word for a new driver.': 'The three years count from the day the license is obtained.',
+    'The dipstick is the astina.': 'The dipstick has two marks, minimum and maximum.',
+    'The catadiottri are the reflectors.': "The reflectors return the light of other vehicles' headlights.",
+    'Signaling to the right. Sinistra is left, and destra is right.': 'Signaling to the right.',
+}
 # The same in the English notes, which say more than the Italian ones do.
 EN_ONLY = [(' and gives every direction in Italian', ' and gives every direction'),
            (' The examiner may also ask questions aloud, in Italian.', ' The examiner may also ask questions aloud.'),
            (' (PDF, in Italian)', ' (PDF)'),
            (', the Italian auto club,', '')]
+
+# On paper a topic's notes and its cards sit one under the other, so a
+# bullet of the notes that the cards state in full is printed once, in the
+# cards. Per topic id, the bullets of its notes that are KEPT, by position
+# (the two languages carry the same bullets in the same order). A topic not
+# listed keeps all its notes. Chosen by reading each topic, not by a rule:
+# a bullet goes only when every fact in it is in a card of the same topic.
+KEEP_NOTES = {
+    't-seat': [],            # every check is a card
+    't-tires': [2],          # where the line sits on the registration document
+    't-steer': [],
+    't-brakes': [],
+    't-fluids': [0],
+    't-lights': [],
+    't-horn': [1],           # the wipers are not on the Ministry's sheet
+    't-rev': [3, 4],         # why one hand is allowed; glances at the mirrors
+    't-park': [2, 3],        # no method is set; the distance from the curb
+    't-stop': [2],           # the hill start is not on the Ministry's sheet
+    't-off': [],
+    't-straight': [],
+    't-curve': [],
+    't-junction': [],
+    't-turns': [],
+    't-aut': [0],            # only where an autostrada is near the exam site
+    't-pass': [],
+    't-round': [0, 1, 4, 5, 6, 7, 8, 9],   # the lane cases go with the figures
+    't-special': [1],        # the Code's article on pedestrians
+    't-out': [],
+    't-corr-stop': [0, 3, 4],
+    't-warn': [4],           # the brake light has its card under Brakes
+    't-break': [2],          # no single national number
+    't-neo': [3],            # what the road test is judged on
+    # t-turn keeps all eleven steps, which carry more than its card;
+    # t-corr-what's notes are the areas judged, which no card repeats.
+}
 
 NODE = r"""
 const fs = require('fs');
@@ -204,6 +248,28 @@ def render(md, figs):
     return ''.join(out)
 
 
+def keep_bullets(text, keep):
+    """The notes without the bullets the cards repeat; other lines stay. A row
+    of dashboard symbols goes with the bullet after it, since the cards show
+    the same symbols."""
+    out, n, on, sym = [], -1, True, None
+    for line in text.split('\n'):
+        if line.startswith('![!small'):
+            sym = line
+            continue
+        if re.match(r'^(-|\d+\.) ', line):
+            n += 1
+            on = n in keep
+            if on and sym:
+                out.append(sym); out.append('')
+            sym = None
+        elif not line.startswith('  '):
+            on = True
+        if on:
+            out.append(line)
+    return '\n'.join(out)
+
+
 def sections(md):
     """[(level, heading, body)], level 0 being the text before any heading."""
     out, level, head, body = [], 0, '', []
@@ -223,7 +289,7 @@ def w(k):
 
 
 def card_tex(c, data, figs, seen):
-    pair = lambda r: inline(r[0].replace(', the Italian auto club,', '') if EN else r[1])
+    pair = lambda r: inline(EN_LINES.get(r[0], r[0]).replace(', the Italian auto club,', '') if EN else r[1])
     # Lines about the app's own screen, or written for a learner of Italian, are left out.
     # A line of what to know, of the mistakes or of what ends the test is
     # printed once in a topic: on paper the cards sit one under another, and
@@ -258,7 +324,7 @@ def card_tex(c, data, figs, seen):
         h += f'\\cardhead{{{w("fail")}}}\n' + lst(fail, 'itemize')
     ends = rows([data['ends'][k] for k in data['endsCards'].get(c['id'], [])])
     if ends:
-        h += f'\\cardhead{{\\color{{endred}}{w("ends")}}}\n' + lst(ends, 'itemize')
+        h += f'\\cardhead{{\\textcolor{{endred}}{{{w("ends")}}}}}\n' + lst(ends, 'itemize')
     return '\\begin{card}\n' + h + '\\end{card}\n'
 
 
@@ -284,7 +350,7 @@ PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
 \definecolor{rule}{HTML}{BBBBBB}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.45em}
-\setlist{leftmargin=1.4em,itemsep=0.12em,topsep=0.2em,parsep=0pt,partopsep=0pt}
+\setlist{leftmargin=1.4em,itemsep=0.12em,topsep=0.2em,parsep=0pt,partopsep=0pt,beginpenalty=10000}
 \titleformat{\section}{\sffamily\Large\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\sffamily\large\bfseries}{\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{1.8em}{0.5em}
@@ -293,7 +359,7 @@ PREAMBLE = r"""\documentclass[10pt,a4paper]{article}
 \setlength{\columnseprule}{0.3pt}
 \renewcommand{\columnseprulecolor}{\color{rule}}
 \newcommand{\cardlab}[1]{{\sffamily\footnotesize\bfseries #1.}}
-\newcommand{\cardhead}[1]{\par\vspace{0.25em}{\sffamily\footnotesize\bfseries #1}\par\nopagebreak\vspace{-0.15em}}
+\newcommand{\cardhead}[1]{\par\vspace{0.25em}{\sffamily\footnotesize\bfseries #1}\par\nobreak\vspace{-0.15em}\nobreak}
 \newenvironment{card}{\par\pagebreak[2]\setlength{\parskip}{0.15em}\raggedright}{\par\vspace{0.9em}}
 \newenvironment{attest}[1]{\par\vspace{0.6em}\begin{multicols}{2}[\begingroup\sffamily\footnotesize\bfseries\color{accent}\MakeUppercase{#1}\endgraf\vspace{0.15em}\hrule height 0.6pt\endgroup][6\baselineskip]\small}{\end{multicols}\vspace{-0.4em}{\color{rule}\hrule height 0.3pt}\vspace{0.6em}}
 \raggedbottom
@@ -338,6 +404,8 @@ def main():
         # A heading may carry more after the name the app looks up (an Italian
         # term in the English half), so match on how it begins, longest first.
         t = next((by_head[h] for h in sorted(by_head, key=len, reverse=True) if head.startswith(h)), None)
+        if t and t['id'] in KEEP_NOTES:
+            text = keep_bullets(text, KEEP_NOTES[t['id']])
         if level == 3 and any(head.startswith(h) for h in extra_heads):
             held[t['id']] = text          # the question topics form their own chapter
             continue
