@@ -7572,6 +7572,17 @@ to areas open to the public, and the two Reference rows whose only source was
       two large buttons under an open answer are gone; a card not checked
       is still to practice. Read "Mastered or Keep practicing" in the
       bullets above as this mark.
+    - **Calling roadside assistance (20261106s, maintainer: "how do you
+      call SOS by phone?").** `p1-freni-aut` said "from the SOS column or
+      by phone", which read as phoning the SOS. It now says to use the
+      nearest SOS column, or to phone the assistance number of your
+      insurance or auto club, and `p1-chi-chiama` adds that the column
+      needs no phone and no number and that ACI's number is 803.116. The
+      bank names the column and no phone number (21598, 21600). 803.116
+      is from a web search of 2026-12-19 whose results agree (motor1,
+      sicurauto, ACI's own pages listed); ACI's page itself was not read.
+      Re-check the number if ACI changes it. 112 stays the number when
+      someone is hurt.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261106r';
+const APP_VERSION     = '20261106s';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -12302,7 +12302,7 @@ const DRIVE_CARDS = [
       ['Slow down gently and switch on the hazard lights.', 'Rallento con dolcezza e accendo le quattro frecce.'],
       ['Stop in the emergency lane or in a lay-by.', 'Mi fermo sulla corsia di emergenza o in una piazzola di sosta.'],
       ['Put on the reflective vest before getting out.', 'Indosso il giubbotto riflettente prima di scendere.'],
-      ['Call roadside assistance, from the SOS column or by phone.', 'Chiamo il soccorso stradale, dalla colonnina SOS o con il telefono.'],
+      ['Call roadside assistance. Use the nearest SOS column, or phone the assistance number of your insurance or your auto club.', 'Chiamo il soccorso stradale. Uso la colonnina SOS più vicina, o telefono al numero di assistenza della mia assicurazione o del mio club automobilistico.'],
     ],
     fail: [
       ['Saying that you would drive on to a mechanic.', 'Dire che proseguiresti fino a un meccanico.'],
@@ -12320,7 +12320,8 @@ const DRIVE_CARDS = [
     a: 'Il soccorso stradale.',
     aEn: 'Roadside assistance.',
     know: [
-      ['On the autostrada you can call from the SOS column.', 'In autostrada puoi chiamare dalla colonnina SOS.'],
+      ['On the autostrada you can call from the SOS column, with no phone and no number.', 'In autostrada puoi chiamare dalla colonnina SOS, senza telefono e senza numero.'],
+      ['By phone, call the assistance number of your insurance or your auto club. The number of ACI, the Italian auto club, is 803.116.', 'Con il telefono, chiama il numero di assistenza della tua assicurazione o del tuo club automobilistico. Il numero dell\u2019ACI è 803.116.'],
       ['If someone is hurt, the emergency number is 112.', 'Se c\u2019è un ferito, il numero di emergenza è il 112.']],
     fail: [] },
   { id: 'p1-giubbotto', deck: 'p1', q: 'Quando deve indossare il giubbotto riflettente?', en: 'When must you wear the reflective vest?', sec: 'part1',
