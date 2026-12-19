@@ -26,13 +26,13 @@ setTimeout(()=>{
   $('exam-date-box').querySelector('[data-ed=pass]').click();
   const dbox=$('dash-drivetest-box'), tbox=$('dash-topics-box');
   ok(dbox && dbox.tagName==='SECTION' && !dbox.closest('details') && dbox.querySelector(':scope > h2').textContent===(IT?'L’esame di guida':'The driving test') && dbox.nextElementSibling===w.document.querySelector('[data-i18n="next.summary"]').closest('details') && dbox.nextElementSibling.nextElementSibling===tbox,'the driving test section, a heading and its topics with no disclosure around them (20261105o), then the process, then the theory box');
-  ok(!!dbox.querySelector('.dt-about > .drive-body') && !dbox.querySelector('.dt-about').open && !dbox.querySelector('.drive-body .topic-card'),'the page is inline in the box, in a closed disclosure under the topic tiles (20261105d)');
+  { const ab=[...dbox.querySelectorAll('.dp-about')].map(e=>e.dataset.about);
+    ok(!dbox.querySelector('.dt-about') && !dbox.querySelector('.drive-body') && ab.join()===(IT?'a-how,a-sum':'a-how,a-sum,a-us,a-dir'),'no inline page: "About the test" holds its tiles, the English-only two for a non-Italian browser alone (20261105p): '+ab.join(', ')); }
   ok(!$('exam-date-box').querySelector('[data-ed=drivetest]'),'the pass box no longer carries a link of its own');
-  const body=dbox.querySelector('.drive-body'), txt=body.textContent;
-  ok(!$('review-overlay') || $('review-overlay').classList.contains('hidden'),'no overlay opens');
+  // The whole page, as one text, is still what every notes page is cut from; read it in the overlay.
+  w.openDrivingTest();
+  const body=$('review-body'), txt=body.textContent;
   const heads=[...body.querySelectorAll('h3')].map(h=>h.textContent);
-  const folds=[...body.querySelectorAll('details.dt-fold')];
-  ok(folds.length===24 && folds.every(d=>!d.open && d.querySelector(':scope > summary h4') && d.children.length>1),'the 24 topic sections of Parts 1 to 3 fold (20261105e), closed, each with its text inside (20261103c): '+folds.map(d=>d.querySelector('h4')?.textContent).join(' | '));
   ok(heads.length===(IT?7:9),'six parts and the summary (20261031b), and the habits in English only: '+heads.join(' | '));
   ok(IT ? /circolare 28819/.test(txt) && /frenata di precisione/.test(txt) : /circular 28819/.test(txt) && /several moves/.test(txt),'the opening names the circular, and the maneuvers are there');
   ok(IT ? !/[a-z] the [a-z]/.test(txt) && !body.querySelector('.rb-it') : true,'an Italian browser sees no English and no pills');

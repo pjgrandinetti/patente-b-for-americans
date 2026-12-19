@@ -7369,6 +7369,29 @@ to areas open to the public, and the two Reference rows whose only source was
       `_driveAboutOpen`). `_driveOpen` is gone. `openDriveTestBox`, the
       link from the pass box, opens that disclosure. Read "the driving
       test box stands open" above as this section.
+    - **"The test, explained" is GONE; four About tiles replace it
+      (20261105p, maintainer: is that material not all inside the Concepts
+      now?).** Most of it was, so the inline page, its disclosure,
+      `foldDriveManeuvers` and the `.dt-fold` styles are removed. What no
+      topic held is now four notes pages (`DRIVE_ABOUT`,
+      `driveAboutPages`, `driveNotesTopic`, `driveAboutMd`), opened from
+      tiles under "About the test" at the head of the section, each with
+      one Read button (`.dp-about`): **How the test works** (the page's
+      opening, that section, the opening of each part through `driveLead`,
+      and What ends the test at once), **Summary**, and, for a non-Italian
+      browser only, **For American drivers** and **Directions the examiner
+      gives**. Then the heading "Practice" and the topic grids. The text
+      still has ONE source, `DRIVING_TEST_MD`, and `openDrivingTest` still
+      shows the whole page in the overlay, which is what
+      `check_driving_test.js` now reads. `openReview` asks for English when
+      a driving test page has no Italian half, since at Italiano the
+      content language is Italian and the English-only tiles opened
+      nothing. The pass box's link reads "Read how the test works" and
+      opens that page. The part openings were to move into each part's
+      first topic; they sit in How the test works instead, since Part 3's
+      opening is the route list and does not suit the Moving off notes.
+      Every mention above of the inline page, its folds or the closed
+      disclosure is history.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
@@ -7394,7 +7417,7 @@ to areas open to the public, and the two Reference rows whose only source was
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 50 checks in each face.
+  `scripts/check_drive_practice.js`, 56 checks in English, 53 in Italian.
 
 ## To do (the maintainer's list of larger work set aside)
 

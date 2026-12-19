@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105o';
+const APP_VERSION     = '20261105p';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -451,7 +451,7 @@ const T = {
   'dt.advice':   { en: 'The driving test page below describes the three parts of the test, each maneuver, and what ends the test at once.', it: 'La pagina sull\u2019esame di guida qui sotto descrive le tre parti dell\u2019esame, ogni manovra e che cosa lo fa terminare subito.' },
   'dt.adviceLast': { en: 'Read the Summary of the driving test page once today. Sleep a full night: no caffeine after mid-afternoon, no alcohol, screens away before bed, and bed at your usual time.', it: 'Oggi rileggi una volta il Riepilogo della pagina sull\u2019esame di guida. Dormi una notte piena: niente caffeina dal pomeriggio, niente alcol, schermi spenti prima di dormire, e a letto alla solita ora.' },
   'dt.bring':    { en: 'Bring your foglio rosa and an identity document, and ask your school whether it wants anything else. A candidate from outside the EU must also show a valid residence permit (permesso di soggiorno), or the receipt for its application or renewal.', it: 'Porta il foglio rosa e un documento di identit\u00e0, e chiedi alla scuola se vuole altro. Un candidato non comunitario deve mostrare anche un permesso di soggiorno valido, o la ricevuta della richiesta o del rinnovo.' },
-  'dt.page':     { en: 'Open the driving test page', it: 'Apri la pagina sull\u2019esame di guida' },
+  'dt.page':     { en: 'Read how the test works', it: 'Leggi come si svolge l\u2019esame' },
   'dt.taken':    { en: 'Already taken it? Tell the app how it went.', it: 'L\u2019hai gi\u00e0 fatto? Di\u2019 all\u2019app com\u2019\u00e8 andato.' },
   'dt.howWent':  { en: 'How did your driving test on {0} go?', it: 'Com\u2019\u00e8 andato l\u2019esame di guida di {0}?' },
   'dt.head': { en: 'Your driving test', it: 'Il tuo esame di guida' },
@@ -505,7 +505,8 @@ const T = {
   'dp.restart':  { en: 'Start every topic over', it: 'Ricomincia tutti gli argomenti' },
   'dp.restartAsk': { en: 'Mark every card as not mastered?', it: 'Segnare tutte le schede come non imparate?' },
   'dp.review':   { en: 'Review', it: 'Rivedi' },
-  'dp.about':    { en: 'The test, explained', it: 'L\u2019esame, spiegato' },
+  'dp.about':    { en: 'About the test', it: 'Sull\u2019esame' },
+  'dp.read':     { en: '📖 Read', it: '📖 Leggi' },
   'dp.sit':      { en: 'The examiner says nothing here. This is a situation the examiner watches.', it: 'Qui l\u2019esaminatore non dice nulla. È una situazione che l\u2019esaminatore osserva.' },
   'dp.note':     { en: 'An examiner may say something that is not among these cards.', it: 'Un esaminatore può dire qualcosa che non è tra queste schede.' },
   'examdate.rowReview': { en: 'Review today', it: 'Ripasso di oggi' },
@@ -1802,7 +1803,7 @@ the B driving test ([circular 28819 of 19 September 2019](https://mit.gov.it/nor
 
 The examiner watches you prepare the car the way a careful driver does. The examiner may also ask questions aloud, in Italian. Be ready to name each dashboard warning light and to say what you do when it comes on. Be ready to describe each check in the list below. Be ready to state the limits that apply to a new driver, and to say what you do if the car breaks down. Questions of this kind, with answers in Italian, are at the end of this page.
 
-The topics below follow the Ministry's examination sheet for category B, attached to circular 18501 of 7 September 2017. The first topic is checked in every test. Of the next six, the examiner picks at least two at random. The last three are questions the examiner may ask aloud.
+The topics of this part follow the Ministry's examination sheet for category B, attached to circular 18501 of 7 September 2017. The first topic is checked in every test. Of the next six, the examiner picks at least two at random. The last three are questions the examiner may ask aloud.
 
 **Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. If the examiner stops you after a start, this check is the first thing to correct.
 
@@ -2226,7 +2227,7 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L'esaminatore può anche fare domande a voce. Preparati a riconoscere ogni spia del cruscotto e a dire che cosa fai quando si accende. Preparati a descrivere ogni controllo dell'elenco qui sotto. Preparati a dire i limiti che valgono per i neopatentati, e che cosa fai se l'auto ha un guasto.
 
-Gli argomenti qui sotto seguono la scheda d'esame del Ministero per la categoria B, allegata alla circolare 18501 del 7 settembre 2017. Il primo argomento si controlla in ogni esame. Dei sei successivi, l'esaminatore ne sceglie almeno due a caso. Gli ultimi tre sono domande che l'esaminatore può fare a voce.
+Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la categoria B, allegata alla circolare 18501 del 7 settembre 2017. Il primo argomento si controlla in ogni esame. Dei sei successivi, l'esaminatore ne sceglie almeno due a caso. Gli ultimi tre sono domande che l'esaminatore può fare a voce.
 
 **Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Se l'esaminatore ti ferma dopo una partenza, questo controllo è la prima cosa da correggere.
 
@@ -3281,8 +3282,8 @@ function renderReviewBody() {
   if (titleEl && (reviewTopic === KEY_POINTS || isDrivePage(reviewTopic))) {
     // A topic's notes page is titled with the topic (20261105f, maintainer:
     // "The driving test" is not the content of the overlay).
-    const dtp = reviewTopic !== KEY_POINTS && reviewTopic !== DRIVING_TEST ? driveTopic(reviewTopic.slice(DRIVE_NOTES_PREFIX.length)) : null;
-    titleEl.textContent = dtp ? dtp[reviewLang === 'it' ? 'it' : 'en'] : t(reviewTopic === KEY_POINTS ? 'keypoints.title' : 'drivetest.title');
+    const dtp = reviewTopic !== KEY_POINTS && reviewTopic !== DRIVING_TEST ? driveNotesTopic(reviewTopic.slice(DRIVE_NOTES_PREFIX.length)) : null;
+    titleEl.textContent = dtp ? (dtp[reviewLang === 'it' ? 'it' : 'en'] || dtp.en) : t(reviewTopic === KEY_POINTS ? 'keypoints.title' : 'drivetest.title');
     titleEl.title = '';
   } else if (titleEl) {
     const s = TOPIC_SHORT[reviewTopic];
@@ -3354,7 +3355,9 @@ function openReview(topic, opts = {}) {
   // An anchor may send the reader to ANOTHER topic's review: the statement's
   // subject can live there even though the card is filed here.
   if (opts.topic && reviewFor(opts.topic)) topic = opts.topic;
-  const md = reviewFor(topic);
+  // An English-only driving test page has no Italian half, and at Italiano
+  // the content language is Italian, so it is asked for in English.
+  const md = reviewFor(topic) || (isDrivePage(topic) ? reviewFor(topic, 'en') : null);
   if (!md) { if (opts.onStart) opts.onStart(); return; }  // no review → just proceed
   const titleEl = document.getElementById('review-title');
   titleEl.textContent = topicShort(topic);
@@ -5530,7 +5533,6 @@ function paintTopicHeading() {
 // DRIVING_TEST_MD; the tiles follow its "## " headings, in the reader's
 // language, the English pairing with the Italian by position (the English
 // closes with a section the Italian does not have).
-let _driveAboutOpen = false;   // "The test, explained", closed at first, kept for the session
 function paintDriveTestBox() {
   const ref = document.getElementById('dash-topics-box');
   let box = document.getElementById('dash-drivetest-box');
@@ -5546,30 +5548,13 @@ function paintDriveTestBox() {
   if (!box) {
     // A plain section, not a disclosure (20261105o, maintainer): the practice
     // tiles stand on the dashboard as the theory tiles did while the theory
-    // was being studied. Only the page itself folds.
+    // was being studied.
     box = document.createElement('section');
     box.id = 'dash-drivetest-box';
     box.className = 'dash-drive';
     const head = document.createElement('h2');
     head.className = 'section-title dash-drive-head';
     box.appendChild(head);
-    const body = document.createElement('div');
-    body.className = 'rules-body review-body drive-body';
-    // The page sits in a closed disclosure of its own under the topic grid
-    // (20261105d), so the box can stand open on the topics.
-    const about = document.createElement('details');
-    about.className = 'rules-note dt-about';
-    about.appendChild(document.createElement('summary'));
-    about.appendChild(body);
-    box.appendChild(about);
-    about.addEventListener('toggle', () => { _driveAboutOpen = about.open; });
-    // The page's own controls, as the overlay binds them on #review-body.
-    body.addEventListener('click', e => {
-      const sp = e.target.closest('.dt-speak');
-      if (sp) { speakItalian(sp.dataset.speak); return; }
-      const btn = e.target.closest('.rb-it');
-      if (btn) { e.preventDefault(); toggleItBlock(btn); }
-    });
   }
   box.classList.remove('hidden');
   // The order after a pass (20261030t, maintainer): the pass box, then the
@@ -5592,33 +5577,7 @@ function paintDriveTestBox() {
     });
   } else if (box.nextElementSibling !== ref) ref.parentNode.insertBefore(box, ref);
   box.querySelector('.dash-drive-head').textContent = t('drivetest.title');
-  box.querySelector('.dt-about > summary').textContent = t('dp.about');
-  box.querySelector('.dt-about').open = _driveAboutOpen;
   paintDrivePractice(box);
-  // The page itself, inline, as the How-to and "How to use this app" are
-  // (20261102t, maintainer: the other dashboard boxes show their text, and
-  // this one opened an overlay). English with IT pills for a non-Italian
-  // browser, Italian with no pills for an Italian one, the 🔊 on the
-  // examiner's directions and the reviewer flags as in the overlay. Rendered
-  // once per language and reviewer state, since the dashboard repaints often.
-  const lang = browserPrefersItalian() ? 'it' : 'en';
-  const key = lang + (entryFlagSet() ? ':rev' : '');
-  const body = box.querySelector('.drive-body');
-  if (body && body.dataset.rendered !== key) {
-    drivingTestEntry();
-    const md = reviewFor(DRIVING_TEST, lang);
-    let pairs = null, twins = null, caps = null;
-    if (lang === 'en') {
-      pairs = drivingTestEntry().pairs;
-      twins = reviewItBlocks(DRIVING_TEST);
-      caps = reviewCaptionTwins(reviewFor(DRIVING_TEST, 'it'));
-    }
-    body.innerHTML = renderMarkdownSubset(md, pairs, twins, 'it', caps);
-    addDriveTestSpeak(body);
-    addDriveTestFlags(body, lang);
-    foldDriveManeuvers(body);
-    body.dataset.rendered = key;
-  }
 }
 
 // Every active statement cleared at Italiano: the bank is finished at the
@@ -9114,10 +9073,8 @@ function driveHtml() {
     `<p>${btn('dtchange', 'drive.change', 'link-btn')}</p>`);
 }
 function openDriveTestBox() {
-  const d = document.querySelector('#dash-drivetest-box .dt-about');
-  if (!d) return;
-  d.open = true; _driveAboutOpen = true;
-  requestAnimationFrame(() => { try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch { } });
+  // The page is no longer inline (20261105p): the link opens "How the test works".
+  openDriveNotes('a-how');
 }
 function dayWordsYear(v) {
   const [y, m, d] = v.split('-').map(Number);
@@ -11694,6 +11651,7 @@ const DP_SEC = {
   out:    { en: 'Stopping and getting out', it: 'Fermarsi e scendere' },
   judges: { en: 'What the examiner judges', it: "Che cosa valuta l'esaminatore" },
   ends:  { en: 'What ends the test at once', it: "Che cosa conclude subito l'esame" },
+  summary: { en: 'Summary', it: 'Riepilogo' },
 };
 const DP_MOVE_OFF = [
   ['Look in the interior mirror and the side mirrors.', 'Guarda nello specchio interno e negli specchi esterni.'],
@@ -12823,9 +12781,53 @@ function driveSection(md, name) {
   }
   return out.join('\n').trim();
 }
+// The pages that belong to no topic (20261105p, maintainer: the inline page
+// duplicated the topics' Concepts, so it is gone). Four tiles under "About
+// the test" open them. The first gathers the page's opening, "How the test
+// works", the opening of each part and what ends the test. The last two are
+// English only and are not offered to an Italian browser. Same single source.
+const DRIVE_ABOUT = [
+  { id: 'a-how', en: 'How the test works', it: 'Come si svolge l\u2019esame',
+    parts: [['intro'], ['sec', 'how'], ['lead', 'part1'], ['lead', 'p2'], ['lead', 'part3'], ['sec', 'ends']] },
+  { id: 'a-sum', en: 'Summary', it: 'Riepilogo', parts: [['sec', 'summary']] },
+  { id: 'a-us', en: 'For American drivers', enPage: 'For American drivers' },
+  { id: 'a-dir', en: DRIVE_DIRECTIONS_HEAD, enPage: DRIVE_DIRECTIONS_HEAD },
+];
+function driveAboutPages() { return DRIVE_ABOUT.filter(a => !a.enPage || !browserPrefersItalian()); }
+function driveNotesTopic(id) { return driveTopic(id) || DRIVE_ABOUT.find(a => a.id === id) || null; }
+// A part's heading and its opening, up to the first topic section.
+function driveLead(md, name) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n'), out = [];
+  for (const l of lines) {
+    const m = l.match(/^(#{2,3}) (.*)$/);
+    if (!out.length) { if (m && m[1].length === 2 && m[2].trim().startsWith(name)) out.push(l); continue; }
+    if (m) break;
+    out.push(l);
+  }
+  return out.join('\n').trim();
+}
+function driveIntro(md) { return md.replace(/\r\n/g, '\n').split(/\n## /)[0].trim(); }
+function driveAboutMd(a, L) {
+  const md = DRIVING_TEST_MD[L];
+  if (a.enPage) return L === 'en' ? driveSection(md, a.enPage) : '';
+  return a.parts.map(([kind, key]) =>
+    kind === 'intro' ? driveIntro(md) : kind === 'lead' ? driveLead(md, DP_SEC[key][L]) : driveSection(md, DP_SEC[key][L])
+  ).filter(Boolean).join('\n\n');
+}
 const _driveNotes = {};
 function driveNotesEntry(key) {
   if (_driveNotes[key]) return _driveNotes[key];
+  const about = DRIVE_ABOUT.find(a => a.id === key.slice(DRIVE_NOTES_PREFIX.length));
+  if (about) {
+    const page = { en: driveAboutMd(about, 'en'), it: driveAboutMd(about, 'it'), pairs: {} };
+    if (!page.en) return null;
+    _driveNotes[key] = page;
+    if (page.it) {
+      const eb = reviewBlocks(key, 'en');
+      reviewBlocks(key, 'it').forEach((b, i) => { if (eb[i]) page.pairs[eb[i].hash] = i; });
+    }
+    return page;
+  }
   const tp = driveTopic(key.slice(DRIVE_NOTES_PREFIX.length)), sec = tp && DP_SEC[tp.sec];
   if (!sec) return null;
   let en = driveSection(DRIVING_TEST_MD.en, sec.en);
@@ -12933,7 +12935,12 @@ function drivePracticeHtml() {
   const it = browserPrefersItalian(), L = it ? 'it' : 'en';
   const st = driveCardState();
   const e = escHtml;
-  let h = `<p class="dp-intro">${e(t('dp.intro'))}</p>`;
+  let h = `<h4 class="dp-part">${e(t('dp.about'))}</h4><div class="topic-grid dp-grid dp-about-grid">`;
+  for (const a of driveAboutPages()) {
+    h += `<div class="topic-card dp-about" data-about="${e(a.id)}"><h3 class="topic-title-it">${e(a[L] || a.en)}</h3>` +
+      `<div class="topic-actions"><button type="button" class="topic-review-btn" data-dp="notes" data-topic="${e(a.id)}">${e(t('dp.read'))}</button></div></div>`;
+  }
+  h += `</div><h3 class="dp-title">${e(t('dp.title'))}</h3><p class="dp-intro">${e(t('dp.intro'))}</p>`;
   for (const p of DRIVE_PARTS) {
     h += `<h4 class="dp-part">${e(p[L])}</h4><div class="topic-grid dp-grid">`;
     for (const tp of DRIVE_TOPICS.filter(x => x.part === p.id)) {
@@ -12971,7 +12978,7 @@ function paintDrivePractice(box) {
   if (!panel) {
     panel = document.createElement('div');
     panel.className = 'drive-practice';
-    box.insertBefore(panel, box.querySelector('.dt-about'));
+    box.appendChild(panel);
     panel.addEventListener('click', e => {
       const b = e.target.closest('[data-dp]');
       if (!b || b.tagName === 'INPUT') return;
@@ -12990,7 +12997,7 @@ function paintDrivePractice(box) {
   }
   const key = (browserPrefersItalian() ? 'it' : 'en') + ':' + _dpVer;
   if (panel.dataset.rendered !== key) {
-    panel.innerHTML = `<h3 class="dp-title">${escHtml(t('dp.title'))}</h3>` + drivePracticeHtml();
+    panel.innerHTML = drivePracticeHtml();
     panel.dataset.rendered = key;
   }
   // A bar's segments need the tile's width, which a closed box does not have.
@@ -13001,22 +13008,6 @@ function paintDrivePractice(box) {
 // own list of maneuvers, roundabouts included, so the fold is by position: the
 // ### headings under the third and fourth ## headings, in either language.
 // Run last, since the flags and the speakers walk the page as rendered.
-function foldDriveManeuvers(body) {
-  let part = 0;
-  [...body.children].forEach(el => {
-    if (el.tagName === 'H3') { part++; return; }
-    if (el.tagName !== 'H4' || part < 2 || part > 4) return;
-    const box = document.createElement('details');
-    box.className = 'dt-fold';
-    const sum = document.createElement('summary');
-    el.parentNode.insertBefore(box, el);
-    sum.appendChild(el);
-    box.appendChild(sum);
-    while (box.nextElementSibling && !/^H[34]$/.test(box.nextElementSibling.tagName)) {
-      box.appendChild(box.nextElementSibling);
-    }
-  });
-}
 
 function addDriveTestFlags(body, lang = reviewLang) {
   const set = entryFlagSet();

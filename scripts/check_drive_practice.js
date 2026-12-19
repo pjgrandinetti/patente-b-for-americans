@@ -39,7 +39,7 @@ setTimeout(()=>{
     ok(!!row().querySelector('.dp-q-it') && !row().querySelector('.dp-answer') && !row().querySelector('[data-dp=text]') && !!row().querySelector('[data-dp=show]') && !scr().querySelectorAll('.dp-item')[1].querySelector('.dp-q-it'),'Show Text reveals that row\'s text alone, with the answer still hidden');
     scr().querySelector('[data-dp=stop]').click();
     w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
-  ok(box.tagName==='SECTION' && !panel().closest('details') && !!panel() && panel().nextElementSibling===box.querySelector('.dt-about') && !box.querySelector('.dt-about').open && !!box.querySelector('.dt-about .drive-body') && !onDrive(),'the topics stand on the dashboard outside any disclosure, with the page in a closed one under them (20261105o)');
+  ok(box.tagName==='SECTION' && !panel().closest('details') && !!panel() && !box.querySelector('.dt-about') && !onDrive(),'the topics stand on the dashboard outside any disclosure (20261105o), and no page is inline (20261105p)');
   // The content itself.
   const ids=new Set(cards.map(c=>c.id));
   ok(ids.size===cards.length,'every card has its own id: '+cards.length+' cards');
@@ -47,8 +47,8 @@ setTimeout(()=>{
   ok(cards.every(c=>!/\bone candidate\b|\bun candidato\b/i.test(JSON.stringify(c))),'no card tells an anecdote');
   { const long=cards.filter(c=>c.a && c.a.split(/\s+/).length>12).map(c=>c.id);
     ok(!long.length,'every answer the learner says is short, twelve words at most (20261105m)'+(long.length?': '+long.join(', '):'')); }
-  const secs=w.eval('DP_SEC'); const body=box.querySelector('.drive-body');
-  const heads=[...body.querySelectorAll('h3, h4')].map(h=>h.textContent.trim());
+  const secs=w.eval('DP_SEC');
+  const heads=w.eval('DRIVING_TEST_MD')[IT?'it':'en'].split('\n').filter(l=>/^#{2,3} /.test(l)).map(l=>l.replace(/^#+ /,'').replace(/\*/g,'').trim());
   { const imgs=cards.filter(c=>c.img);
     ok(imgs.length>=9 && imgs.every(c=>fs.existsSync(root+'/'+c.img)),'every figure on a card is a file of the bank: '+imgs.length); }
   // Topics (20261105d): every card in exactly one topic, every topic in a part, with notes on the page.
@@ -60,7 +60,7 @@ setTimeout(()=>{
     ok(sit.length>=15 && sit.every(c=>!/[.]$/.test(c.q)),'the situations the examiner watches are cards of their own: '+sit.length); }
   // The main page: a grid of tiles under each part.
   const tiles=()=>[...panel().querySelectorAll('.dp-tile')], tile=id=>panel().querySelector('.dp-tile[data-topic="'+id+'"]');
-  ok(panel().querySelectorAll('.dp-part').length===parts.length && panel().querySelectorAll('.topic-grid').length===parts.length && tiles().length===topics.length,'the main page shows a grid of topic tiles under each part: '+tiles().length+' tiles');
+  ok(panel().querySelectorAll('.dp-part').length===parts.length+1 && panel().querySelectorAll('.topic-grid').length===parts.length+1 && tiles().length===topics.length,'the main page shows a grid of topic tiles under each part: '+tiles().length+' tiles');
   const t0=topics[0];
   ok(tile(t0.id).querySelector('.topic-title-it').textContent===t0[IT?'it':'en'] && !!tile(t0.id).querySelector('.topic-bar') && new RegExp('^0 (of|di) '+t0.cards.length+' ').test(tile(t0.id).querySelector('.topic-count').textContent) && !!tile(t0.id).querySelector('.topic-review-btn') && /^(Begin|Inizia)$/.test(tile(t0.id).querySelector('.topic-study-btn').textContent),'a tile has its name, its bar, its count, Concepts and Begin, as a theory tile has');
   // A topic's page.
@@ -137,6 +137,19 @@ setTimeout(()=>{
     P().querySelector('[data-dp=show]').click();
     ok(!!scr().querySelector('.dp-answer .dp-sit'),'a situation card says that the examiner says nothing there');
     P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
+  // About the test (20261105p): four pages that belong to no topic, each a notes page of its own.
+  { const ab=w.eval('DRIVE_ABOUT'), shown=[...panel().querySelectorAll('.dp-about')];
+    ok(shown.length===(IT?2:4) && shown.every(e=>e.querySelector('[data-dp=notes]') && !e.querySelector('[data-dp=begin]')) && panel().querySelector('.dp-about-grid').compareDocumentPosition(tile(t0.id))&4,'the About tiles come first, each with one Read button');
+    const open=id=>{ panel().querySelector('.dp-about[data-about="'+id+'"] [data-dp=notes]').click(); return $('review-body'); };
+    const closeIt=()=>$('review-close-float').click();
+    let b=open('a-how'); const tx=b.textContent;
+    ok($('review-title').textContent===ab[0][IT?'it':'en'] && (IT? /circolare 28819/.test(tx) && /Prima fase/.test(tx) && /Seconda fase/.test(tx) && /Terza fase/.test(tx) && /conclude subito/.test(tx) : /circular 28819/.test(tx) && /Part 1: getting ready/.test(tx) && /Before the car moves/.test(tx) && /Every maneuver begins with a turn signal/.test(tx) && /Part 3: driving in traffic/.test(tx) && /What ends the test at once/.test(tx)) && !/Seat, mirrors, belt and doors|Sedile, specchi/.test([...b.querySelectorAll('h4')].map(h=>h.textContent).join()),'How the test works gathers the opening, each part\'s opening and what ends the test, without the topic sections');
+    if(!IT){ const lis=[...b.querySelectorAll('[data-rb]')]; ok(lis.length>20 && lis.filter(e=>e.querySelector(':scope > .rb-it')).length>=lis.length-1,'and its blocks pair with their Italian twins: '+lis.filter(e=>e.querySelector(':scope > .rb-it')).length+' of '+lis.length); }
+    closeIt(); b=open('a-sum');
+    ok($('review-title').textContent===(IT?'Riepilogo':'Summary') && b.querySelectorAll('ol > li, li').length>=7,'the Summary is a page of its own');
+    closeIt();
+    if(!IT){ b=open('a-us'); ok($('review-title').textContent==='For American drivers' && b.querySelectorAll('li').length===4 && !b.querySelector('.rb-it') && $('review-lang').classList.contains('hidden'),'For American drivers is English only, with no language switch, and opens at Italiano too');
+      closeIt(); b=open('a-dir'); ok(b.querySelectorAll('.dt-speak').length===53,'Directions the examiner gives carries its 53 spoken lines'); closeIt(); } }
   // Sync: card by card, the later choice wins, and both devices' cards are kept.
   const a=cards[0].id, b=cards[1].id, c=cards[2].id;
   w.localStorage.setItem('patente_drive_cards',JSON.stringify({[a]:{m:1,t:100},[b]:{m:1,t:300}}));
