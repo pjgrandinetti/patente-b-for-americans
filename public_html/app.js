@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107h';
+const APP_VERSION     = '20261107i';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1851,7 +1851,7 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 ### Brakes
 
-- Check that the brake pedal has no free travel. Press it with the car standing still, and it must resist at once.
+- Check the free travel of the brake pedal (*corsa a vuoto*), which is the distance the pedal moves before the brakes begin to act. Press it with the car standing still, and it must resist almost at once.
 - Find and apply the parking brake.
 
 ![!small Brake fault: circled exclamation mark](domandeb_images/4591.jpeg)
@@ -2318,7 +2318,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 ### Freni
 
-- Controlla che il pedale del freno non abbia corsa a vuoto. Premilo a veicolo fermo, e deve opporre resistenza subito.
+- Controlla la *corsa a vuoto* del pedale del freno, cioè il tratto che il pedale percorre prima che i freni comincino ad agire. Premilo a veicolo fermo, e deve opporre resistenza quasi subito.
 - Individua e aziona il freno di stazionamento.
 
 ![!small Avaria freni: punto esclamativo nel cerchio](domandeb_images/4591.jpeg)
@@ -12023,7 +12023,9 @@ const DRIVE_CARDS = [
     a: 'Premo il pedale. Deve essere duro subito.',
     aEn: 'I press the pedal. It must be firm at once.',
     know: [
-      ['A pedal that sinks before it resists has free travel, the corsa a vuoto.', 'Un pedale che scende prima di opporre resistenza ha corsa a vuoto.'],
+      ['Free travel, the *corsa a vuoto*, is the distance the pedal moves before the brakes begin to act.', 'La *corsa a vuoto* è il tratto che il pedale percorre prima che i freni comincino ad agire.'],
+      ['A good pedal resists almost at once. A pedal that goes a long way down before you feel resistance has too much free travel, and the brakes must be checked.', 'Un pedale in buono stato oppone resistenza quasi subito. Un pedale che scende molto prima di opporre resistenza ha troppa corsa a vuoto, e i freni vanno fatti controllare.'],
+      ['Make the check with the car standing still.', 'Fai il controllo a veicolo fermo.'],
     ],
     fail: [] },
   { id: 'p1-freno-mano', deck: 'p1', q: 'Inserisca il freno di stazionamento.', en: 'Apply the parking brake.', sec: 'part1',
@@ -12916,7 +12918,7 @@ function driveTopicLeft(tp, st = driveCardState()) { return tp.cards.filter(id =
 // names the ones its situation can bring. Nothing outside that list goes
 // here: which other mistakes an examiner forgives is in no source.
 const DRIVE_ENDS = {
-  second:  ['A second mistake in the same maneuver.', 'Un secondo errore nella stessa manovra.'],
+  second:  ['The same mistake made a second time, after the examiner has let you repeat.', 'Lo stesso errore commesso una seconda volta, dopo che l\u2019esaminatore ti ha fatto ripetere.'],
   yield:   ['Failing to yield at a junction.', 'La mancata precedenza a un\u2019intersezione.'],
   side:    ['Pulling out of a side road without yielding.', 'L\u2019immissione da una strada laterale senza dare la precedenza.'],
   red:     ['Going through a red light.', 'Il passaggio con il semaforo rosso.'],
@@ -13207,7 +13209,13 @@ function renderDriveScreen() {
       if (card.know && card.know.length) h += `<p class="dp-row"><strong>${e(t('dp.know'))}</strong></p>` + list(card.know, 'ul');
       if (card.do && card.do.length) h += `<p class="dp-row"><strong>${e(t('dp.do'))}</strong></p>` + list(card.do, 'ol');
       if (card.fail && card.fail.length) h += `<p class="dp-row dp-fail-h"><strong>${e(t('dp.fail'))}</strong></p>` + `<div class="dp-fail">` + list(card.fail, 'ul') + `</div>`;
-      const ends = (DRIVE_ENDS_CARDS[id] || []).map(k => DRIVE_ENDS[k]);
+      // Every maneuver of Part 2, and every start from a standstill, can end
+      // the test by a mistake made twice (20261107i, reviewer's flag on
+      // p2-retro-linea). The circular's rule on a repeated mistake uses
+      // "manovra" for any driving behavior, so a start is covered.
+      const ek = (DRIVE_ENDS_CARDS[id] || []).slice();
+      if ((tp.part === '2' || tp.id === 't-off') && !ek.includes('second')) ek.push('second');
+      const ends = ek.map(k => DRIVE_ENDS[k]);
       if (ends.length) h += `<p class="dp-row dp-ends-h"><strong>${e(t('dp.ends'))}</strong></p>` + `<div class="dp-ends">` + list(ends, 'ul') + `</div>`;
       h += `</div>`;
     }

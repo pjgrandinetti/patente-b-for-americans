@@ -154,6 +154,11 @@ setTimeout(()=>{
     const st=item('sit-stop'), un=items().find(i=>!EC[i.dataset.card]);
     ok(st && st.querySelector('.dp-ends-h').textContent===(IT?'Conclude subito l\u2019esame':'Ends the test at once') && st.querySelectorAll('.dp-ends li').length===1 && st.querySelector('.dp-fail-h').textContent===(IT?'Errori da evitare':'Mistakes to avoid'),'the label sits inside the answer, after the mistakes to avoid');
     ok(!un || !un.querySelector('.dp-ends'),'a card outside the list carries no such label');
+    scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click();
+    for (const tid of ['t-rev','t-off']) { tile(tid).querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=all]').click();
+      ok(items().every(i=>/(a second time|una seconda volta)/.test((i.querySelector('.dp-ends')||{}).textContent||'')),'every card of '+tid+' says that the same mistake made twice ends the test');
+      scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click(); }
+    tile(st.dataset.card && 't-junction').querySelector('[data-dp=begin]').click(); scr().querySelector('[data-dp=all]').click();
     ok(!scr().querySelector('.dp-item-head .dp-ends, .dp-item-head .dp-ends-h'),'nothing marks a card on its front');
     scr().querySelector('[data-dp=all]').click(); scr().querySelector('#drive-exit').click(); }
   // Italian words inside an English line are in italics, never as asterisks.

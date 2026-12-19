@@ -7722,6 +7722,21 @@ to areas open to the public, and the two Reference rows whose only source was
       the nav's Resume goes, and the dashboard marks that tile
       (`.dp-here`, an accent outline and the tag `dp.here`) once any topic
       has been opened.
+    - **Card flags of 2026-12-19, third file (20261107i).**
+      `p1-freno-pedale`: "a pedal that sinks before it resists has free
+      travel" explained nothing. The card and the Brakes notes now define
+      *corsa a vuoto* (the distance the pedal moves before the brakes
+      begin to act; the circular's own term, para. I fase), say what a
+      good pedal does and what too much means. `p2-retro-linea`: a
+      maneuver can fail the test and carried no red part. Every card of a
+      Part 2 topic and of Moving off now shows, under "Ends the test at
+      once", "The same mistake made a second time, after the examiner has
+      let you repeat." It is added in the render by topic, not per card.
+      The circular's rule reads "una manovra (intesa sia come
+      comportamento di guida sia come infrazione ...)", so a start from a
+      standstill is covered, which closes the gap noted at 20261106w for
+      the moving-off card. The other Part 3 cards were left without it,
+      since a label on every card says nothing.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"
