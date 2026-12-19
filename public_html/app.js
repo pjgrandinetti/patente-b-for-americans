@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105w';
+const APP_VERSION     = '20261105x';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -2129,7 +2129,7 @@ likely to miss.
 - If you have driven only automatics, you have two choices. You can take the lessons and the test in an automatic, if the school has one, and accept a license with code 78, which does not let you drive a manual. Or you can learn the manual gearbox, and then plan on more lessons and more time before the test than the 6 hours required.
 - Newer manual cars may behave differently on a hill from the ones you learned on. Many hold the brakes for about 2 seconds after you lift your foot from the brake pedal, so the car does not roll back while you move your foot. Some also move off as you slowly lift the clutch, with little or no gas. Ask your instructor how the school's car behaves, and start lifting the clutch promptly, since the hold ends after those seconds. The words to know are *frizione* (clutch), *acceleratore* (gas pedal), *freno* (brake), *freno a mano* (parking brake) and *prima marcia* (first gear).
 - In the US you usually take the road test in your own car. Here you take it in the school's car, which you may first drive at your lessons. Ask to take your last lessons in the car you will be tested in, so that its clutch, brakes and size are familiar.
-- The examiner gives directions in Italian. Learn the usual directions before the test, so that a word you miss does not become a wrong turn.
+- The examiner gives directions in Italian. Learn the usual directions before the test, so that a word you miss does not become a wrong turn. They follow below, each with its audio.
 
 ## Directions the examiner gives
 
@@ -12878,8 +12878,9 @@ const DRIVE_ABOUT = [
   { id: 'a-how', en: 'How the test works', it: 'Come si svolge l\u2019esame',
     parts: [['intro'], ['sec', 'how'], ['lead', 'part1'], ['lead', 'p2'], ['lead', 'part3'], ['sec', 'ends']] },
   { id: 'a-sum', en: 'Summary', it: 'Riepilogo', parts: [['sec', 'summary']] },
-  { id: 'a-us', en: 'For American drivers', enPage: 'For American drivers' },
-  { id: 'a-dir', en: DRIVE_DIRECTIONS_HEAD, enPage: DRIVE_DIRECTIONS_HEAD },
+  // The examiner's directions close this page (20261105x, maintainer): both
+  // are for the same reader, and its last point sends the reader to them.
+  { id: 'a-us', en: 'For American drivers', enPage: ['For American drivers', DRIVE_DIRECTIONS_HEAD] },
 ];
 function driveAboutPages() { return DRIVE_ABOUT.filter(a => !a.enPage || !browserPrefersItalian()); }
 function driveNotesTopic(id) { return driveTopic(id) || DRIVE_ABOUT.find(a => a.id === id) || null; }
@@ -12897,7 +12898,7 @@ function driveLead(md, name) {
 function driveIntro(md) { return md.replace(/\r\n/g, '\n').split(/\n## /)[0].trim(); }
 function driveAboutMd(a, L) {
   const md = DRIVING_TEST_MD[L];
-  if (a.enPage) return L === 'en' ? driveSection(md, a.enPage) : '';
+  if (a.enPage) return L === 'en' ? a.enPage.map(h => driveSection(md, h)).filter(Boolean).join('\n\n') : '';
   return a.parts.map(([kind, key]) =>
     kind === 'intro' ? driveIntro(md) : kind === 'lead' ? driveLead(md, DP_SEC[key][L]) : driveSection(md, DP_SEC[key][L])
   ).filter(Boolean).join('\n\n');

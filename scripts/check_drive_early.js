@@ -32,7 +32,7 @@ setTimeout(()=>{
   ok(shown(box) && wrap && wrap.tagName==='DETAILS' && !wrap.open && grid.nextElementSibling===wrap && box.parentNode===wrap && wrap.querySelector('summary').textContent===(IT?'L’esame di guida':'The road test'),'switched on: the section is a closed disclosure right below the theory topics');
   wrap.open=true; wrap.dispatchEvent(new w.Event('toggle')); w.renderDashboard();
   ok($('dash-drive-early').open,'once opened it stays open across a repaint');
-  ok(box.querySelectorAll('.topic-card[data-topic]').length===w.eval('DRIVE_TOPICS').length && box.querySelectorAll('.dp-about').length===(IT?2:4),'with every topic tile and the About tiles');
+  ok(box.querySelectorAll('.topic-card[data-topic]').length===w.eval('DRIVE_TOPICS').length && box.querySelectorAll('.dp-about').length===(IT?2:3),'with every topic tile and the About tiles');
   ok(!w.theoryPassed() && !shown($('dash-topics-box')) && grid.parentNode.id!=='dash-topics-box','nothing else moves: no pass recorded, the theory topics not folded away');
   ok(w.eval('buildProgressBundle().settings.driveEarly')==='1','the choice travels in the sync bundle');
   box.querySelector('.topic-card[data-topic] [data-dp=begin], .topic-card[data-topic] button:not([data-dp=notes])').click();

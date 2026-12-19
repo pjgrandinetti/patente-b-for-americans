@@ -27,7 +27,7 @@ setTimeout(()=>{
   const dbox=$('dash-drivetest-box'), tbox=$('dash-topics-box');
   ok(dbox && dbox.tagName==='SECTION' && !dbox.closest('details') && !dbox.querySelector(':scope > h2') && [...dbox.querySelectorAll('h2.dp-head')].map(h=>h.textContent).join('|')===(IT?'Sull’esame di guida|Esercizi per argomento':'About the road test|Practice by topic') && dbox.nextElementSibling===w.document.querySelector('[data-i18n="next.summary"]').closest('details') && dbox.nextElementSibling.nextElementSibling===tbox,'the road test section, a heading and its topics with no disclosure around them (20261105o), then the process, then the theory box');
   { const ab=[...dbox.querySelectorAll('.dp-about')].map(e=>e.dataset.about);
-    ok(!dbox.querySelector('.dt-about') && !dbox.querySelector('.drive-body') && ab.join()===(IT?'a-how,a-sum':'a-how,a-sum,a-us,a-dir'),'no inline page: "About the test" holds its tiles, the English-only two for a non-Italian browser alone (20261105p): '+ab.join(', ')); }
+    ok(!dbox.querySelector('.dt-about') && !dbox.querySelector('.drive-body') && ab.join()===(IT?'a-how,a-sum':'a-how,a-sum,a-us'),'no inline page: "About the test" holds its tiles, the English-only two for a non-Italian browser alone (20261105p): '+ab.join(', ')); }
   ok(!$('exam-date-box').querySelector('[data-ed=drivetest]'),'the pass box no longer carries a link of its own');
   // The whole page, as one text, is still what every notes page is cut from; read it in the overlay.
   w.openDrivingTest();

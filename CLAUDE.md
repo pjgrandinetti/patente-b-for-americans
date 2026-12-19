@@ -7392,6 +7392,13 @@ to areas open to the public, and the two Reference rows whose only source was
       opening is the route list and does not suit the Moving off notes.
       Every mention above of the inline page, its folds or the closed
       disclosure is history.
+    - **Three About tiles: the directions close "For American drivers"
+      (20261105x, maintainer: should they not be part of it?).** Both are
+      for the same reader, and that page's last point sent the reader to
+      another tile for them. `a-us` now takes `enPage` as a list of two
+      sections, and `a-dir` is gone; the directions keep their own heading
+      inside the page, and the last point says they follow below. Read
+      "four About tiles" above as three.
     - **The dashboard says "the driving test" less often (20261105q,
       maintainer's screenshot).** The section's own heading "The driving
       test" is gone, and its two parts are headed "About the driving test"

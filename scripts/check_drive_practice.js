@@ -139,7 +139,7 @@ setTimeout(()=>{
     P().querySelector('[data-dp=stop]').click(); w.eval('_dp=null; _dpVer++'); w.renderDashboard(); }
   // About the test (20261105p): four pages that belong to no topic, each a notes page of its own.
   { const ab=w.eval('DRIVE_ABOUT'), shown=[...panel().querySelectorAll('.dp-about')];
-    ok(shown.length===(IT?2:4) && shown.every(e=>e.querySelector('[data-dp=notes]') && !e.querySelector('[data-dp=begin]')) && panel().querySelector('.dp-about-grid').compareDocumentPosition(tile(t0.id))&4,'the About tiles come first, each with one Read button');
+    ok(shown.length===(IT?2:3) && shown.every(e=>e.querySelector('[data-dp=notes]') && !e.querySelector('[data-dp=begin]')) && panel().querySelector('.dp-about-grid').compareDocumentPosition(tile(t0.id))&4,'the About tiles come first, each with one Read button');
     const open=id=>{ panel().querySelector('.dp-about[data-about="'+id+'"] [data-dp=notes]').click(); return $('review-body'); };
     const closeIt=()=>$('review-close-float').click();
     let b=open('a-how'); const tx=b.textContent;
@@ -148,8 +148,8 @@ setTimeout(()=>{
     closeIt(); b=open('a-sum');
     ok($('review-title').textContent===(IT?'Riepilogo':'Summary') && b.querySelectorAll('ol > li, li').length>=7,'the Summary is a page of its own');
     closeIt();
-    if(!IT){ b=open('a-us'); ok($('review-title').textContent==='For American drivers' && b.querySelectorAll('li').length===4 && !b.querySelector('.rb-it') && $('review-lang').classList.contains('hidden'),'For American drivers is English only, with no language switch, and opens at Italiano too');
-      closeIt(); b=open('a-dir'); ok(b.querySelectorAll('.dt-speak').length===53,'Directions the examiner gives carries its 53 spoken lines'); closeIt(); } }
+    if(!IT){ b=open('a-us'); ok($('review-title').textContent==='For American drivers' && b.querySelector('ul').querySelectorAll(':scope > li').length===4 && !b.querySelector('.rb-it') && $('review-lang').classList.contains('hidden'),'For American drivers is English only, with no language switch, and opens at Italiano too');
+      ok(b.querySelectorAll('.dt-speak').length===53 && [...b.querySelectorAll('h3')].some(h=>h.textContent.trim()==='Directions the examiner gives' && !h.classList.contains('hidden')),'and closes with Directions the examiner gives, under its own heading, with its 53 spoken lines'); ok(!w.eval('DRIVE_ABOUT').some(a=>a.id==='a-dir'),'no fourth tile'); closeIt(); } }
   // Sync: card by card, the later choice wins, and both devices' cards are kept.
   const a=cards[0].id, b=cards[1].id, c=cards[2].id;
   w.localStorage.setItem('patente_drive_cards',JSON.stringify({[a]:{m:1,t:100},[b]:{m:1,t:300}}));
