@@ -7266,11 +7266,33 @@ to areas open to the public, and the two Reference rows whose only source was
       next topic with a card left, round and round, and reads Finish when
       no card anywhere is left. The per-deck mastered lists are gone;
       "Start every topic over" asks first.
-    - **Concepts** (`openDriveNotes`) opens the whole driving test page in
-      the notes overlay at the topic's section, over the drill. The page
-      was NOT cut into separate notes per topic: every Part 1 topic opens
-      Part 1, and the Part 3 topics with no subsection of their own open
-      Part 3's list. Writing notes for those topics is open work.
+    - **Concepts: each topic has a notes page of its own (20261105e,
+      maintainer: "if we divide the topics for the cards, shouldn't we
+      also divide the concepts into separate pages?").** For one release
+      Concepts opened the whole page at a section, and ten Part 1 topics
+      shared one. Now `driveNotesEntry('__drive:' + topic id)` cuts the
+      topic's section out of `DRIVING_TEST_MD` in both languages
+      (`driveSection`, by the heading named in `DP_SEC`), pairs the halves
+      by position, and `openDriveNotes` shows it in the notes overlay over
+      the drill, with the language toggle, the IT pills, the 🔊 and the
+      reviewer flags (`isDrivePage`). **The text has ONE source.** The
+      inline page under "The test, explained" and the topic pages are the
+      same Markdown, so an edit to a section reaches both, and the rule
+      that the two halves carry the same blocks in the same order holds
+      section by section. To give every topic a section, Part 1 was
+      rewritten as ten `###` subsections and Part 3 gained eight (straight
+      roads, curves, junctions, turns and lane changes, the autostrada,
+      passing, crossings with stops, hills and tunnels, stopping and
+      getting out); the stopping section gained three bullets, the hill
+      start among them. Every topic names a different section, and the
+      check fails if two share one. A topic may carry `enOnly`, an
+      English-only section appended to its English page: "When the
+      examiner stops you" ends with the lines to say and to recognize.
+      The 24 topic sections of Parts 1 to 3 fold on the inline page
+      (`foldDriveManeuvers`, parts 2 to 4). 176 pills. The new Part 3
+      sections restate theory rules as what the examiner watches, which
+      the sheet lists; the ban on theory rules stands for the American
+      section alone, and the check now tests that section only.
     - **Nineteen new cards.** Two for Part 2 (reversing to the left,
       parking on a slope, the sheet's wording). Seventeen situations the
       examiner watches with nothing spoken (`sit: true`, ids `sit-*`): out
@@ -7296,7 +7318,7 @@ to areas open to the public, and the two Reference rows whose only source was
     numbered `card: <id>`, with the passage categories. The record
     carries the whole card in both languages (`entryFlagFields`), and
     `submit-flags.php` says such a flag is fixed in `DRIVE_CARDS`.
-  `scripts/check_drive_practice.js`, 44 checks in each face.
+  `scripts/check_drive_practice.js`, 46 checks in each face.
 
 ## To do (the maintainer's list of larger work set aside)
 

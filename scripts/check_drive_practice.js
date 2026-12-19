@@ -75,11 +75,20 @@ setTimeout(()=>{
   item(second).querySelector('[data-dp=undo]').click();
   ok(!w.driveCardMastered(second) && !!item(second).querySelector('[data-dp=show]'),'Undo puts it back');
   item(second).querySelector('[data-dp=show]').click(); item(second).querySelector('[data-dp=mastered]').click();
-  // Concepts: the driving test page in the notes overlay, over the drill.
-  { let got=null; const real=w.openReview; w.eval('openReview=function(t,o){ window.__nr=[t,o]; }');
-    scr().querySelector('.dp-notes').click(); got=w.__nr;
-    ok(got && got[0]===w.eval('DRIVING_TEST') && got[1].scrollToHeading[IT?'it':'en']===secs[t0.sec][IT?'it':'en'] && onDrive(),'Concepts opens the driving test page at the topic\'s section, and the drill stays');
-    w.eval('openReview=window.__real'); w.openReview=real; }
+  // Concepts (20261105e): each topic has a notes page of its own, cut from the driving test page.
+  { const rows=topics.map(x=>{ const key=w.driveNotesKey(x.id), e=w.driveNotesEntry(key); if(!e) return {id:x.id,bad:'no entry'};
+      const en=w.reviewBlocks(key,'en').length, it=w.reviewBlocks(key,'it').length, pairs=Object.keys(e.pairs).length;
+      const head=l=>(e[l].split('\n')[0]||'').replace(/^#+ /,'');
+      return {id:x.id,en,it,pairs,ok:it>=2 && pairs===it && (x.enOnly?en>it:en===it) && head('en').startsWith(secs[x.sec].en) && head('it').startsWith(secs[x.sec].it)}; });
+    const bad=rows.filter(r=>!r.ok);
+    ok(!bad.length,'every topic has its own notes page in both languages, paired block for block'+(bad.length?': '+JSON.stringify(bad):''));
+    const own=new Set(topics.map(x=>x.sec));
+    ok(own.size===topics.length,'no two topics share a notes page: '+own.size+' sections for '+topics.length+' topics');
+    scr().querySelector('.dp-notes').click();
+    const ov=$('review-overlay'), rb=$('review-body');
+    const h=rb.querySelector('h3, h4');
+    ok(ov && !ov.classList.contains('hidden') && h && h.textContent.trim().startsWith(secs[t0.sec][IT?'it':'en']) && rb.querySelectorAll('h3, h4').length===1 && rb.querySelectorAll('li').length===5 && (IT ? !rb.querySelector('.rb-it') : rb.querySelectorAll('.rb-it').length===5) && onDrive(),'Concepts opens the topic\'s own page over the drill: its one section, with '+(IT?'no pills':'an IT pill on each line'));
+    $('review-close-float').click(); }
   // Next: the next topic with a card left; a mastered topic is skipped; the round returns.
   w.setDriveCardMastered(topics[1].cards,true);
   P().querySelector('[data-dp=next]').click();

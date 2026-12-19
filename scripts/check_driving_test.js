@@ -33,14 +33,14 @@ setTimeout(()=>{
   ok(!$('review-overlay') || $('review-overlay').classList.contains('hidden'),'no overlay opens');
   const heads=[...body.querySelectorAll('h3')].map(h=>h.textContent);
   const folds=[...body.querySelectorAll('details.dt-fold')];
-  ok(folds.length===6 && folds.every(d=>!d.open && d.querySelector(':scope > summary h4') && d.children.length>1),'the six maneuvers fold, moving off under Part 3 (20261105a), closed, each with its text inside (20261103c): '+folds.map(d=>d.querySelector('h4')?.textContent).join(' | '));
+  ok(folds.length===24 && folds.every(d=>!d.open && d.querySelector(':scope > summary h4') && d.children.length>1),'the 24 topic sections of Parts 1 to 3 fold (20261105e), closed, each with its text inside (20261103c): '+folds.map(d=>d.querySelector('h4')?.textContent).join(' | '));
   ok(heads.length===(IT?7:9),'six parts and the summary (20261031b), and the habits in English only: '+heads.join(' | '));
   ok(IT ? /circolare 28819/.test(txt) && /frenata di precisione/.test(txt) : /circular 28819/.test(txt) && /several moves/.test(txt),'the opening names the circular, and the maneuvers are there');
   ok(IT ? !/[a-z] the [a-z]/.test(txt) && !body.querySelector('.rb-it') : true,'an Italian browser sees no English and no pills');
   if(!IT){
     const lis=[...body.querySelectorAll('[data-rb]')];
     const withPill=lis.filter(e=>e.querySelector(':scope > .rb-it')).length;
-    ok(withPill===114,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
+    ok(withPill===176,'every block with an Italian twin carries an IT pill: '+withPill+' of '+lis.length);
     { const fear=lis.find(e=>/^Many learners dread driving on the autostrada/.test(e.textContent)), fp=fear&&fear.querySelector(':scope > .rb-it');
       if(fp) fp.click();
       const host=fear&&fear.closest('li');
@@ -55,7 +55,7 @@ setTimeout(()=>{
     if(pp) pp.click();
     ok(!!pp && /permesso di\s+soggiorno in corso di validità/.test(pp.nextElementSibling.textContent) && /41095/.test(permit.innerHTML),'the residence permit paragraph (20261031a) cites 41095 and its pill opens its own Italian twin');
     const habits=heads.indexOf('For American drivers');
-    ok(habits===7 && (body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'),body.innerHTML.indexOf('Directions the examiner gives')).match(/<li/g)||[]).length===4 && !/STOP sign/.test(txt) && !/parallel parking[\s\S]*rb-it/.test(body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'))),'the American section closes the page with its four points (20261102z) and no pill');
+    ok(habits===7 && (body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'),body.innerHTML.indexOf('Directions the examiner gives')).match(/<li/g)||[]).length===4 && !/STOP sign/.test(body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'),body.innerHTML.indexOf('Directions the examiner gives'))) && !/parallel parking[\s\S]*rb-it/.test(body.innerHTML.slice(body.innerHTML.indexOf('For American drivers'))),'the American section closes the page with its four points (20261102z) and no pill');
     { const dh=heads.indexOf('Directions the examiner gives');
       const sp=[...body.querySelectorAll('.dt-speak')], said=[];
       w.speakItalian=t=>said.push(t);

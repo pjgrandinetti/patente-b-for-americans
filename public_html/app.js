@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261105d';
+const APP_VERSION     = '20261105e';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1802,7 +1802,11 @@ the B driving test ([circular 28819 of 19 September 2019](https://mit.gov.it/nor
 
 The examiner watches you prepare the car the way a careful driver does. The examiner may also ask questions aloud, in Italian. Be ready to name each dashboard warning light and to say what you do when it comes on. Be ready to describe each check in the list below. Be ready to state the limits that apply to a new driver, and to say what you do if the car breaks down. Questions of this kind, with answers in Italian, are at the end of this page.
 
-The list follows the Ministry's examination sheet for category B, attached to circular 18501 of 7 September 2017. The first five checks are made in every test.
+The topics below follow the Ministry's examination sheet for category B, attached to circular 18501 of 7 September 2017. The first topic is checked in every test. Of the next six, the examiner picks at least two at random. The last three are questions the examiner may ask aloud.
+
+**Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. If the examiner stops you after a start, this check is the first thing to correct.
+
+### Seat, mirrors, belt and doors
 
 - Adjust the seat. Set its distance from the pedals and from the wheel, then its height and the angle of the backrest.
 - Adjust the interior mirror, the left mirror and the right mirror.
@@ -1810,18 +1814,64 @@ The list follows the Ministry's examination sheet for category B, attached to ci
 - Set the head restraint, in height and in angle.
 - Check that the doors and the trunk are closed. Know where the open-door warning light is, how the child locks work and how to open the hood.
 
-**Checks picked at random.** The examiner then picks at least two of the six groups below. Be ready to carry out or describe every item.
+### Tires
 
-- Tires. Check the tread and the pressure by eye, and look for cuts or bulges on the sidewalls. Know where the recommended pressure is given, and that the tire size must match the registration document. Know whether the car carries a spare wheel, a compact spare (*ruotino*) or a repair kit.
-- Steering. Point out the controls on the steering wheel, and check that the steering has no abnormal play.
-- Brakes. Check that the brake pedal has no free travel, find and apply the parking brake, and point out the brake warning lights.
-- Fluid levels. Check the brake fluid, the engine oil and the coolant, and show where the washer fluid and the engine oil are added.
-- Lights. Check the general condition of the lights and reflectors. Switch on the low beams, the high beams, the turn signals, the hazard lights, the front fog lights and the rear fog light. Point out the indicator lights for the lights and the high beams, and set the headlight leveling control for the car's load.
-- Horn. Sound it.
+- Check the tread and the pressure by eye, and look for cuts or bulges on the sidewalls.
+- Know where the recommended pressure is given, and that the tire size must match the registration document.
+- Know whether the car carries a spare wheel, a compact spare (*ruotino*) or a repair kit.
+- The tread of a car tire must be at least 1.6 mm deep, and the pressure is checked with the tires cold.
+
+### Steering
+
+- Point out the controls on the steering wheel.
+- Check that the steering has no abnormal play. Turn the wheel slightly each way.
+
+### Brakes
+
+- Check that the brake pedal has no free travel. Press it with the car standing still, and it must resist at once.
+- Find and apply the parking brake.
+- Point out the brake warning light. It is red and shows a fault in the braking system, such as worn pads or a low level of brake fluid.
+- If it comes on while you are on the autostrada, stop in the emergency lane or in a lay-by and call roadside assistance.
+
+### Fluid levels
+
+- Check the brake fluid, the engine oil and the coolant, and show where the washer fluid and the engine oil are added.
 - Know how to check the oil level. With the engine off and the car on level ground, pull out the dipstick, wipe it, put it back in, and pull it out again. The oil must be between the minimum and maximum marks.
 - Know what the coolant is and where it is. The coolant is the liquid that cools the engine. It is in the expansion tank under the hood, and with the engine cold its level must be between the minimum and maximum marks.
+- The brake fluid is in its reservoir under the hood, and its level must be between the minimum and maximum marks.
 
-**Before the car moves.** Every time the car leaves a standstill, look in the mirrors and then turn your head and look out the side window. Look toward the side traffic could come from, which is the left when the car stands on the right. Do it even in an empty parking lot, and even when you are going straight ahead. The examiner judges whether you make the check, not whether the way was clear. If the examiner stops you after a start, this check is the first thing to correct.
+### Lights
+
+- Check the general condition of the lights and reflectors.
+- Switch on the low beams, the high beams, the turn signals, the hazard lights, the front fog lights and the rear fog light.
+- Point out the indicator lights. The one for the high beams is blue.
+- Set the headlight leveling control for the car's load.
+- The rear fog light is for fog with visibility under 50 meters, heavy rain and heavy snow.
+
+### Horn and wipers
+
+- Sound the horn once, briefly.
+- The wipers are not on the Ministry's sheet. Be ready to switch them on and off all the same.
+
+### Warning lights
+
+- Be ready to name each warning light and to say what you do when it comes on.
+- The oil light shows that the oil pressure is too low. Stop the engine at once.
+- The temperature light shows that the engine is overheating. Stop as soon as you safely can and let the engine cool.
+- The battery light shows that the alternator is not charging the battery. Have the car checked soon.
+- The seat belt light shows that someone has not fastened a seat belt.
+
+### Breakdowns and documents
+
+- If the car breaks down outside town, stop off the carriageway if you can and switch on the hazard lights.
+- Put on the reflective vest before you get out. Place the triangle at least 50 m behind the car, where it can be seen from 100 m.
+- Call roadside assistance. If someone is hurt, the emergency number is 112.
+- When you drive you carry the license, the registration document and the insurance certificate. At the test you carry the foglio rosa in place of the license.
+
+### New-driver rules
+
+- For the first three years after the license, the limit is 100 km/h on the autostrada and 90 km/h on a main extra-urban road.
+- For the first three years the alcohol limit is zero.
 
 ## Part 2: the maneuvers
 
@@ -1890,6 +1940,10 @@ The examiner names a point, and you bring the car to a stop exactly there. An
 emergency stop (*frenata di emergenza*) may also be asked for, but it is
 optional.
 
+- For the stop at a given point, look in the mirrors, slow down gradually, and stop level with the point, neither short of it nor past it.
+- Ask your instructor how the examiners want the emergency stop done, and practice it in the test car.
+- The hill start is not on the Ministry's sheet. To move off uphill, hold the car on the parking brake, select first gear, and make the checks. Lift the clutch until the car begins to pull, then release the parking brake without rolling back.
+
 ## Part 3: driving in traffic
 
 You drive for 25 minutes on roads the office chooses, in ordinary traffic, and
@@ -1919,6 +1973,51 @@ The Ministry's examination sheet lists moving off first among the items of drivi
 - Move off only then, smoothly.
 - Looking in the mirrors alone is a mistake, even when the way is clear. The examiner judges the check, not the result.
 
+### Straight roads and oncoming traffic
+
+- Keep to the right of your lane, and in the right lane where there are several.
+- Keep a safe distance from the vehicle ahead, keep to the limit, and adapt your speed to the traffic and the road.
+- On a narrow road, slow down and move as far to the right as you can when a vehicle comes the other way.
+- If a parked car, roadworks or another obstacle is on your side, stop and let the oncoming vehicles through.
+
+### Curves
+
+- Slow down and select the gear before the curve, not inside it.
+- Keep to the right, without cutting the curve or drifting wide.
+- Do not pass where you cannot see far enough ahead.
+
+### Junctions
+
+- At a junction with no signs, slow down, look both ways and yield to vehicles from the right.
+- At a STOP sign, stop completely at the line even when no one is coming, and yield to both sides.
+- At a yield sign, slow down and yield to both sides. Stop only when yielding requires it.
+- When the light turns yellow, stop before the line if you can do so without danger.
+
+### Turns and lane changes
+
+- For every turn, look in the mirrors, signal in good time and slow down.
+- To turn right, keep close to the right edge and turn into the right lane.
+- To turn left on a two-way road, move toward the center of the carriageway. On a one-way road, keep to the left edge.
+- Turning left, yield to oncoming vehicles and to vehicles from the right, unless a sign says otherwise.
+- Yield to pedestrians crossing the road you are entering.
+- To change lanes, look in the mirrors, signal, turn your head to check the blind spot, and yield to vehicles already in that lane.
+
+### The autostrada
+
+- To join, use the acceleration lane to bring your speed up to that of the traffic.
+- Signal left, look in the left mirror, turn your head, and yield to the vehicles already on the carriageway.
+- Keep to the right. As a new driver your limit is 100 km/h.
+- To leave, move to the right lane in good time, signal right, and enter the deceleration lane at its beginning. Slow down in that lane, not on the carriageway.
+- Never reverse or stop on the carriageway after missing an exit.
+
+### Passing and being passed
+
+- Before you pass, check that passing is allowed there, that the road ahead is clear far enough, and that no one is passing you.
+- Signal left, pass with enough room to the side, then signal right and move back without cutting in.
+- To get past parked cars, wait for oncoming vehicles first if you must enter their lane, and leave room for a door that may open.
+- Pass a cyclist with a wide gap to the side, at least 1.5 meters where the road allows it. Stay behind until there is room.
+- When a vehicle passes you, keep to the right edge and do not accelerate.
+
 ### Roundabouts
 
 The circular gives examiners exact rules for roundabouts, because they are where
@@ -1946,6 +2045,21 @@ candidates most often go wrong.
 ![!xl Back the way you came, from the left lane](review_media/roundabout-uturn-en.svg)
 
 - To go back the way you came, do as for a left exit and stay in the left lane until you have passed the left exit. Then signal right, move to the right lane and leave by the road you came from. The circular does not describe this case, which follows from its rule for a left exit.
+
+### Crossings, stops, hills and tunnels
+
+- At a pedestrian crossing, slow down and yield to pedestrians who are crossing or are about to cross. Never pass a vehicle that has stopped for them.
+- At a railroad crossing, stop when the red lights flash or the barriers start to come down. Start to cross only when you can clear the tracks.
+- At a bus stop, watch for people crossing and for a bus pulling out.
+- When a tram is stopped in the middle of the road with no safety island, stop and let the passengers get on and off.
+- On a long descent, select a low gear and let the engine hold the car. Never go down in neutral.
+- Before a tunnel, switch on the low beams. Keep your distance and do not stop inside.
+
+### Stopping and getting out
+
+- To pull over, look in the mirrors, signal right, and stop close to the right edge where stopping is allowed.
+- When the test ends, apply the parking brake, select first gear and turn off the engine.
+- Before you open the door, look in the left mirror and turn your head. Open it only when no vehicle or cyclist is coming.
 
 ## What the examiner judges
 
@@ -2109,7 +2223,11 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 L'esaminatore osserva come prepari l'auto, come farebbe un conducente attento. L'esaminatore può anche fare domande a voce. Preparati a riconoscere ogni spia del cruscotto e a dire che cosa fai quando si accende. Preparati a descrivere ogni controllo dell'elenco qui sotto. Preparati a dire i limiti che valgono per i neopatentati, e che cosa fai se l'auto ha un guasto.
 
-L'elenco segue la scheda d'esame del Ministero per la categoria B, allegata alla circolare 18501 del 7 settembre 2017. I primi cinque controlli si fanno in ogni esame.
+Gli argomenti qui sotto seguono la scheda d'esame del Ministero per la categoria B, allegata alla circolare 18501 del 7 settembre 2017. Il primo argomento si controlla in ogni esame. Dei sei successivi, l'esaminatore ne sceglie almeno due a caso. Gli ultimi tre sono domande che l'esaminatore può fare a voce.
+
+**Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Se l'esaminatore ti ferma dopo una partenza, questo controllo è la prima cosa da correggere.
+
+### Sedile, specchi, cintura e porte
 
 - Regola il sedile. Regola la distanza dai pedali e dal volante, poi l'altezza e l'inclinazione dello schienale.
 - Regola lo specchio interno, lo specchio sinistro e lo specchio destro.
@@ -2117,18 +2235,64 @@ L'elenco segue la scheda d'esame del Ministero per la categoria B, allegata alla
 - Regola il poggiatesta, in altezza e in inclinazione.
 - Controlla che le porte e il bagagliaio siano chiusi. Sappi dov'è la spia delle porte aperte, come funziona la sicura per bambini e come si apre il cofano.
 
-**I controlli scelti a caso.** L'esaminatore sceglie poi almeno due dei sei gruppi qui sotto. Preparati a eseguire o descrivere ogni voce.
+### Pneumatici
 
-- Pneumatici. Controlla a vista il battistrada e la pressione, e che sui fianchi non ci siano tagli o rigonfiamenti. Sappi dove è indicata la pressione consigliata, e che la misura degli pneumatici deve corrispondere a quella della carta di circolazione. Sappi se l'auto ha la ruota di scorta, il ruotino o il kit di riparazione.
-- Sterzo. Indica i comandi posti sul volante, e controlla che lo sterzo non abbia movimenti anomali.
-- Freni. Controlla che il pedale del freno non abbia corsa a vuoto, individua e aziona il freno di stazionamento, e indica le spie dell'impianto frenante.
-- Livelli. Controlla il liquido dei freni, l'olio del motore e il liquido di raffreddamento, e indica dove si rabboccano il liquido lavavetri e l'olio del motore.
-- Luci. Controlla lo stato generale di fari e catadiottri. Accendi gli anabbaglianti, gli abbaglianti, gli indicatori di direzione, le luci di emergenza, i fendinebbia e la luce posteriore per nebbia. Indica le spie delle luci e degli abbaglianti, e regola l'assetto dei fari in base al carico.
-- Avvisatore acustico. Azionalo.
+- Controlla a vista il battistrada e la pressione, e che sui fianchi non ci siano tagli o rigonfiamenti.
+- Sappi dove è indicata la pressione consigliata, e che la misura degli pneumatici deve corrispondere a quella della carta di circolazione.
+- Sappi se l'auto ha la ruota di scorta, il ruotino o il kit di riparazione.
+- Il battistrada di uno pneumatico per auto deve avere almeno 1,6 mm di profondità, e la pressione si controlla a pneumatici freddi.
+
+### Sterzo
+
+- Indica i comandi posti sul volante.
+- Controlla che lo sterzo non abbia movimenti anomali. Gira leggermente il volante da una parte e dall'altra.
+
+### Freni
+
+- Controlla che il pedale del freno non abbia corsa a vuoto. Premilo a veicolo fermo, e deve opporre resistenza subito.
+- Individua e aziona il freno di stazionamento.
+- Indica la spia dei freni. È rossa e segnala un'anomalia dell'impianto frenante, come pastiglie consumate o un livello basso del liquido dei freni.
+- Se si accende mentre sei in autostrada, fermati nella corsia di emergenza o in una piazzola e chiama il soccorso stradale.
+
+### Livelli
+
+- Controlla il liquido dei freni, l'olio del motore e il liquido di raffreddamento, e indica dove si rabboccano il liquido lavavetri e l'olio del motore.
 - Sappi come si controlla il livello dell'olio. A motore spento e con l'auto in piano, estrai l'astina, puliscila, reinseriscila ed estraila di nuovo. L'olio deve essere tra i segni di minimo e di massimo.
 - Sappi che cos'è il liquido di raffreddamento e dove si trova. Il liquido di raffreddamento è il liquido che raffredda il motore. Si trova nella vaschetta di espansione sotto il cofano, e a motore freddo il livello deve essere tra i segni di minimo e di massimo.
+- Il liquido dei freni è nella sua vaschetta sotto il cofano, e il livello deve essere tra i segni di minimo e di massimo.
 
-**Prima che l'auto si muova.** Ogni volta che l'auto parte da ferma, guarda negli specchi e poi gira la testa e guarda dal finestrino laterale. Guarda dal lato da cui può arrivare il traffico, che è il sinistro quando l'auto è ferma a destra. Fallo anche in un parcheggio vuoto, e anche quando vai dritto. L'esaminatore valuta se fai il controllo, non se la via era libera. Se l'esaminatore ti ferma dopo una partenza, questo controllo è la prima cosa da correggere.
+### Luci
+
+- Controlla lo stato generale di fari e catadiottri.
+- Accendi gli anabbaglianti, gli abbaglianti, gli indicatori di direzione, le luci di emergenza, i fendinebbia e la luce posteriore per nebbia.
+- Indica le spie delle luci. Quella degli abbaglianti è blu.
+- Regola l'assetto dei fari in base al carico.
+- La luce posteriore per nebbia serve con nebbia e visibilità inferiore a 50 metri, con pioggia intensa e con fitta nevicata.
+
+### Clacson e tergicristallo
+
+- Aziona l'avvisatore acustico una volta, brevemente.
+- Il tergicristallo non è nella scheda del Ministero. Preparati comunque ad azionarlo e a spegnerlo.
+
+### Spie
+
+- Preparati a riconoscere ogni spia e a dire che cosa fai quando si accende.
+- La spia dell'olio indica una pressione dell'olio insufficiente. Spegni subito il motore.
+- La spia della temperatura indica che il motore si sta surriscaldando. Fermati appena puoi farlo in sicurezza e lascia raffreddare il motore.
+- La spia della batteria indica che l'alternatore non carica la batteria. Fai controllare l'auto al più presto.
+- La spia delle cinture indica che qualcuno non ha allacciato la cintura.
+
+### Guasti e documenti
+
+- Se l'auto ha un guasto fuori città, fermati fuori dalla carreggiata se puoi e accendi le luci di emergenza.
+- Indossa il giubbotto riflettente prima di scendere. Metti il triangolo ad almeno 50 m dietro l'auto, dove sia visibile da 100 m.
+- Chiama il soccorso stradale. Se c'è un ferito, il numero di emergenza è il 112.
+- Quando guidi porti con te la patente, la carta di circolazione e il certificato di assicurazione. All'esame porti il foglio rosa al posto della patente.
+
+### Regole per i neopatentati
+
+- Per i primi tre anni dalla patente, il limite è 100 km/h in autostrada e 90 km/h sulle strade extraurbane principali.
+- Per i primi tre anni il limite di alcol è zero.
 
 ## Seconda fase: le manovre
 
@@ -2194,6 +2358,10 @@ di nuovo dal posto.
 L'esaminatore indica un punto, e tu fermi l'auto esattamente lì. Può esserti
 chiesta anche una frenata di emergenza, ma è facoltativa.
 
+- Per la frenata di precisione, guarda negli specchi, rallenta gradualmente, e fermati all'altezza del punto, né prima né oltre.
+- Chiedi all'istruttore come gli esaminatori vogliono la frenata di emergenza, e provala sull'auto d'esame.
+- La partenza in salita non è nella scheda del Ministero. Per partire in salita, tieni l'auto con il freno a mano, inserisci la prima, e fai i controlli. Alza la frizione finché l'auto comincia a tirare, poi togli il freno a mano senza arretrare.
+
 ## Terza fase: la guida nel traffico
 
 Guidi per 25 minuti su strade scelte dall'ufficio, nel traffico normale,
@@ -2223,6 +2391,51 @@ La scheda d'esame del Ministero mette la partenza da fermo al primo posto tra le
 - Solo allora parti, con dolcezza.
 - Guardare solo negli specchi è un errore, anche quando la via è libera. L'esaminatore valuta il controllo, non il risultato.
 
+### Rettilinei e veicoli dal senso opposto
+
+- Tieniti a destra nella tua corsia, e nella corsia di destra dove ce ne sono più di una.
+- Mantieni la distanza di sicurezza dal veicolo che precede, rispetta il limite, e adegua la velocità al traffico e alla strada.
+- In una strada stretta, rallenta e spostati il più possibile a destra quando arriva un veicolo di fronte.
+- Se un'auto in sosta, un cantiere o un altro ostacolo è dalla tua parte, fermati e lascia passare i veicoli che arrivano di fronte.
+
+### Curve
+
+- Rallenta e scegli la marcia prima della curva, non dentro.
+- Tieniti a destra, senza tagliare la curva e senza allargarti.
+- Non sorpassare dove non vedi abbastanza lontano.
+
+### Incroci
+
+- A un incrocio senza segnali, rallenta, guarda da entrambi i lati e dai la precedenza ai veicoli da destra.
+- Allo STOP, fermati completamente alla linea anche se non arriva nessuno, e dai la precedenza da entrambi i lati.
+- Al segnale di dare precedenza, rallenta e dai la precedenza da entrambi i lati. Fermati solo quando la precedenza lo richiede.
+- Quando il semaforo diventa giallo, fermati prima della linea se puoi farlo senza creare pericolo.
+
+### Svolte e cambi di corsia
+
+- Per ogni svolta, guarda negli specchi, metti la freccia per tempo e rallenta.
+- Per svoltare a destra, tieniti vicino al margine destro ed entra nella corsia di destra.
+- Per svoltare a sinistra su una strada a doppio senso, spostati verso il centro della carreggiata. Su una strada a senso unico, tieniti sul margine sinistro.
+- Svoltando a sinistra, dai la precedenza ai veicoli di fronte e a quelli da destra, salvo diversa segnalazione.
+- Dai la precedenza ai pedoni che attraversano la strada in cui entri.
+- Per cambiare corsia, guarda negli specchi, metti la freccia, gira la testa per controllare l'angolo cieco, e dai la precedenza ai veicoli già in quella corsia.
+
+### Autostrada
+
+- Per entrare, usa la corsia di accelerazione per portarti alla velocità del traffico.
+- Metti la freccia a sinistra, guarda nello specchio sinistro, gira la testa, e dai la precedenza ai veicoli già sulla carreggiata.
+- Tieniti a destra. Da neopatentato il tuo limite è 100 km/h.
+- Per uscire, portati per tempo nella corsia di destra, metti la freccia a destra, ed entra nella corsia di decelerazione dal suo inizio. Rallenta in quella corsia, non sulla carreggiata.
+- Non fare mai retromarcia e non fermarti sulla carreggiata dopo aver mancato un'uscita.
+
+### Sorpasso
+
+- Prima di sorpassare, controlla che lì il sorpasso sia consentito, che la strada davanti sia libera abbastanza a lungo, e che nessuno ti stia sorpassando.
+- Metti la freccia a sinistra, sorpassa tenendo una distanza laterale adeguata, poi metti la freccia a destra e rientra senza stringere.
+- Per superare auto in sosta, aspetta prima i veicoli di fronte se devi invadere la loro corsia, e lascia spazio per una portiera che può aprirsi.
+- Sorpassa un ciclista con un'ampia distanza laterale, almeno 1,5 metri dove la strada lo consente. Resta dietro finché non c'è spazio.
+- Quando un veicolo ti sorpassa, tieniti sul margine destro e non accelerare.
+
 ### Le rotatorie
 
 La circolare dà agli esaminatori regole precise per le rotatorie, perché è lì
@@ -2250,6 +2463,21 @@ che i candidati sbagliano più spesso.
 ![!xl Tornare indietro, dalla corsia di sinistra](review_media/roundabout-uturn-it.svg)
 
 - Per tornare indietro, fai come per l'uscita a sinistra e resta nella corsia di sinistra finché non hai superato l'uscita a sinistra. Poi segnala a destra, spostati nella corsia di destra ed esci dalla strada da cui sei arrivato. La circolare non descrive questo caso, che segue dalla sua regola per l'uscita a sinistra.
+
+### Attraversamenti, fermate, pendenze e gallerie
+
+- A un attraversamento pedonale, rallenta e dai la precedenza ai pedoni che attraversano o che stanno per attraversare. Non sorpassare mai un veicolo che si è fermato per loro.
+- A un passaggio a livello, fermati quando le luci rosse lampeggiano o le barriere cominciano ad abbassarsi. Impegnalo solo se puoi liberare i binari.
+- A una fermata dell'autobus, fai attenzione a chi attraversa e a un autobus che riparte.
+- Quando un tram è fermo al centro della strada senza salvagente, fermati e lascia salire e scendere i passeggeri.
+- In una lunga discesa, inserisci una marcia bassa e lascia che il motore trattenga l'auto. Non scendere mai in folle.
+- Prima di una galleria, accendi gli anabbaglianti. Mantieni la distanza e non fermarti all'interno.
+
+### Fermarsi e scendere
+
+- Per accostare, guarda negli specchi, metti la freccia a destra, e fermati vicino al margine destro dove la fermata è consentita.
+- Alla fine dell'esame, inserisci il freno a mano, inserisci la prima e spegni il motore.
+- Prima di aprire la porta, guarda nello specchio sinistro e gira la testa. Aprila solo quando non arriva nessun veicolo o ciclista.
 
 ## Che cosa valuta l'esaminatore
 
@@ -2446,6 +2674,7 @@ async function loadAbridged() {
 function reviewEntry(topic) {
   return topic === KEY_POINTS ? keyPointsEntry()
        : topic === DRIVING_TEST ? drivingTestEntry()
+       : isDrivePage(topic) ? driveNotesEntry(topic)
        : topicReviews[topic];
 }
 function reviewFor(topic, lang = contentLang()) {
@@ -3043,7 +3272,7 @@ function renderReviewBody() {
   if (!reviewBody || !md) return;
   // The title follows the toggle too, not just the body.
   const titleEl = document.getElementById('review-title');
-  if (titleEl && (reviewTopic === KEY_POINTS || reviewTopic === DRIVING_TEST)) {
+  if (titleEl && (reviewTopic === KEY_POINTS || isDrivePage(reviewTopic))) {
     titleEl.textContent = t(reviewTopic === KEY_POINTS ? 'keypoints.title' : 'drivetest.title');
     titleEl.title = '';
   } else if (titleEl) {
@@ -3081,7 +3310,7 @@ function renderReviewBody() {
       h.insertAdjacentElement('afterend', b);
     });
   }
-  if (reviewTopic === DRIVING_TEST) { addDriveTestSpeak(reviewBody); addDriveTestFlags(reviewBody); }
+  if (isDrivePage(reviewTopic)) { addDriveTestSpeak(reviewBody); addDriveTestFlags(reviewBody); }
   // The standing line (shown only when opened from a card) follows the toggle.
   const noteTxt = document.querySelector('#review-note .review-note-text');
   if (noteTxt) noteTxt.textContent = t(reviewLang === 'it' ? 'review.noteIt' : 'review.noteEn');
@@ -3127,7 +3356,7 @@ function openReview(topic, opts = {}) {
   // level (20261029x, maintainer): it carries the Italian key words in
   // parentheses, so English is the face that teaches both.
   reviewLang  = browserPrefersItalian() ? 'it'
-              : topic === KEY_POINTS || topic === DRIVING_TEST ? 'en'
+              : topic === KEY_POINTS || isDrivePage(topic) ? 'en'
               : currentLevel === EXAM_LEVEL ? 'it' : 'en';
   const langBox  = document.getElementById('review-lang');
   const bothLangs = !!reviewFor(topic, 'en') && !!reviewFor(topic, 'it');
@@ -11423,6 +11652,24 @@ const DP_SEC = {
   stop:  { en: 'Stopping at a given point', it: 'La frenata di precisione' },
   part3: { en: 'Part 3: driving in traffic', it: 'Terza fase: la guida nel traffico' },
   round: { en: 'Roundabouts', it: 'Le rotatorie' },
+  seat:   { en: 'Seat, mirrors, belt and doors', it: 'Sedile, specchi, cintura e porte' },
+  tires:  { en: 'Tires', it: 'Pneumatici' },
+  steer:  { en: 'Steering', it: 'Sterzo' },
+  brakes: { en: 'Brakes', it: 'Freni' },
+  fluids: { en: 'Fluid levels', it: 'Livelli' },
+  lights: { en: 'Lights', it: 'Luci' },
+  horn:   { en: 'Horn and wipers', it: 'Clacson e tergicristallo' },
+  warn:   { en: 'Warning lights', it: 'Spie' },
+  brk:    { en: 'Breakdowns and documents', it: 'Guasti e documenti' },
+  neo:    { en: 'New-driver rules', it: 'Regole per i neopatentati' },
+  straight: { en: 'Straight roads and oncoming traffic', it: 'Rettilinei e veicoli dal senso opposto' },
+  curve:  { en: 'Curves', it: 'Curve' },
+  junction: { en: 'Junctions', it: 'Incroci' },
+  turns:  { en: 'Turns and lane changes', it: 'Svolte e cambi di corsia' },
+  aut:    { en: 'The autostrada', it: 'Autostrada' },
+  pass:   { en: 'Passing and being passed', it: 'Sorpasso' },
+  special: { en: 'Crossings, stops, hills and tunnels', it: 'Attraversamenti, fermate, pendenze e gallerie' },
+  out:    { en: 'Stopping and getting out', it: 'Fermarsi e scendere' },
   judges: { en: 'What the examiner judges', it: "Che cosa valuta l'esaminatore" },
   ends:  { en: 'What ends the test at once', it: "Che cosa conclude subito l'esame" },
 };
@@ -12401,31 +12648,31 @@ const DRIVE_TAGS = {
   aloud:  ['Questions asked aloud', 'Domande a voce'],
 };
 const DRIVE_TOPICS = [
-  { id: 't-seat', part: '1', tag: 'every', sec: 'part1', en: 'Seat, mirrors, belt and doors', it: 'Sedile, specchi, cintura e porte', cards: ['p1-sedile', 'p1-poggiatesta', 'p1-cintura', 'p1-porte', 'p1-sicura', 'p1-cofano'] },
-  { id: 't-tires', part: '1', tag: 'random', sec: 'part1', en: 'Tires', it: 'Pneumatici', cards: ['p1-gomme', 'p1-gomme-misura', 'p1-gomme-pressione', 'p1-scorta'] },
-  { id: 't-steer', part: '1', tag: 'random', sec: 'part1', en: 'Steering', it: 'Sterzo', cards: ['p1-volante-comandi', 'p1-sterzo'] },
-  { id: 't-brakes', part: '1', tag: 'random', sec: 'part1', en: 'Brakes', it: 'Freni', cards: ['p1-freno-pedale', 'p1-freno-mano', 'p1-spia-freni', 'p1-freni-aut'] },
-  { id: 't-fluids', part: '1', tag: 'random', sec: 'part1', en: 'Fluid levels', it: 'Livelli', cards: ['p1-olio', 'p1-olio-rabbocco', 'p1-raffr', 'p1-liq-freni', 'p1-lavavetri'] },
-  { id: 't-lights', part: '1', tag: 'random', sec: 'part1', en: 'Lights', it: 'Luci', cards: ['p1-anabb', 'p1-abb', 'p1-spia-abb', 'p1-freccia', 'p1-quattro', 'p1-fendi', 'p1-retronebbia', 'p1-fari-stato', 'p1-fari-assetto'] },
-  { id: 't-horn', part: '1', tag: 'random', sec: 'part1', en: 'Horn and wipers', it: 'Clacson e tergicristallo', cards: ['p1-clacson', 'p1-tergi'] },
-  { id: 't-warn', part: '1', tag: 'aloud', sec: 'part1', en: 'Warning lights', it: 'Spie', cards: ['p1-spia-olio', 'p1-spia-temp', 'p1-spia-batt', 'p1-spia-cinture'] },
-  { id: 't-break', part: '1', tag: 'aloud', sec: 'part1', en: 'Breakdowns and documents', it: 'Guasti e documenti', cards: ['p1-guasto', 'p1-chi-chiama', 'p1-giubbotto', 'p1-documenti'] },
-  { id: 't-neo', part: '1', tag: 'aloud', sec: 'part3', en: 'New-driver rules', it: 'Regole per i neopatentati', cards: ['p1-neo-aut', 'p1-neo-princ', 'p1-neo-tempo', 'p1-neo-alcol'] },
+  { id: 't-seat', part: '1', tag: 'every', sec: 'seat', en: 'Seat, mirrors, belt and doors', it: 'Sedile, specchi, cintura e porte', cards: ['p1-sedile', 'p1-poggiatesta', 'p1-cintura', 'p1-porte', 'p1-sicura', 'p1-cofano'] },
+  { id: 't-tires', part: '1', tag: 'random', sec: 'tires', en: 'Tires', it: 'Pneumatici', cards: ['p1-gomme', 'p1-gomme-misura', 'p1-gomme-pressione', 'p1-scorta'] },
+  { id: 't-steer', part: '1', tag: 'random', sec: 'steer', en: 'Steering', it: 'Sterzo', cards: ['p1-volante-comandi', 'p1-sterzo'] },
+  { id: 't-brakes', part: '1', tag: 'random', sec: 'brakes', en: 'Brakes', it: 'Freni', cards: ['p1-freno-pedale', 'p1-freno-mano', 'p1-spia-freni', 'p1-freni-aut'] },
+  { id: 't-fluids', part: '1', tag: 'random', sec: 'fluids', en: 'Fluid levels', it: 'Livelli', cards: ['p1-olio', 'p1-olio-rabbocco', 'p1-raffr', 'p1-liq-freni', 'p1-lavavetri'] },
+  { id: 't-lights', part: '1', tag: 'random', sec: 'lights', en: 'Lights', it: 'Luci', cards: ['p1-anabb', 'p1-abb', 'p1-spia-abb', 'p1-freccia', 'p1-quattro', 'p1-fendi', 'p1-retronebbia', 'p1-fari-stato', 'p1-fari-assetto'] },
+  { id: 't-horn', part: '1', tag: 'random', sec: 'horn', en: 'Horn and wipers', it: 'Clacson e tergicristallo', cards: ['p1-clacson', 'p1-tergi'] },
+  { id: 't-warn', part: '1', tag: 'aloud', sec: 'warn', en: 'Warning lights', it: 'Spie', cards: ['p1-spia-olio', 'p1-spia-temp', 'p1-spia-batt', 'p1-spia-cinture'] },
+  { id: 't-break', part: '1', tag: 'aloud', sec: 'brk', en: 'Breakdowns and documents', it: 'Guasti e documenti', cards: ['p1-guasto', 'p1-chi-chiama', 'p1-giubbotto', 'p1-documenti'] },
+  { id: 't-neo', part: '1', tag: 'aloud', sec: 'neo', en: 'New-driver rules', it: 'Regole per i neopatentati', cards: ['p1-neo-aut', 'p1-neo-princ', 'p1-neo-tempo', 'p1-neo-alcol'] },
   { id: 't-rev', part: '2', sec: 'rev', en: 'Reversing', it: 'Retromarcia', cards: ['p2-retro-linea', 'p2-retro-curva', 'p2-retro-sinistra'] },
   { id: 't-turn', part: '2', sec: 'turn', en: 'Turning around', it: 'Inversione di marcia', cards: ['p2-inversione'] },
   { id: 't-park', part: '2', sec: 'park', en: 'Parking', it: 'Parcheggio', cards: ['p2-park-linea', 'p2-park-pettine', 'p2-park-spina', 'p2-park-retro', 'p2-park-pendenza', 'p2-esca'] },
   { id: 't-stop', part: '2', sec: 'stop', en: 'Stops and the hill start', it: 'Frenate e partenza in salita', cards: ['p2-precisione', 'p2-emergenza', 'p2-salita'] },
   { id: 't-off', part: '3', sec: 'off', en: 'Moving off', it: 'Partenza da fermo', cards: ['dir-avanti', 'dir-riparta', 'sit-secondaria'] },
-  { id: 't-straight', part: '3', sec: 'part3', en: 'Straight roads and oncoming traffic', it: 'Rettilinei e veicoli dal senso opposto', cards: ['dir-dritto', 'sit-posizione', 'sit-stretto'] },
-  { id: 't-curve', part: '3', sec: 'part3', en: 'Curves', it: 'Curve', cards: ['sit-curva'] },
-  { id: 't-junction', part: '3', sec: 'part3', en: 'Junctions', it: 'Incroci', cards: ['sit-incrocio', 'sit-stop', 'sit-precedenza', 'sit-giallo'] },
-  { id: 't-turns', part: '3', sec: 'part3', en: 'Turns and lane changes', it: 'Svolte e cambi di corsia', cards: ['dir-destra', 'dir-sinistra', 'dir-prossima', 'dir-semaforo', 'dir-indicazioni', 'dir-corsia'] },
-  { id: 't-aut', part: '3', sec: 'part3', en: 'The autostrada', it: 'Autostrada', cards: ['dir-entri', 'dir-esca'] },
-  { id: 't-pass', part: '3', sec: 'part3', en: 'Passing and being passed', it: 'Sorpasso', cards: ['sit-sorpasso', 'sit-ostacolo', 'sit-ciclista', 'sit-sorpassato'] },
+  { id: 't-straight', part: '3', sec: 'straight', en: 'Straight roads and oncoming traffic', it: 'Rettilinei e veicoli dal senso opposto', cards: ['dir-dritto', 'sit-posizione', 'sit-stretto'] },
+  { id: 't-curve', part: '3', sec: 'curve', en: 'Curves', it: 'Curve', cards: ['sit-curva'] },
+  { id: 't-junction', part: '3', sec: 'junction', en: 'Junctions', it: 'Incroci', cards: ['sit-incrocio', 'sit-stop', 'sit-precedenza', 'sit-giallo'] },
+  { id: 't-turns', part: '3', sec: 'turns', en: 'Turns and lane changes', it: 'Svolte e cambi di corsia', cards: ['dir-destra', 'dir-sinistra', 'dir-prossima', 'dir-semaforo', 'dir-indicazioni', 'dir-corsia'] },
+  { id: 't-aut', part: '3', sec: 'aut', en: 'The autostrada', it: 'Autostrada', cards: ['dir-entri', 'dir-esca'] },
+  { id: 't-pass', part: '3', sec: 'pass', en: 'Passing and being passed', it: 'Sorpasso', cards: ['sit-sorpasso', 'sit-ostacolo', 'sit-ciclista', 'sit-sorpassato'] },
   { id: 't-round', part: '3', sec: 'round', en: 'Roundabouts', it: 'Rotatorie', cards: ['dir-rot1', 'dir-rot2', 'dir-rot3'] },
-  { id: 't-special', part: '3', sec: 'part3', en: 'Crossings, stops, hills and tunnels', it: 'Attraversamenti, fermate, pendenze e gallerie', cards: ['sit-pedoni', 'sit-pl', 'sit-tram', 'sit-discesa', 'sit-galleria'] },
-  { id: 't-out', part: '3', sec: 'part3', en: 'Stopping and getting out', it: 'Fermarsi e scendere', cards: ['dir-accosti', 'dir-fermi-qui', 'dir-spenga'] },
-  { id: 't-corr-stop', part: 'x', sec: 'how', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
+  { id: 't-special', part: '3', sec: 'special', en: 'Crossings, stops, hills and tunnels', it: 'Attraversamenti, fermate, pendenze e gallerie', cards: ['sit-pedoni', 'sit-pl', 'sit-tram', 'sit-discesa', 'sit-galleria'] },
+  { id: 't-out', part: '3', sec: 'out', en: 'Stopping and getting out', it: 'Fermarsi e scendere', cards: ['dir-accosti', 'dir-fermi-qui', 'dir-spenga'] },
+  { id: 't-corr-stop', part: 'x', sec: 'how', enOnly: 'If you do not understand, or the examiner stops you', en: 'When the examiner stops you', it: 'Quando l\u2019esaminatore ti ferma', cards: ['corr-capito', 'corr-si-fermi', 'corr-errore', 'corr-ripeta', 'corr-riprovi', 'corr-non-superato'] },
   { id: 't-corr-what', part: 'x', sec: 'judges', en: 'What the examiner corrects', it: 'Che cosa corregge l\u2019esaminatore', cards: ['corr-sinistra', 'corr-testa', 'corr-freccia', 'corr-piano', 'corr-precedenza'] },
 ];
 function driveTopic(id) { return DRIVE_TOPICS.find(x => x.id === id); }
@@ -12505,9 +12752,52 @@ function driveDeckCounts() {
 // A topic's notes: the driving test page in the notes overlay, opened at the
 // topic's section. The overlay sits over the drill, which stays as it was.
 function openDriveNotes(topicId) {
-  const tp = driveTopic(topicId), sec = tp && DP_SEC[tp.sec];
-  drivingTestEntry();
-  openReview(DRIVING_TEST, sec ? { scrollToHeading: { en: sec.en, it: sec.it } } : {});
+  if (!driveNotesEntry(driveNotesKey(topicId))) { openDrivingTest(); return; }
+  openReview(driveNotesKey(topicId));
+}
+// Each topic has a notes page of its own (20261105e, maintainer: with the
+// cards divided by topic, the concepts are divided too). A page is the
+// topic's section of the driving test page, cut out of DRIVING_TEST_MD in
+// both languages, so the text has ONE source and the inline page and the
+// topic pages cannot drift apart. The halves pair block for block by
+// position, as the whole page does. An English-only section may follow (the
+// examiner's lines, under their own heading so the 🔊 is added).
+const DRIVE_NOTES_PREFIX = '__drive:';
+function driveNotesKey(topicId) { return DRIVE_NOTES_PREFIX + topicId; }
+function isDrivePage(topic) { return topic === DRIVING_TEST || (typeof topic === 'string' && topic.startsWith(DRIVE_NOTES_PREFIX)); }
+function driveSection(md, name) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  let at = -1, level = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(/^(#{2,3}) (.*)$/);
+    if (m && m[2].trim().startsWith(name)) { at = i; level = m[1].length; break; }
+  }
+  if (at < 0) return '';
+  const out = [lines[at]];
+  for (let i = at + 1; i < lines.length; i++) {
+    const m = lines[i].match(/^(#{2,3}) /);
+    if (m && m[1].length <= level) break;
+    out.push(lines[i]);
+  }
+  return out.join('\n').trim();
+}
+const _driveNotes = {};
+function driveNotesEntry(key) {
+  if (_driveNotes[key]) return _driveNotes[key];
+  const tp = driveTopic(key.slice(DRIVE_NOTES_PREFIX.length)), sec = tp && DP_SEC[tp.sec];
+  if (!sec) return null;
+  let en = driveSection(DRIVING_TEST_MD.en, sec.en);
+  const it = driveSection(DRIVING_TEST_MD.it, sec.it);
+  if (!en || !it) return null;
+  if (tp.enOnly) {
+    const extra = driveSection(DRIVING_TEST_MD.en, tp.enOnly);
+    if (extra) en += '\n\n## ' + DRIVE_DIRECTIONS_HEAD + '\n\n' + extra;
+  }
+  const out = { en, it, pairs: {} };
+  _driveNotes[key] = out;
+  const enBlocks = reviewBlocks(key, 'en');
+  reviewBlocks(key, 'it').forEach((b, i) => { if (enBlocks[i]) out.pairs[enBlocks[i].hash] = i; });
+  return out;
 }
 function renderDriveScreen() {
   const scr = ensureDriveScreen();
@@ -12674,7 +12964,7 @@ function foldDriveManeuvers(body) {
   let part = 0;
   [...body.children].forEach(el => {
     if (el.tagName === 'H3') { part++; return; }
-    if (el.tagName !== 'H4' || (part !== 3 && part !== 4)) return;
+    if (el.tagName !== 'H4' || part < 2 || part > 4) return;
     const box = document.createElement('details');
     box.className = 'dt-fold';
     const sum = document.createElement('summary');
