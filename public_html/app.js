@@ -12,7 +12,7 @@
 // ── Constants ────────────────────────────────────────────────────────
 // Build tag — keep in step with sw.js CACHE_VERSION so the visible footer
 // label tells you exactly which build is actually running.
-const APP_VERSION     = '20261107q';
+const APP_VERSION     = '20261107r';
 
 // Card figures whose drawing is busy enough that the default size leaves them
 // unreadable: a board of place names, a panel of opening hours, a three-light
@@ -1825,7 +1825,7 @@ the B road test ([circular 28819 of 19 September 2019](https://mit.gov.it/normat
 
 **What to bring.** Bring your foglio rosa and an identity document. A candidate from outside the EU must also show a valid residence permit (*permesso di soggiorno*), or the receipt for its application or renewal ([circular 41095 of 29 December 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
 
-**The result.** The examiner gives the result at the end, with the reason if you do not pass. If you pass, you receive your license there and then. If you do not pass, you may try again after one month, up to three times while your foglio rosa is valid.
+**The result.** The examiner gives the result at the end, with the reason if you do not pass. If you pass, you receive your license there and then. If you do not pass, you may try again after one month, up to three times while your foglio rosa is valid. The circular still gives the earlier figures, six months and two tests. The law has changed since.
 
 **The examiner's sheet.** You can read [the Ministry's examination sheet](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf) (PDF, in Italian), or [this app's English translation of it](https://patente.physyapps.com/files/road-test-sheet-english.pdf) (PDF). It lists what is checked in each of the three parts. Its use by examiners was suspended, so you will not be given one.
 
@@ -1874,7 +1874,7 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 ### Fluid levels
 
-- Check the brake fluid, the engine oil and the coolant, and show where the washer fluid and the engine oil are added.
+- Check the brake fluid, the engine oil and the coolant, and show where the washer fluid and the engine oil are added. The Ministry's instructions to examiners name the oil levels apart from the checks picked at random, so prepare this check as one that is always asked.
 - Know how to check the oil level. With the engine off and the car on level ground, pull out the dipstick, wipe it, put it back in, and pull it out again. The oil must be between the minimum and maximum marks.
 - Know what the coolant is and where it is. The coolant is the liquid that cools the engine. It is in the expansion tank under the hood, and with the engine cold its level must be between the minimum and maximum marks.
 - The brake fluid is in its reservoir under the hood, and its level must be between the minimum and maximum marks.
@@ -1901,7 +1901,7 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 
 ![!small Oil pressure: the oil can](domandeb_images/4590.jpeg)
 
-- The oil light shows that the oil pressure is too low. Stop the engine at once.
+- The oil light shows that the oil pressure is too low. Stop where it is safe and switch off the engine at once.
 
 ![!small Coolant temperature: thermometer over waves](domandeb_images/4588.jpeg)
 
@@ -1931,7 +1931,7 @@ The topics of this part follow the Ministry's examination sheet for category B, 
 - For the first three years after the license, the limit is 100 km/h on the autostrada and 90 km/h on a main extra-urban road.
 - For the first three years the alcohol limit is zero.
 - These are rules from the written test. The Ministry's instructions to examiners say that Part 1 is not an extension of the written test. An examiner may ask about them all the same.
-- By those instructions, a wrong answer to such a question is not by itself a reason to fail the road test. The road test is judged on the checks, the maneuvers and your driving.
+- By the Ministry's instructions to examiners, a wrong answer to such a question is not by itself a reason to fail the road test. The road test is judged on the checks, the maneuvers and your driving.
 - If you do not remember, it is fine to say so calmly: *Non lo ricordo con precisione.* Then give your whole attention to the next thing you are asked to do.
 
 ## Part 2: the maneuvers
@@ -2026,7 +2026,7 @@ far as the roads near the exam site allow.
 
 ### Moving off (*partenza da fermo*)
 
-The Ministry's examination sheet lists moving off first among the items of driving in traffic. It is judged from the first time the car moves. It applies every time the car leaves a standstill, from a parking space, after a stop in traffic and out of a side road. It applies in an empty parking lot as on the road, and when you are going straight ahead as when you turn.
+The Ministry's examination sheet lists moving off first among the items of driving in traffic. It is judged from the first time the car moves. It applies every time the car leaves a standstill, from a parking space, after a stop in traffic and out of a side road. It applies in an empty parking lot as on the road, and when you are going straight ahead as when you turn. For pulling out of a parking space, the circular tells examiners to verify with particular attention that you turn your head to see the blind spot directly.
 
 - Look in the interior mirror and the side mirrors.
 - Signal if you are leaving the edge of the road or a parking space.
@@ -2160,11 +2160,11 @@ following.
 - Going through a red light, or against a police officer's signal.
 - Going more than 40 km/h over the limit.
 - Driving on the wrong side of the road in a bend, over a crest, where you cannot see far enough, or on a divided road.
-- Passing in a bend, over a crest, where you cannot see, at a junction, at a level crossing, or a vehicle that is itself passing.
+- Passing in a bend, over a crest, where you cannot see, at a junction, or a vehicle that is itself passing. Also passing vehicles that are stopped or moving slowly at a level crossing, at a traffic light or in a line of traffic, when you must move into the oncoming lane to do it.
 - Passing badly, that is, too slowly, too close to the side, or without moving back to the right as soon as you can.
-- Reversing or driving the wrong way on the autostrada, or misusing its shoulder or its ramp lanes.
+- Turning around or driving the wrong way on the autostrada, or misusing its shoulder or its ramp lanes.
 - Not taking the greatest care at a level crossing.
-- Entering a junction you cannot clear.
+- Not stopping to let oncoming vehicles through where an obstacle or a mountain road leaves no room for both.
 - A collision caused by following too closely.
 - Driving without your seat belt, or using a phone.
 
@@ -2309,7 +2309,7 @@ per l'esame di guida della patente B ([circolare 28819 del 19 settembre 2019](ht
 
 **Che cosa portare.** Porta il foglio rosa e un documento di identità. Un candidato non comunitario deve mostrare anche un permesso di soggiorno in corso di validità, o la ricevuta della richiesta di rilascio o di rinnovo ([circolare 41095 del 29 dicembre 2022](https://www.patente.it/ecom.dll/noAjax?idc=4706)).
 
-**L'esito.** L'esaminatore comunica l'esito alla fine, con la motivazione se è negativo. Se superi l'esame, ricevi la patente subito. Se non lo superi, puoi riprovare dopo un mese, fino a tre volte entro la validità del foglio rosa.
+**L'esito.** L'esaminatore comunica l'esito alla fine, con la motivazione se è negativo. Se superi l'esame, ricevi la patente subito. Se non lo superi, puoi riprovare dopo un mese, fino a tre volte entro la validità del foglio rosa. La circolare riporta ancora le cifre precedenti, sei mesi e due prove. La legge è cambiata in seguito.
 
 **La scheda dell'esaminatore.** Puoi leggere [la scheda d'esame del Ministero](https://patente.physyapps.com/files/scheda-esame-pratico-guida-b.pdf) (PDF). Elenca che cosa si controlla in ognuna delle tre fasi. Il suo uso da parte degli esaminatori è stato sospeso, quindi non te ne verrà consegnata una.
 
@@ -2336,7 +2336,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 ![!xl La misura dello pneumatico, sul fianco e sulla carta di circolazione](review_media/tire-size-it.svg)
 
 - Controlla a vista il battistrada e la pressione, e che sui fianchi non ci siano tagli o rigonfiamenti.
-- La pressione consigliata è indicata nel libretto dell'auto e su un'etichetta sul bordo interno della porta del guidatore o sul montante. Su alcune auto l'etichetta è nello sportello del carburante. La misura degli pneumatici deve corrispondere a quella della carta di circolazione.
+- La pressione consigliata è indicata nel libretto di uso e manutenzione dell'auto e su un'etichetta sul bordo interno della porta del guidatore o sul montante. Su alcune auto l'etichetta è nello sportello del carburante. La misura degli pneumatici deve corrispondere a quella della carta di circolazione.
 - La carta di circolazione elenca le misure ammesse sotto *ELENCO PNEUMATICI AMMESSI*. Su un documento recente quella riga è nel riquadro 3.
 - Sappi se l'auto ha la ruota di scorta, il ruotino o il kit di riparazione.
 - Il battistrada di uno pneumatico per auto deve avere almeno 1,6 mm di profondità, e la pressione si controlla a pneumatici freddi.
@@ -2358,7 +2358,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 ### Livelli
 
-- Controlla il liquido dei freni, l'olio del motore e il liquido di raffreddamento, e indica dove si rabboccano il liquido lavavetri e l'olio del motore.
+- Controlla il liquido dei freni, l'olio del motore e il liquido di raffreddamento, e indica dove si rabboccano il liquido lavavetri e l'olio del motore. Le istruzioni del Ministero agli esaminatori nominano i livelli dell'olio a parte rispetto ai controlli scelti a caso, quindi prepara questo controllo come uno che viene sempre chiesto.
 - Sappi come si controlla il livello dell'olio. A motore spento e con l'auto in piano, estrai l'astina, puliscila, reinseriscila ed estraila di nuovo. L'olio deve essere tra i segni di minimo e di massimo.
 - Sappi che cos'è il liquido di raffreddamento e dove si trova. Il liquido di raffreddamento è il liquido che raffredda il motore. Si trova nella vaschetta di espansione sotto il cofano, e a motore freddo il livello deve essere tra i segni di minimo e di massimo.
 - Il liquido dei freni è nella sua vaschetta sotto il cofano, e il livello deve essere tra i segni di minimo e di massimo.
@@ -2385,7 +2385,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 
 ![!small Pressione olio: l'oliera](domandeb_images/4590.jpeg)
 
-- La spia dell'olio indica una pressione dell'olio insufficiente. Spegni subito il motore.
+- La spia dell'olio indica una pressione dell'olio insufficiente. Fermati dove puoi farlo in sicurezza e spegni subito il motore.
 
 ![!small Temperatura liquido di raffreddamento](domandeb_images/4588.jpeg)
 
@@ -2415,7 +2415,7 @@ Gli argomenti di questa fase seguono la scheda d'esame del Ministero per la cate
 - Per i primi tre anni dalla patente, il limite è 100 km/h in autostrada e 90 km/h sulle strade extraurbane principali.
 - Per i primi tre anni il limite di alcol è zero.
 - Sono regole dell'esame di teoria. Le istruzioni del Ministero agli esaminatori dicono che la prima fase non è un'estensione dell'esame di teoria. Un esaminatore può chiederle lo stesso.
-- Secondo quelle istruzioni, una risposta sbagliata a una domanda del genere non è da sola un motivo per non superare l'esame di guida. L'esame di guida si valuta sui controlli, sulle manovre e sulla guida.
+- Secondo le istruzioni del Ministero agli esaminatori, una risposta sbagliata a una domanda del genere non è da sola un motivo per non superare l'esame di guida. L'esame di guida si valuta sui controlli, sulle manovre e sulla guida.
 - Se non ricordi, puoi dirlo con calma: *Non lo ricordo con precisione.* Poi dedica tutta l'attenzione alla prossima cosa che ti viene chiesta.
 
 ## Seconda fase: le manovre
@@ -2507,7 +2507,7 @@ seguenti, per quanto lo permettono le strade vicine alla sede d'esame.
 
 ### La partenza da fermo
 
-La scheda d'esame del Ministero mette la partenza da fermo al primo posto tra le voci del comportamento nel traffico. Viene valutata dalla prima volta che l'auto si muove. Vale ogni volta che l'auto parte da ferma, da un parcheggio, dopo un arresto nel traffico e uscendo da una strada secondaria. Vale in un parcheggio vuoto come su strada, e quando vai dritto come quando giri.
+La scheda d'esame del Ministero mette la partenza da fermo al primo posto tra le voci del comportamento nel traffico. Viene valutata dalla prima volta che l'auto si muove. Vale ogni volta che l'auto parte da ferma, da un parcheggio, dopo un arresto nel traffico e uscendo da una strada secondaria. Vale in un parcheggio vuoto come su strada, e quando vai dritto come quando giri. Per l'uscita da un parcheggio, la circolare chiede all'esaminatore di verificare con particolare attenzione che tu giri la testa per osservare direttamente l'angolo morto.
 
 - Guarda nello specchio interno e negli specchi esterni.
 - Metti la freccia se lasci il margine della strada o un parcheggio.
@@ -2641,11 +2641,11 @@ subito per uno qualsiasi dei casi seguenti.
 - Il passaggio con il semaforo rosso, o contro l'ordine di un agente.
 - Il superamento del limite di velocità di oltre 40 km/h.
 - La circolazione contromano in curva, su un dosso, dove la visibilità è insufficiente, o su una strada a carreggiate separate.
-- Il sorpasso in curva, su un dosso, dove non c'è visibilità, a un'intersezione, a un passaggio a livello, o di un veicolo che sta già sorpassando.
+- Il sorpasso in curva, su un dosso, dove non c'è visibilità, a un'intersezione, o di un veicolo che sta già sorpassando. Anche il sorpasso di veicoli fermi o in lento movimento a un passaggio a livello, a un semaforo o in colonna, quando per farlo devi spostarti nella corsia del senso opposto.
 - Il sorpasso eseguito male, cioè troppo lento, troppo vicino di lato, o senza rientrare a destra appena possibile.
-- La retromarcia o la marcia contromano in autostrada, o l'uso scorretto della corsia di emergenza o delle corsie di accelerazione e decelerazione.
+- L'inversione di marcia o la marcia contromano in autostrada, o l'uso scorretto della corsia di emergenza o delle corsie di accelerazione e decelerazione.
 - La mancanza della massima prudenza a un passaggio a livello.
-- L'ingresso in un'intersezione che non puoi liberare.
+- Il mancato arresto per lasciar passare chi arriva di fronte, dove un ostacolo o una strada di montagna non lascia spazio a entrambi.
 - Una collisione causata da una distanza di sicurezza insufficiente.
 - La guida senza cintura di sicurezza, o l'uso del telefono.
 
@@ -12022,7 +12022,7 @@ const DRIVE_CARDS = [
     ],
     fail: [] },
   { id: 'p1-gomme-pressione', deck: 'p1', q: 'Dove trova la pressione di gonfiaggio consigliata?', en: 'Where do you find the recommended tire pressure?', sec: 'part1',
-    a: 'Nel libretto dell\u2019auto, o sull\u2019etichetta nella porta del guidatore.',
+    a: 'Nel libretto di uso e manutenzione, o sull\u2019etichetta nella porta del guidatore.',
     aEn: 'In the car\u2019s manual, or on the label in the driver\u2019s door.',
     know: [
       ['The label is on the inside edge of the driver\u2019s door or on the door frame. On some cars it is inside the fuel flap.', 'L\u2019etichetta è sul bordo interno della porta del guidatore o sul montante. Su alcune auto è nello sportello del carburante.'],
@@ -12321,6 +12321,7 @@ const DRIVE_CARDS = [
     know: [
       ['It is red.', 'È rossa.'],
       ['It can mean worn brake pads or a low level of brake fluid.', 'Può indicare l\u2019usura delle pastiglie o un livello scarso del liquido dei freni.'],
+      ['On most cars the same light stays on while the parking brake is applied, so check that first.', 'Su quasi tutte le auto la stessa spia resta accesa con il freno di stazionamento inserito, quindi controlla prima quello.'],
       ['Have the brakes checked without delay.', 'Fai controllare i freni senza ritardo.'],
     ],
     fail: [['Saying that you would go on driving as usual.', 'Dire che continueresti a guidare come sempre.']] },
@@ -12328,7 +12329,7 @@ const DRIVE_CARDS = [
     a: 'È la spia dell\u2019olio. La pressione è bassa.', aEn: 'It is the oil light. The pressure is low.',
     know: [
       ['It is red.', 'È rossa.'],
-      ['Stop the engine at once, to avoid serious damage.', 'Spegni subito il motore, per evitare gravi danni.'],
+      ['Stop where it is safe and switch off the engine at once, to avoid serious damage.', 'Fermati dove puoi farlo in sicurezza e spegni subito il motore, per evitare gravi danni.'],
     ],
     fail: [['Saying that you would drive on to a garage.', 'Dire che proseguiresti fino a un\u2019officina.']] },
   { id: 'p1-spia-temp', deck: 'p1', q: 'Che cosa indica questa spia?', en: 'What does this warning light mean?', tag: ['temperature', 'temperatura'], sec: 'part1', img: 'domandeb_images/4588.jpeg', imgQ: true,
@@ -12414,7 +12415,7 @@ const DRIVE_CARDS = [
     know: [
       ['An examiner may ask a rule from the written test, such as a new driver\u2019s speed limit.', 'Un esaminatore può chiedere una regola dell\u2019esame di teoria, come il limite di velocità di un neopatentato.'],
       ['The Ministry\u2019s instructions to examiners say that Part 1 is not an extension of the written test.', 'Le istruzioni del Ministero agli esaminatori dicono che la prima fase non è un\u2019estensione dell\u2019esame di teoria.'],
-      ['By those instructions, a wrong answer is not by itself a reason to fail the road test. It is fine to say that you do not remember.', 'Secondo quelle istruzioni, una risposta sbagliata non è da sola un motivo per non superare l\u2019esame di guida. Puoi dire che non ricordi.'],
+      ['By the Ministry\u2019s instructions to examiners, a wrong answer is not by itself a reason to fail the road test. It is fine to say that you do not remember.', 'Secondo le istruzioni del Ministero agli esaminatori, una risposta sbagliata non è da sola un motivo per non superare l\u2019esame di guida. Puoi dire che non ricordi.'],
     ],
     do: [
       ['Say calmly that you do not remember. Do not guess at length.', 'Di\u2019 con calma che non ricordi. Non tirare a indovinare a lungo.'],
@@ -12989,16 +12990,16 @@ const DRIVE_ENDS = {
   side:    ['Pulling out of a side road without yielding.', 'L\u2019immissione da una strada laterale senza dare la precedenza.'],
   red:     ['Going through a red light.', 'Il passaggio con il semaforo rosso.'],
   wrong:   ['Driving on the wrong side of the road in a bend, over a crest or where you cannot see far enough.', 'La circolazione contromano in curva, su un dosso o dove la visibilità è insufficiente.'],
-  passAt:  ['Passing in a bend, over a crest, where you cannot see, at a junction or at a level crossing.', 'Il sorpasso in curva, su un dosso, dove non c\u2019è visibilità, a un\u2019intersezione o a un passaggio a livello.'],
+  passAt:  ['Passing in a bend, over a crest, where you cannot see, or at a junction. Also passing stopped or slow vehicles at a level crossing, at a traffic light or in a line of traffic, by moving into the oncoming lane.', 'Il sorpasso in curva, su un dosso, dove non c\u2019è visibilità o a un\u2019intersezione. Anche il sorpasso di veicoli fermi o lenti a un passaggio a livello, a un semaforo o in colonna, spostandoti nella corsia del senso opposto.'],
   passBad: ['Passing badly, that is, too slowly, too close to the side, or without moving back to the right as soon as you can.', 'Il sorpasso eseguito male, cioè troppo lento, troppo vicino di lato, o senza rientrare a destra appena possibile.'],
   ramps:   ['Misusing the emergency lane or the acceleration and deceleration lanes of the autostrada.', 'L\u2019uso scorretto della corsia di emergenza o delle corsie di accelerazione e decelerazione in autostrada.'],
   rail:    ['Not taking the greatest care at a level crossing.', 'La mancanza della massima prudenza a un passaggio a livello.'],
-  clear:   ['Entering a junction you cannot clear.', 'L\u2019ingresso in un\u2019intersezione che non puoi liberare.'],
+  clear:   ['Not stopping to let oncoming vehicles through where an obstacle or a mountain road leaves no room for both.', 'Il mancato arresto per lasciar passare chi arriva di fronte, dove un ostacolo o una strada di montagna non lascia spazio a entrambi.'],
   belt:    ['Driving without your seat belt.', 'La guida senza cintura di sicurezza.'],
 };
 const DRIVE_ENDS_CARDS = {
   'p1-cintura': ['belt'],
-  'sit-secondaria': ['side'], 'sit-incrocio': ['yield', 'clear'], 'sit-stop': ['yield'], 'sit-precedenza': ['yield'],
+  'sit-secondaria': ['side'], 'sit-incrocio': ['yield'], 'sit-stretto': ['clear'], 'sit-stop': ['yield'], 'sit-precedenza': ['yield'],
   'sit-giallo': ['red'], 'dir-semaforo': ['red', 'yield'], 'dir-sinistra': ['yield'],
   'sit-curva': ['wrong'], 'sit-sorpasso': ['passAt', 'passBad'], 'sit-pl': ['rail'],
   'dir-entri': ['ramps'], 'dir-esca': ['ramps'],

@@ -89,7 +89,7 @@ KEEP_NOTES = {
     't-turns': [],
     't-aut': [0],            # only where an autostrada is near the exam site
     't-pass': [],
-    't-round': [0, 1, 4],    # the four figures show the lane cases (maintainer: they need no explanation)
+    't-round': [0, 1, 4, 7],    # the four figures show the lane cases (maintainer: they need no explanation)
     't-special': [1],        # the Code's article on pedestrians
     't-out': [],
     't-corr-stop': [0, 3, 4],
@@ -153,6 +153,8 @@ def inline(t):
 # A sentence the guide adds to a figure's caption, taken from the bullet the
 # figure stood beside before the notes were trimmed: (Italian, English).
 CAPTION_ADD = {
+    'roundabout-left': ('Se il traffico intenso ti impedisce di prendere la corsia di sinistra, resta nella corsia di destra per tutto il giro.',
+                        'If heavy traffic keeps you out of the left lane, stay in the right lane all the way round.'),
     'roundabout-uturn': ('La circolare non descrive questo caso, che segue dalla sua regola per l’uscita a sinistra.',
                          'The circular does not describe this case, which follows from its rule for a left exit.'),
 }

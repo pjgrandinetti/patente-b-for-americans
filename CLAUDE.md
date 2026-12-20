@@ -7837,6 +7837,35 @@ to areas open to the public, and the two Reference rows whose only source was
       All from circular 28819 para. b, as the notes already stated. They
       were found missing from the card when the printed guide dropped the
       notes' steps beside the figures.
+    - **The guide was read against circular 28819 by an outside reader, and
+      nine points were corrected (20261107r, 2026-12-20).** Each was checked
+      in the circular's text, the Code or the bank before it was changed.
+      The real error: "mancato arresto del veicolo in caso di incrocio
+      ingombrato o su strade di montagna" is art. 150, failing to stop for
+      an oncoming vehicle at an obstructed passage or on a mountain road.
+      *Incrocio* there means two vehicles meeting, not a junction. The page
+      and `DRIVE_ENDS.clear` had it as "entering a junction you cannot
+      clear"; the case now sits on `sit-stretto`, and blocking a junction
+      stays a mistake on the junction cards without the red label (23
+      cards carry a case). Also: the autostrada case is turning around
+      (*invertire il senso di marcia*), not reversing; the passing case
+      covers stopped or slow vehicles at a level crossing, a traffic light
+      or in a line of traffic, by the oncoming lane; the circular names
+      the oil levels apart from the two random checks, so Fluid levels
+      says to prepare it as always asked; *libretto di uso e manutenzione*
+      for the manual, since *libretto* alone reads as the registration
+      document; "By those instructions" names the Ministry's instructions,
+      so the line stands alone; the oil light says to stop where it is
+      safe first (24295 says *arrestare subito il motore*); the brake
+      light card says the same light shows an applied parking brake on
+      most cars (ordinary knowledge of cars, no source); Moving off cites
+      the circular's "con particolare attenzione" on turning the head when
+      pulling out of a parking space; The result says the circular still
+      gives six months and two tests. NOT changed: the wheels toward the
+      curb on a slope, which is 23706's own wording with no uphill or
+      downhill case. In the guide, the heavy-traffic roundabout cases had
+      been lost with the lane bullets and are back (`KEEP_NOTES` t-round
+      bullet 7, and a caption on the left-exit figure).
     - **A printed guide to the road test, typeset from the app (2026-12-19,
       maintainer: a short textbook to hand to an instructor, who checks
       what is missing or wrong and could pass it to another student).**
